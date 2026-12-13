@@ -1,0 +1,33 @@
+# Browser Studio
+
+[Open fantuz.github.io](https://fantuz.github.io/) and expand the totals above the gallery for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
+
+## How the counters work
+
+The gallery links in `index.html` select the repositories. Totals always cover the whole gallery, including when a category filter is active.
+
+- **Commits** count the history reachable from each default branch, including merge commits and history inherited from upstream forks. Each repository contributes its own history. These are project sizes, not a count of one person's contributions.
+- **Lines of code** use [cloc 2.12](https://github.com/AlDanial/cloc/releases/tag/v2.12) on source files from each measured revision. The counter includes tests, scripts, markup and styles. It ignores blank lines, recognized comments, dependencies, minified assets, known generated HTML copies, data, documentation and lockfiles. Each selected source path counts once. See [the file selection rules](scripts/metrics.py). Documentation projects can contribute zero lines.
+- **Releases** count public releases and prereleases, excluding drafts. **Downloads** sum the counters on the assets attached to those releases. They include repeat downloads, checksums and other published assets. Automatic source archives, page visits and package managers' own downloads are outside the count.
+- **Build** summarizes push and manually triggered workflows on the default branch. A failed workflow takes precedence over a pending one. Pages publishing, automated security scans, scheduled maintenance and pull requests are excluded. If the latest revision has no matching run, the most recently built revision is labeled **Last CI**. **No build** means there is no matching run in the latest 100 branch runs.
+- **Tests** show passed test cases from a named, verified Linux suite. These are examples of work done by CI. The same tests are often repeated on other platforms. A successful suite can coexist with another failed job. The [suite measurements](scripts/suites.json) record the exact commit, run and job for each count. Replacing or rerunning that job automatically retires its old result. For new builds without a verified suite, the page reports completed test steps identified by name or the number of completed CI jobs. A step can execute many test cases. If no build exists the card shows repository commits instead.
+
+## Publication
+
+[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. Only `_site/index.html` and `_site/favicon.ico` are published. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
+
+The checked-in HTML and `_metrics.json` provide an offline snapshot. The workflow refreshes metadata each time and reuses source line counts only when the revision matches. The latest generated HTML can differ from the snapshot.
+
+## Preview and verify
+
+Python 3.11 or newer renders the snapshot without a network connection.
+
+```sh
+python3 scripts/render.py
+python3 scripts/test_metrics.py
+python3 -m http.server --directory _site 8080
+```
+
+To collect fresh measurements first, run `python3 scripts/metrics.py` with Perl installed and a GitHub read token in `GH_TOKEN`. It checks the cloc download against the release SHA-256 and inspects source archives without executing project code. To recalculate every line count after changing the selection rules, move the previous snapshot aside before collecting.
+
+To update an individual test result, verify the test runner summary in the linked job, omit skipped or ignored cases and record the new run, job, commit and passed count in `scripts/suites.json`. The scheduled job uses public job metadata and does not require access to other repositories' private logs.
