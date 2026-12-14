@@ -102,10 +102,15 @@ summary{cursor:pointer;font-weight:600;font-size:16px}
 [hidden]{display:none}
 @media(max-width:860px){.hero,.intro,.journal,.end,.panel{grid-template-columns:minmax(0,1fr);gap:22px}h1{font-size:min(15vw,89px)}.hero svg{max-width:630px}.intro{gap:14px}.controls .actions{margin-bottom:15px}}
 @media(max-width:470px){.panel{padding:16px}.controls button{font-size:13px;padding:9px 10px}.caption,.scale{font-size:11px}.controls .actions{gap:5px}.controls label,output{font-size:16px}}
+
+.project-links{display:flex;align-items:center;gap:20px;white-space:nowrap}
+.project-links a{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:540px){header .brand span{display:none}.project-links{gap:12px;font-size:13px}}
+@media(max-width:360px){header .brand b{font-size:18px}.project-links{gap:9px;font-size:12px}}
 </style>
 </head>
 <body>
-<header><a class="brand" href="https://fantuz.github.io/"><b>← fantuz</b> <span>/ &nbsp; Browser Studio</span></a><a href="https://github.com/fantuznet/SDR-revival">GitHub ↗</a></header>
+<header><a class="brand" href="https://fantuz.github.io/"><b>← fantuz</b> <span>/ &nbsp; Browser Studio</span></a><nav class="project-links" aria-label="Project links"><a href="https://github.com/fantuznet/SDR-revival">GitHub ↗</a><a href="https://github.com/fantuznet/SDR-revival/releases/latest">Stable releases ↗</a></nav></header>
 <main>
 <section class="hero">
 <div><div class="tag">Radio guide · Linux</div>

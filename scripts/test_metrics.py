@@ -35,6 +35,9 @@ class Counts(unittest.TestCase):
         self.assertEqual((site / "SDR-revival/index.html").read_bytes(),
                          (metrics.ROOT / "SDR-revival/index.html").read_bytes())
         guide = (site / "SDR-revival/index.html").read_text("utf-8")
+        header = guide.split("</header>", 1)[0]
+        self.assertIn('href="https://github.com/fantuznet/SDR-revival">GitHub', header)
+        self.assertIn('href="https://github.com/fantuznet/SDR-revival/releases/latest">Stable releases', header)
         self.assertIn('href="https://fantuznet.github.io/SDR-revival/"', guide)
         self.assertIn('image/README.md#live-usb-image"', guide)
         for key in metrics.FANTUZNET:
