@@ -45,6 +45,22 @@ class Counts(unittest.TestCase):
         expected = {key: sum(key in row for row in topics) for row in topics for key in row}
         self.assertEqual({key: int(n) for key, n in badges}, {"All": len(topics), **expected})
 
+    def test_sdr_guide_chapters(self):
+        guide = (metrics.ROOT / "_site/SDR-revival/index.html").read_text("utf-8")
+        self.assertIn('href="#demos"', guide)
+        self.assertIn('id="waterfall"', guide)
+        base = "https://fantuznet.github.io/SDR-revival/"
+        chapters = re.findall(r'<a data-demo="([^"]+)" href="([^"]+)"', guide)
+        self.assertEqual(chapters, [
+            ("signals", base + "signals.html"),
+            ("adsb", base + "adsb.html"),
+            ("tdoa", base + "tdoa.html"),
+            ("dashboard", base + "dashboard/"),
+            ("inventions", base + "inventions.html"),
+        ])
+        self.assertIn("frame.setAttribute('sandbox','allow-scripts allow-popups')", guide)
+        self.assertNotIn("allow-same-origin", guide)
+
     def test_default_branch_history(self):
         for links, count in [("", 1), ('<a?per_page=1&page=2>; rel="next", '
                                          '<a?per_page=1&page=214>; rel="last"', 214)]:

@@ -20,6 +20,14 @@ Use the links near the heading to open three sections below the gallery.
 - **Build** summarizes push and manually triggered workflows on the default branch. A failed workflow takes precedence over a pending one. Pages publishing, automated security scans, scheduled maintenance and pull requests are excluded. If the latest revision has no matching run, the most recently built revision is labeled **Last CI**. **No build** means there is no matching run in the latest 100 branch runs.
 - **Tests** show passed test cases from a named, verified Linux suite. These are examples of work done by CI. The same tests are often repeated on other platforms. A successful suite can coexist with another failed job. The [suite measurements](scripts/suites.json) record the exact commit, run and job for each count. Replacing or rerunning that job automatically retires its old result. For new builds without a verified suite, the page reports completed test steps identified by name or the number of completed CI jobs. A step can execute many test cases. If no build exists the card shows repository commits instead.
 
+## SDR Revival guide
+
+The [guide](https://fantuz.github.io/SDR-revival/#demos) loads one chapter at a time from the [project site](https://fantuznet.github.io/SDR-revival/). The five links in `SDR-revival/index.html` double as direct destinations without JavaScript. With JavaScript, use fragments such as `#demo-tdoa` to share a chapter. The tuner and hardware notes work independently of the project site.
+
+The project owns the demo HTML, scripts, recordings and maps. Pages must serve the HTML and data with cross-origin reads enabled. The guide sets the project URL as the base for relative resources and adds the `embed` template inside a sandboxed frame. Keep the frame isolated from the parent page because the dashboard replaces browser APIs during replay. If the project changes its markup, check the ready selectors in the template along with playback, map controls and gallery expansion. The standalone links remain available if loading fails.
+
+For an optional online check, render the site as described below. In a Python environment with Playwright and Chromium installed, run `python3 scripts/check_sdr_guide.py`. The script exercises all five published demos and the tuner at desktop and phone widths. Pass the deployed guide URL as the first argument to check production. This check stays separate from the offline build.
+
 ## Publication
 
 [Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, favicon and `SDR-revival/index.html` from `_site`. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
