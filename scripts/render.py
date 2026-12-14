@@ -187,7 +187,7 @@ def traffic_panel(projects, reports):
 <span class="updated"><span><strong>{coverage if len(available) != len(repos) else "Collected"}</strong>{captured}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
-<p>These are visits to GitHub repositories and full clones. Visits to the Browser Studio website are separate.</p>
+<p>These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.</p>
 <p>* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.</p>
 <p>Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.</p>
 <div class="scroll" role="region" tabindex="0" aria-label="Repository traffic">
