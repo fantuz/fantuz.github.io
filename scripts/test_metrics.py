@@ -5,6 +5,8 @@ from unittest.mock import patch
 
 import metrics
 import render
+import insights
+from datetime import date
 
 
 class Counts(unittest.TestCase):
@@ -68,6 +70,23 @@ class Counts(unittest.TestCase):
                           for k in render.LABELS])
         with self.assertRaises(ValueError):
             render.render(html, {"projects": {}}, suites)
+        self.assertEqual(html.count('<div class="release">'), 5)
+        self.assertEqual(html.count('<div class="extras">'), len(data["projects"]))
+        self.assertEqual(html.count('<span data-level="'), 365)
+        for entry in data["projects"].values():
+            self.assertEqual(sum(entry["languages"].values()), entry["lines"])
+            self.assertLessEqual(sum(entry["activity"].values()), entry["commits"])
+        group = data["projects"]["hsync"]
+        self.assertEqual(len(group["components"]), 5)
+        for field in ("commits", "lines", "releases", "downloads"):
+            self.assertEqual(group[field], sum(x[field] for x in group["components"].values()))
+
+    def test_calendar_and_packages(self):
+        data = {"activity":{"2024-02-29": 4, "2025-02-27": 7, "2025-02-28": 8},
+                "stable_assets":["tool-darwin.zip","tool-linux.rpm"]}
+        days = insights.history(data, date(2025,2,27))
+        self.assertEqual((len(days),days[0],days[-1],sum(days)), (365,4,7,11))
+        self.assertEqual(insights.platforms(data), ["macOS","Linux"])
 
 
 if __name__ == "__main__":

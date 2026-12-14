@@ -4,7 +4,13 @@
 
 ## How the counters work
 
-The gallery links in `index.html` select the repositories. Totals always cover the whole gallery, including when a category filter is active.
+The gallery links in `index.html` select the projects. Totals always cover the whole gallery, including when a category filter is active. HSYNC has one card for its guide, Desktop, Client, Server and Common repositories. Its badge counts components with matching workflow runs. All five repositories contribute to the totals.
+
+Use the links near the heading to open three sections below the gallery.
+
+- **Development activity** covers 365 UTC calendar days through the current partial day, using commit dates on each default branch. Select a project or inspect a day with the slider, pointer or keyboard. Each column represents a week starting on Monday. Color levels start at 1, 5, 20 and 60 commits. The compact charts on the cards group 90 days into seven-day periods, with a shorter final period. Bar heights use a square root scale relative to that project.
+- **Latest releases** lists the five newest public releases by publication time, including labeled prereleases. Each includes a link to the original release notes and available downloads.
+- **Technology stack** uses the same cloc measurements as the headline total. OS icons identify Windows, macOS and Linux packages by name in the latest stable release. They describe published packages. The web demos run separately in the browser. Stars and forks are summed across the repositories.
 
 - **Commits** count the history reachable from each default branch, including merge commits and history inherited from upstream forks. Each repository contributes its own history. These are project sizes, not a count of one person's contributions.
 - **Lines of code** use [cloc 2.12](https://github.com/AlDanial/cloc/releases/tag/v2.12) on source files from each measured revision. The counter includes tests, scripts, markup and styles. It ignores blank lines, recognized comments, dependencies, minified assets, known generated HTML copies, data, documentation and lockfiles. Each selected source path counts once. See [the file selection rules](scripts/metrics.py). Documentation projects can contribute zero lines.

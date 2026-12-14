@@ -6,6 +6,7 @@ import re
 import shutil
 
 from metrics import CARD, ROOT
+from insights import resources, sections
 
 ICONS = {
     "commits": '<circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/>',
@@ -33,6 +34,23 @@ def label(count, noun):
 
 def project(repo, data, name, suites):
     url = "https://github.com/fantuz/" + repo
+    if "components" in data:
+        parts = data["components"]
+        checked = [p["ci"] for p in parts.values() if p["ci"]["state"] != "none"]
+        passed = sum(c["state"] == "passed" for c in checked)
+        status = (f'{passed}/{len(checked)} CI passed' if checked else 'No build')
+        color = next((s for s in ("failed","running","incomplete","passed")
+                      if any(c["state"] == s for c in checked)), "none")
+        steps = sum(c["steps"] for c in checked)
+        tests = label(steps, "test step") if steps else label(sum(c["jobs"] for c in checked), "CI job")
+        stats = (f'<div class="stats"><span class="state {color}">{status}</span>'
+                 f'<span>{icon("lines")}{data["lines"]:,} lines</span><span>{icon("test")}{tests}</span></div>')
+        links = " · ".join(f'<a href="https://github.com/fantuz/{key}/actions">{key.removeprefix("hsync-").title()}</a>'
+                           for key in parts if key != "hsync")
+        row = (f'<tr><th scope="row"><a href="./hsync/#docs">HSYNC · {len(parts)} repos</a></th>'
+               f'<td>{data["commits"]:,}</td><td>{data["lines"]:,}</td><td>{data["releases"]:,}</td>'
+               f'<td>{data["downloads"]:,}</td><td>{status}</td><td>{links}</td></tr>')
+        return stats, row
     ci, sha = data["ci"], data["sha"]
     state = ci["state"]
     revision = ci.get("revision")
@@ -89,7 +107,7 @@ def totals(snapshot, rows):
 <tbody>
 {chr(10).join(rows)}
 </tbody></table></div>
-<p>All {len(entries)} featured repositories contribute to the totals, including history inherited by forks. Lines of code cover source and tests on the default branches. We exclude comments, blank lines, third-party libraries and known generated bundles.</p>
+<p>Totals cover all {len(entries)} projects, including inherited fork history. HSYNC combines its overview and four component repositories. Lines of code cover source and tests on the default branches. We exclude recognized comments, blank lines, known libraries and generated bundles.</p>
 <p>Releases include public prereleases. Downloads count individual release assets. A project can have several downloads per user.</p>
 <p>CI covers builds triggered by pushes or started manually. “Last CI” indicates an earlier revision. A test count covers the linked suite on one runner. Other projects show completed test steps or CI jobs. A suite can pass while another part of the build fails.</p>
 <p>Measured {date} at {stamp[11:16]} UTC · <a href="https://github.com/fantuz/fantuz.github.io/blob/main/README.md">Counting method</a></p>
@@ -102,22 +120,30 @@ def render(html, snapshot, suites):
     cards = CARD.findall(html)
     if not cards or len(set(cards)) != len(cards) or set(cards) != set(snapshot["projects"]):
         raise ValueError("Snapshot and gallery disagree")
-    rows = []
+    rows, names = [], {}
+    stop = datetime.fromisoformat(snapshot["updated"]).date()
     def decorate(match):
         card = match[0]
         repo = CARD.match(card)[1]
         name = re.search(r"<h2>([^<]+)", card)[1]
+        names[repo] = name
         stats, row = project(repo, snapshot["projects"][repo], name, suites)
         rows.append(row)
         card, count = re.subn(r'</h2>(?:<div class="stats">.*?</div>)?', "</h2>" + stats, card)
         if count != 1:
             raise ValueError(repo + " needs exactly one title")
-        return card
+        extra = resources(repo, snapshot["projects"][repo], stop)
+        return re.sub(r'(?:<div class="extras">.*?</div>)?</article>$',
+                      lambda _: extra + '</article>', card)
     page = re.sub(r"<article\b.*?</article>", decorate, html, flags=re.S)
     page, count = re.subn(r"<!-- totals -->.*?<!-- /totals -->", lambda _: totals(snapshot, rows),
                           page, flags=re.S)
     if count != 1 or len(rows) != len(cards):
         raise ValueError("Missing totals or project cards")
+    page, count = re.subn(r"<!-- insights -->.*?<!-- /insights -->",
+                          lambda _: sections(snapshot, names), page, flags=re.S)
+    if count != 1:
+        raise ValueError("Missing insights")
     return page
 
 

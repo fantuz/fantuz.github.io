@@ -1,6 +1,7 @@
 """Measure only the public repositories linked by Browser Studio's project cards."""
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -16,6 +17,9 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+NOW = datetime.now(timezone.utc).replace(microsecond=0)
+START = (NOW - timedelta(days=364)).replace(hour=0, minute=0, second=0)
+HSYNC = ("hsync-desktop", "hsync-client", "hsync-server", "hsync-common")
 CLOC = "https://github.com/AlDanial/cloc/releases/download/v2.12/cloc-2.12.pl"
 DIGEST = "621592d34f835ef178115a1643f15ebc8e73ec1d47b5484c46376fc15b78f03e"
 CARD = re.compile(r'<article\b[^>]*>\s*<a href="\./([\w.-]+)/">')
@@ -74,6 +78,8 @@ def history(repo):
 
 def source_file(repo, name):
     path = PurePosixPath(name)
+    if repo == "rfm12b-calculator" and name.startswith(("branches/", "RFM12B Command Calculator - JeeLabs")):
+        return False
     if (name in EXCLUDE.get(repo, set()) or IGNORED.intersection(path.parts)
             or ".min." in path.name or ".bundle." in path.name
             or name.startswith("cmd/entropy-server/internal/wordlist/data/")):
@@ -119,7 +125,7 @@ def count_lines(repo, sha, tool):
                 with archive.extractfile(member) as stream, output.open("wb") as f:
                     shutil.copyfileobj(stream, f)
         if not count:
-            return 0
+            return {}
         # Keep paths relative for Git for Windows' bundled Perl.
         env = os.environ.copy()
         env.pop("GH_TOKEN", None)
@@ -127,10 +133,14 @@ def count_lines(repo, sha, tool):
             [os.environ.get("PERL", "perl"), "../cloc.pl", "--quiet", "--json",
              "--skip-uniqueness", "."],
             cwd=directory, env=env, timeout=120)
-        return json.loads(result)["SUM"]["code"]
+        report = json.loads(result)
+        if not report.get("SUM"):
+            raise ValueError("No cloc results for " + repo)
+        return {key: value["code"] for key, value in sorted(report.items())
+                if key not in {"header", "SUM"} and value["code"]}
 
 
-def release_counts(repo):
+def release_counts(repo, records=None):
     releases = downloads = 0
     for release in pages(repo + "/releases"):
         if release["draft"]:
@@ -138,9 +148,23 @@ def release_counts(repo):
         releases += 1
         assets = release["assets"]
         if len(assets) >= 30:
-            assets = pages(f"{repo}/releases/{release['id']}/assets")
+            assets = list(pages(f"{repo}/releases/{release['id']}/assets"))
         downloads += sum(a["download_count"] for a in assets)
+        if records is not None and release.get("published_at"):
+            records.append(dict(repo=repo, tag=release["tag_name"], date=release["published_at"],
+                                preview=release["prerelease"], assets=[a["name"] for a in assets]))
     return releases, downloads
+
+
+def activity(repo, sha):
+    # Pin the history to the same revision used by the line counter. Only
+    # daily counts leave this step. UTC days include the current partial day.
+    days = Counter()
+    for commit in pages(repo + "/commits", sha=sha, since=START.isoformat(), until=NOW.isoformat()):
+        date = commit["commit"]["committer"]["date"][:10]
+        if START.date().isoformat() <= date <= NOW.date().isoformat():
+            days[date] += 1
+    return dict(sorted(days.items()))
 
 
 # Only completed steps that explicitly name tests. A matrix executes the
@@ -201,30 +225,62 @@ def measure(repo, tool, previous):
     if info["private"] or info["full_name"].lower() != "fantuz/" + repo.lower():
         raise ValueError("Expected public portfolio repository")
     sha, commits = history(repo)
-    lines = (previous["lines"] if previous.get("sha") == sha
-             else count_lines(repo, sha, tool))
-    releases, downloads = release_counts(repo)
+    languages = (previous["languages"] if previous.get("sha") == sha and "languages" in previous
+                 else count_lines(repo, sha, tool))
+    lines = sum(languages.values())
+    days = activity(repo, sha)
+    records = []
+    releases, downloads = release_counts(repo, records)
+    records.sort(key=lambda entry: entry["date"], reverse=True)
+    stable = next((entry for entry in records if not entry["preview"]), {})
+    recent = [r for r in records if r["date"][:10] >= (NOW - timedelta(days=29)).date().isoformat()]
     checks = ci(repo, info["default_branch"], sha)
     print(repo, sha[:8], commits, lines, releases, downloads, checks["state"], flush=True)
     return dict(sha=sha, commits=commits, lines=lines, releases=releases,
-                downloads=downloads, ci=checks)
+                downloads=downloads, ci=checks, languages=languages, activity=days,
+                latest=records[:5], stable=stable.get("tag"), stable_assets=stable.get("assets", []),
+                recent=len(recent), fork=info["fork"],
+                stars=info["stargazers_count"], forks=info["forks_count"])
+
+
+def group_hsync(parts):
+    # The umbrella repository contains documentation. Keep the individual
+    # measurements so every result is traceable and cached by its own SHA.
+    group = {key: sum(item[key] for item in parts.values())
+             for key in ("commits", "lines", "releases", "downloads", "recent", "stars", "forks")}
+    for key in ("languages", "activity"):
+        counts = Counter()
+        for item in parts.values():
+            counts.update(item[key])
+        group[key] = dict(sorted(counts.items()))
+    group["latest"] = sorted((r for item in parts.values() for r in item["latest"]),
+                             key=lambda item: item["date"], reverse=True)[:5]
+    group["stable"] = None
+    group["components"] = parts
+    return group
 
 
 def collect(html, previous):
     names = CARD.findall(html)
     if not names or len(names) != len(set(names)):
         raise ValueError("Expected unique project links")
+    targets = names.copy()
+    cached = previous.copy()
+    if "hsync" in names:
+        targets.extend(HSYNC)
+        cached.update(previous.get("hsync", {}).get("components", {}))
     with tempfile.TemporaryDirectory() as temp, ThreadPoolExecutor(max_workers=3) as pool:
         tool = cloc_script(Path(temp))
-        tasks = {repo: pool.submit(measure, repo, tool, previous.get(repo, {})) for repo in names}
-        return {repo: task.result() for repo, task in tasks.items()}
+        tasks = {repo: pool.submit(measure, repo, tool, cached.get(repo, {})) for repo in targets}
+        data = {repo: task.result() for repo, task in tasks.items()}
+    if "hsync" in names:
+        data["hsync"] = group_hsync({repo: data[repo] for repo in ("hsync", *HSYNC)})
+    return {name: data[name] for name in names}
 
 
 if __name__ == "__main__":
     snapshot = ROOT / "_metrics.json"
     old = json.loads(snapshot.read_text("utf-8")) if snapshot.exists() else {}
     projects = collect((ROOT / "index.html").read_text("utf-8"), old.get("projects", {}))
-    if projects != old.get("projects"):
-        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        data = dict(updated=now, projects=projects)
-        snapshot.write_text(json.dumps(data, indent=2) + "\n", "utf-8", newline="\n")
+    data = dict(updated=NOW.strftime("%Y-%m-%dT%H:%MZ"), projects=projects)
+    snapshot.write_text(json.dumps(data, indent=2) + "\n", "utf-8", newline="\n")
