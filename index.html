@@ -16,7 +16,9 @@ header,footer,.row,.brand,.github,.filters,h2{display:flex;align-items:center}
 header,footer,.row,h2{justify-content:space-between}
 header{height:82px;border-bottom:1px solid var(--ink)}
 .brand{font-size:27px;letter-spacing:-.052em;gap:10px;font-weight:700}
-.github{gap:10px;font-size:15px;letter-spacing:-.4px;font-weight:600}
+.github{gap:10px;font-size:15px;letter-spacing:-.4px;font-weight:600;white-space:nowrap}
+@media(max-width:540px){.github .network{display:none}}
+@media(max-width:380px){header .brand{font-size:5vw}}
 .github:hover,footer a:hover{text-decoration:underline}
 .row{margin-bottom:28px;gap:26px;flex-wrap:wrap}
 h1{font-size:min(6.7vw,94px);letter-spacing:-.058em;margin:48px 0 15px -.045em;line-height:1.02;font-weight:600;text-wrap:balance}
@@ -224,7 +226,7 @@ footer{border:0;margin-top:0}
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter></svg>
 <header>
 <a class="brand" href="./"><svg aria-hidden="true" width="35" height="32" viewBox="0 0 35 32" fill="currentColor"><path d="M0 12h5v9H0zM7 6h5v20H7zM14 0h5v32h-5zM21 8h5v16h-5z"/><circle fill="#ff5026" cx="31.5" cy="16" r="3.5"/></svg>Massimiliano Fantuzzi</a>
-<a class="github" href="https://github.com/fantuz">GitHub <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+<a class="github" href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub"><span>Follow me<span class="network"> on GitHub</span></span> <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
 </header>
 <main>
 <h1>Software &amp; Systems Engineer<span>.</span></h1>

@@ -38,6 +38,8 @@ class Counts(unittest.TestCase):
         header = guide.split("</header>", 1)[0]
         self.assertIn('href="https://github.com/fantuznet/SDR-revival">GitHub', header)
         self.assertIn('href="https://github.com/fantuznet/SDR-revival/releases/latest">Stable releases', header)
+        for nav in (header, html.split("</header>", 1)[0]):
+            self.assertEqual(nav.count('href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub"'), 1)
         self.assertIn('href="https://fantuznet.github.io/SDR-revival/"', guide)
         self.assertIn('image/README.md#live-usb-image"', guide)
         for key in metrics.FANTUZNET:
