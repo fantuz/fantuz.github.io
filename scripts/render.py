@@ -10,6 +10,7 @@ from insights import resources, sections
 from traffic import repositories
 
 ICONS = {
+    "star": '<path d="M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.7 3.1 1.1-6.4-4.6-4.5 6.4-.9Z"/>',
     "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
     "clones": '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
     "cloners": '<circle cx="6" cy="5" r="2.4"/><circle cx="18" cy="5" r="2.4"/><circle cx="12" cy="19" r="2.4"/><path d="M6 8v1q0 3 3 3h6q3 0 3-3V8m-6 4v4"/>',
@@ -54,6 +55,8 @@ def commit_link(latest, *, show_repo=False):
 
 def project(repo, data, name, suites):
     url = github_url(repo)
+    star = (f'<a class="star" href="{url}" aria-label="Star {escape(name)} on GitHub" '
+            f'title="Open this project on GitHub to star it">{icon("star")}Star</a>')
     last = commit_link(tip(repo, data))
     if "components" in data:
         parts = data["components"]
@@ -64,7 +67,7 @@ def project(repo, data, name, suites):
                       if any(c["state"] == s for c in checked)), "none")
         steps = sum(c["steps"] for c in checked)
         tests = label(steps, "test step") if steps else label(sum(c["jobs"] for c in checked), "CI job")
-        stats = (f'<div class="stats"><span class="state {color}">{status}</span>'
+        stats = (f'<div class="stats">{star}<span class="state {color}">{status}</span>'
                  f'<span>{icon("lines")}{data["lines"]:,} lines</span><span>{icon("test")}{tests}</span></div>')
         links = " · ".join(f'<a href="{github_url(key)}/actions">{key.removeprefix("hsync-").title()}</a>'
                            for key in parts if key != "hsync")
@@ -96,7 +99,7 @@ def project(repo, data, name, suites):
         test = label(data["commits"], "commit")
         report = "—"
     downloads = label(data["downloads"], "download") if data["releases"] else "No releases"
-    stats = (f'<div class="stats">{status}<span>{icon("downloads")}{downloads}</span>'
+    stats = (f'<div class="stats">{star}{status}<span>{icon("downloads")}{downloads}</span>'
              f'<span>{icon("test" if report != "—" else "commits")}{test}</span></div>')
     row = (f'<tr><th scope="row"><a href="{url}">{escape(name)}</a></th>'
            f'<td><a href="{url}/commits/{sha}/">{data["commits"]:,}</a></td>'
@@ -211,7 +214,8 @@ def render(html, snapshot, suites, reports):
         names[repo] = name
         stats, row = project(repo, snapshot["projects"][repo], name, suites)
         rows.append(row)
-        card, count = re.subn(r'</h2>(?:<div class="stats">.*?</div>)?', "</h2>" + stats, card)
+        card, count = re.subn(r'</h2></a>(?:<div class="stats">.*?</div>)?',
+                              lambda _: "</h2></a>" + stats, card)
         if count != 1:
             raise ValueError(repo + " needs exactly one title")
         extra = resources(repo, snapshot["projects"][repo], stop)

@@ -36,7 +36,7 @@ class Counts(unittest.TestCase):
                          (metrics.ROOT / "SDR-revival/index.html").read_bytes())
         guide = (site / "SDR-revival/index.html").read_text("utf-8")
         header = guide.split("</header>", 1)[0]
-        self.assertIn('href="https://github.com/fantuznet/SDR-revival">GitHub', header)
+        self.assertIn('href="https://github.com/fantuznet/SDR-revival" aria-label="Star on GitHub"', header)
         self.assertIn('href="https://github.com/fantuznet/SDR-revival/releases/latest">Stable releases', header)
         for nav in (header, html.split("</header>", 1)[0]):
             self.assertEqual(nav.count('href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub"'), 1)
@@ -50,6 +50,16 @@ class Counts(unittest.TestCase):
         badges = re.findall(r'data-filter="([^"]+)">[^<]+<span>(\d+)</span>', html)
         expected = {key: sum(key in row for row in topics) for row in topics for key in row}
         self.assertEqual({key: int(n) for key, n in badges}, {"All": len(topics), **expected})
+
+    def test_star_links(self):
+        html = (metrics.ROOT / "_site/index.html").read_text("utf-8")
+        for card in re.findall(r"<article\b.*?</article>", html, re.S):
+            repo = metrics.CARD.match(card)[1]
+            name = re.search(r"<h2>([^<]+)", card)[1]
+            with self.subTest(repo=repo):
+                self.assertEqual(card.count('class="star"'), 1)
+                self.assertIn('</h2></a><div class="stats"><a class="star" '
+                              f'href="{metrics.github_url(repo)}" aria-label="Star {name} on GitHub"', card)
 
     def test_sdr_guide_chapters(self):
         guide = (metrics.ROOT / "_site/SDR-revival/index.html").read_text("utf-8")
