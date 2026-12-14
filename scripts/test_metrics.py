@@ -10,6 +10,38 @@ from datetime import date
 
 
 class Counts(unittest.TestCase):
+    def test_repository_owners(self):
+        self.assertEqual(metrics.github_path("OpenThereminV4/commits"), "fantuz/OpenThereminV4/commits")
+        for key in ("OpenTheremin_V4_with_MIDI", "SDR-revival"):
+            self.assertEqual(metrics.github_path(key + "/actions/runs"),
+                             f"fantuznet/{key}/actions/runs")
+            with patch.object(metrics, "request", return_value=(
+                    {"private": False, "full_name": "fantuz/" + key}, "")):
+                with self.assertRaises(ValueError):
+                    metrics.measure(key, None, {})
+            record = dict(repo=key, date="2026-01-01T00:00:00Z", tag="v1/rc",
+                          assets=["a file.zip"], preview=True)
+            html = insights.releases({key: {"latest": [record]}}, {})
+            base = f"https://github.com/fantuznet/{key}/releases/"
+            self.assertIn(base + "tag/v1%2Frc", html)
+            self.assertIn(base + "download/v1%2Frc/a%20file.zip", html)
+
+    def test_gallery_navigation(self):
+        site = metrics.ROOT / "_site"
+        html = (site / "index.html").read_text("utf-8")
+        self.assertIn('href="https://fantuznet.github.io/OpenTheremin_V4_with_MIDI/"', html)
+        self.assertIn('href="./SDR-revival/"', html)
+        self.assertEqual((site / "SDR-revival/index.html").read_bytes(),
+                         (metrics.ROOT / "SDR-revival/index.html").read_bytes())
+        for key in metrics.FANTUZNET:
+            self.assertIn(key, metrics.CARD.findall(html))
+            self.assertIn(f'href="https://github.com/fantuznet/{key}"', html)
+            self.assertNotIn("github.com/fantuz/" + key, html)
+        topics = [row.split("|") for row in re.findall(r'<article data-topics="([^"]+)"', html)]
+        badges = re.findall(r'data-filter="([^"]+)">[^<]+<span>(\d+)</span>', html)
+        expected = {key: sum(key in row for row in topics) for row in topics for key in row}
+        self.assertEqual({key: int(n) for key, n in badges}, {"All": len(topics), **expected})
+
     def test_default_branch_history(self):
         for links, count in [("", 1), ('<a?per_page=1&page=2>; rel="next", '
                                          '<a?per_page=1&page=214>; rel="last"', 214)]:

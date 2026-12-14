@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-14T00:13Z",
+  "updated": "2026-12-14T00:50Z",
   "projects": {
     "KORG-VOLCA-revival": {
       "sha": "f3bc89272ed30372e6e8cbb54965d7b192876297",
       "commits": 41,
       "lines": 21655,
       "releases": 10,
-      "downloads": 213,
+      "downloads": 215,
       "ci": {
         "state": "passed",
         "revision": "f3bc89272ed30372e6e8cbb54965d7b192876297",
@@ -115,21 +115,21 @@
         }
       ],
       "stable": "studio-v1.3.0",
-      "recent": 10,
-      "fork": false,
-      "stars": 0,
-      "forks": 0,
       "stable_assets": [
         "SHA256SUMS.txt",
         "Volca-Revival-Studio-1.3-portable.zip"
-      ]
+      ],
+      "recent": 10,
+      "fork": false,
+      "stars": 0,
+      "forks": 0
     },
     "entropy-service": {
       "sha": "9db470bc2d9de8b291ee86d69cd12063ecb69187",
       "commits": 444,
       "lines": 67512,
       "releases": 40,
-      "downloads": 1394,
+      "downloads": 1395,
       "ci": {
         "state": "passed",
         "revision": "9db470bc2d9de8b291ee86d69cd12063ecb69187",
@@ -426,10 +426,6 @@
         }
       ],
       "stable": "v2.13.1",
-      "recent": 24,
-      "fork": false,
-      "stars": 7,
-      "forks": 2,
       "stable_assets": [
         "checksums.txt",
         "entropy-client_2.13.1_linux.oci.tar",
@@ -458,7 +454,11 @@
         "entropy-service_linux_arm64.tar.gz",
         "entropy-service_linux_armv7.tar.gz",
         "entropy-service_windows_amd64.zip"
-      ]
+      ],
+      "recent": 24,
+      "fork": false,
+      "stars": 7,
+      "forks": 2
     },
     "OpenTheremin-Bridge": {
       "sha": "bee3e82e106fec373ab406fe97697e9bebc4154a",
@@ -594,10 +594,6 @@
         }
       ],
       "stable": "v0.5.0",
-      "recent": 7,
-      "fork": false,
-      "stars": 0,
-      "forks": 0,
       "stable_assets": [
         "opentheremin-bridge-v0.5.0-aarch64-apple-darwin.dmg",
         "opentheremin-bridge-v0.5.0-aarch64-apple-darwin.tar.gz",
@@ -608,7 +604,11 @@
         "opentheremin-bridge-v0.5.0-x86_64-unknown-linux-gnu.tar.gz",
         "opentheremin-bridge_0.5.0_amd64.deb",
         "SHA256SUMS"
-      ]
+      ],
+      "recent": 7,
+      "fork": false,
+      "stars": 0,
+      "forks": 0
     },
     "prolink": {
       "sha": "b987ae200ed9a8b720fa94b63399d3578fcf9eb2",
@@ -819,10 +819,6 @@
         }
       ],
       "stable": "v0.7.1",
-      "recent": 8,
-      "fork": true,
-      "stars": 0,
-      "forks": 0,
       "stable_assets": [
         "prolink-aarch64-apple-darwin-live-bd2dd5c4865e.zip",
         "prolink-aarch64-apple-darwin.zip",
@@ -850,7 +846,11 @@
         "prolink-x86_64-unknown-linux-gnu.zip",
         "release-manifest.json",
         "SHA256SUMS"
-      ]
+      ],
+      "recent": 8,
+      "fork": true,
+      "stars": 0,
+      "forks": 0
     },
     "rekordbox-migration-helper": {
       "sha": "83b33a785ef3f0a94d49bc3c890ed4c07a914968",
@@ -862,12 +862,12 @@
         "state": "incomplete",
         "revision": "83b33a785ef3f0a94d49bc3c890ed4c07a914968",
         "runs": [
-          49179204341,
-          49179204241
+          49179204241,
+          49179204341
         ],
         "jobs": 12,
         "steps": 8,
-        "evidence": 49179204341,
+        "evidence": 49179204241,
         "successful_jobs": [
           151287794740,
           151287794878,
@@ -1013,10 +1013,6 @@
         }
       ],
       "stable": "v1.7.0",
-      "recent": 54,
-      "fork": false,
-      "stars": 5,
-      "forks": 1,
       "stable_assets": [
         "COMMIT-LOG.txt",
         "Library-Workbench-1.7.0-linux-source.tar.gz",
@@ -1028,7 +1024,11 @@
         "library-workbench.rb",
         "MACOS-CODE-SIGNATURES.json",
         "SHA256SUMS"
-      ]
+      ],
+      "recent": 54,
+      "fork": false,
+      "stars": 5,
+      "forks": 1
     },
     "rekordbox-beatgrid-reconstruction": {
       "sha": "b8424bde3fced76df1a8c710fc6f18464f4a8143",
@@ -1069,11 +1069,106 @@
       },
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": true,
       "stars": 0,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
+    },
+    "OpenTheremin_V4_with_MIDI": {
+      "sha": "1fffed2149007e83a8ebd4d2d9a529f2bfcfad45",
+      "commits": 215,
+      "lines": 13646,
+      "releases": 2,
+      "downloads": 16,
+      "ci": {
+        "state": "passed",
+        "revision": "1fffed2149007e83a8ebd4d2d9a529f2bfcfad45",
+        "runs": [
+          49174160192
+        ],
+        "jobs": 2,
+        "steps": 0,
+        "evidence": 49174160192,
+        "successful_jobs": [
+          151271669844,
+          151271934241
+        ]
+      },
+      "languages": {
+        "Arduino Sketch": 141,
+        "C": 8221,
+        "C++": 2036,
+        "C/C++ Header": 606,
+        "CSS": 118,
+        "HTML": 112,
+        "JavaScript": 2412
+      },
+      "activity": {
+        "2026-02-28": 2,
+        "2026-03-14": 7,
+        "2026-03-15": 4,
+        "2026-03-16": 1,
+        "2026-03-21": 3,
+        "2026-04-06": 1,
+        "2026-04-07": 1,
+        "2026-04-11": 17,
+        "2026-04-12": 3,
+        "2026-04-15": 5,
+        "2026-04-17": 2,
+        "2026-04-19": 4,
+        "2026-04-20": 1,
+        "2026-04-22": 10,
+        "2026-04-23": 16,
+        "2026-04-25": 4,
+        "2026-04-26": 4,
+        "2026-04-27": 1,
+        "2026-05-01": 1,
+        "2026-05-11": 1,
+        "2026-05-13": 1,
+        "2026-05-14": 1,
+        "2026-05-31": 4,
+        "2026-06-03": 1,
+        "2026-10-19": 3,
+        "2026-12-10": 9,
+        "2026-12-11": 5,
+        "2026-12-12": 2,
+        "2026-12-13": 8
+      },
+      "latest": [
+        {
+          "repo": "OpenTheremin_V4_with_MIDI",
+          "tag": "v2.3.0",
+          "date": "2026-12-13T22:39:43Z",
+          "preview": false,
+          "assets": [
+            "OpenThereminV4-audio-midi-31250.hex",
+            "OpenThereminV4-midi-only-31250.hex",
+            "SHA256SUMS"
+          ]
+        },
+        {
+          "repo": "OpenTheremin_V4_with_MIDI",
+          "tag": "v2.2.0",
+          "date": "2026-12-13T10:59:24Z",
+          "preview": false,
+          "assets": [
+            "OpenThereminV4-controller-31250-bridge3-muted-v2.2.0.hex",
+            "OpenThereminV4-controller-v2.2.0-manifest.txt",
+            "SHA256SUMS"
+          ]
+        }
+      ],
+      "stable": "v2.3.0",
+      "stable_assets": [
+        "OpenThereminV4-audio-midi-31250.hex",
+        "OpenThereminV4-midi-only-31250.hex",
+        "SHA256SUMS"
+      ],
+      "recent": 2,
+      "fork": true,
+      "stars": 0,
+      "forks": 0
     },
     "rfm12b-calculator": {
       "sha": "cce001c6e0d7ec9f65690d9168f5d0424c377c44",
@@ -1093,11 +1188,11 @@
       "activity": {},
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": false,
       "stars": 2,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
     },
     "OpenThereminV4": {
       "sha": "71c73ad93ec0a0366fb0e692190a0a3ddb8e5cb7",
@@ -1118,11 +1213,165 @@
       "activity": {},
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": true,
       "stars": 0,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
+    },
+    "SDR-revival": {
+      "sha": "5740a7e63b7119c941ff1580dfb90ec6c9405503",
+      "commits": 100,
+      "lines": 29490,
+      "releases": 4,
+      "downloads": 255,
+      "ci": {
+        "state": "incomplete",
+        "revision": "5740a7e63b7119c941ff1580dfb90ec6c9405503",
+        "runs": [
+          49184265324,
+          49184265366
+        ],
+        "jobs": 33,
+        "steps": 12,
+        "evidence": 49184265324,
+        "successful_jobs": [
+          151304119928,
+          151304120216,
+          151304120221,
+          151304120257,
+          151304120263,
+          151304120266,
+          151304120268,
+          151304120269,
+          151304120286,
+          151304120295,
+          151304120297,
+          151304120303,
+          151304120323,
+          151304120348,
+          151304120354,
+          151304120364,
+          151304120375,
+          151304120402,
+          151304120405,
+          151304120417,
+          151304120432,
+          151304120439,
+          151304120445,
+          151304120451,
+          151304120460,
+          151304120496,
+          151304120580,
+          151304120784,
+          151304120787,
+          151304120837,
+          151304120871,
+          151305333129,
+          151305779886
+        ]
+      },
+      "languages": {
+        "Bourne Shell": 3945,
+        "C": 759,
+        "HTML": 363,
+        "JavaScript": 520,
+        "Python": 23859,
+        "make": 44
+      },
+      "activity": {
+        "2026-12-12": 48,
+        "2026-12-13": 51,
+        "2026-12-14": 1
+      },
+      "latest": [
+        {
+          "repo": "SDR-revival",
+          "tag": "v0.5.0",
+          "date": "2026-12-13T21:11:11Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz",
+            "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
+            "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz",
+            "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
+            "sdr-box_0.5.0_all.deb",
+            "sdrbox-0.5.0-py3-none-any.whl",
+            "sdrbox-0.5.0.tar.gz",
+            "sdrbox_0.5.0_all.deb",
+            "sdrdsp_0.5.0_all.deb",
+            "SHA256SUMS"
+          ]
+        },
+        {
+          "repo": "SDR-revival",
+          "tag": "v0.4.0",
+          "date": "2026-12-13T18:08:20Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "sdr-box-0.4.0-pi-raspios-2026-12-11-arm64.img.xz",
+            "sdr-box-0.4.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
+            "sdr-box-0.4.0-pi-ubuntu-26.04.1-arm64.img.xz",
+            "sdr-box-0.4.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
+            "sdr-box_0.4.0_all.deb",
+            "sdrbox-0.4.0-py3-none-any.whl",
+            "sdrbox-0.4.0.tar.gz",
+            "sdrbox_0.4.0_all.deb",
+            "sdrdsp_0.4.0_all.deb",
+            "SHA256SUMS"
+          ]
+        },
+        {
+          "repo": "SDR-revival",
+          "tag": "v0.3.0",
+          "date": "2026-12-13T14:21:03Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "sdr-box_0.3.0_all.deb",
+            "sdrbox-0.3.0-py3-none-any.whl",
+            "sdrbox-0.3.0.tar.gz",
+            "sdrbox_0.3.0_all.deb",
+            "sdrdsp_0.3.0_all.deb",
+            "SHA256SUMS"
+          ]
+        },
+        {
+          "repo": "SDR-revival",
+          "tag": "v0.2.0",
+          "date": "2026-12-13T11:16:22Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "sdr-box_0.2.0_all.deb",
+            "sdrbox-0.2.0-py3-none-any.whl",
+            "sdrbox-0.2.0.tar.gz",
+            "sdrbox_0.2.0_all.deb",
+            "sdrdsp_0.2.0_all.deb",
+            "SHA256SUMS"
+          ]
+        }
+      ],
+      "stable": "v0.5.0",
+      "stable_assets": [
+        "COMMIT-LOG.txt",
+        "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz",
+        "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
+        "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz",
+        "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
+        "sdr-box_0.5.0_all.deb",
+        "sdrbox-0.5.0-py3-none-any.whl",
+        "sdrbox-0.5.0.tar.gz",
+        "sdrbox_0.5.0_all.deb",
+        "sdrdsp_0.5.0_all.deb",
+        "SHA256SUMS"
+      ],
+      "recent": 4,
+      "fork": false,
+      "stars": 1,
+      "forks": 0
     },
     "rdrand": {
       "sha": "81099de2ff1f637bcf3814bd798c2484ff60c107",
@@ -1142,35 +1391,38 @@
       "activity": {},
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": true,
       "stars": 0,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
     },
     "recordbox": {
       "sha": "1af4667171bac912d8e1db2d8830a6266ad48c23",
       "commits": 677,
       "lines": 223439,
       "releases": 47,
-      "downloads": 1050,
+      "downloads": 1051,
       "ci": {
-        "state": "running",
+        "state": "passed",
         "revision": "1af4667171bac912d8e1db2d8830a6266ad48c23",
         "runs": [
           49180672066
         ],
-        "jobs": 7,
-        "steps": 21,
+        "jobs": 10,
+        "steps": 23,
         "evidence": 49180672066,
         "successful_jobs": [
           151292500243,
           151292544106,
           151292544160,
           151292544187,
+          151292544214,
           151292544215,
           151292544220,
-          151292544352
+          151292544352,
+          151308234803,
+          151308450718
         ]
       },
       "languages": {
@@ -1296,10 +1548,6 @@
         }
       ],
       "stable": "v0.11.1",
-      "recent": 47,
-      "fork": true,
-      "stars": 1,
-      "forks": 1,
       "stable_assets": [
         "COMMIT-LOG.txt",
         "Recordbox-0.11.1-linux-x86_64-cuda12.tar.gz",
@@ -1310,7 +1558,11 @@
         "Recordbox-0.11.1-windows-x86_64-cuda12.zip",
         "Recordbox-0.11.1-windows-x86_64.zip",
         "SHA256SUMS"
-      ]
+      ],
+      "recent": 47,
+      "fork": true,
+      "stars": 1,
+      "forks": 1
     },
     "onetagger": {
       "sha": "438284c496c4cc3ca8fd89876cbcc20f35d2e0cf",
@@ -1319,21 +1571,22 @@
       "releases": 26,
       "downloads": 949,
       "ci": {
-        "state": "running",
+        "state": "passed",
         "revision": "438284c496c4cc3ca8fd89876cbcc20f35d2e0cf",
         "runs": [
           48626205221,
           48626205316,
           48626205268
         ],
-        "jobs": 12,
-        "steps": 10,
-        "evidence": 48626205268,
+        "jobs": 16,
+        "steps": 11,
+        "evidence": 48626205221,
         "successful_jobs": [
           149437488174,
           149437489214,
           149437489680,
           149437489721,
+          151301579412,
           151301580395,
           151301580536,
           151301581435,
@@ -1341,7 +1594,10 @@
           151301628153,
           151301632555,
           151301632602,
-          151301635560
+          151301635560,
+          151308508745,
+          151308508781,
+          151308648600
         ]
       },
       "languages": {
@@ -1504,10 +1760,6 @@
         }
       ],
       "stable": "v2.6.7",
-      "recent": 26,
-      "fork": true,
-      "stars": 8,
-      "forks": 0,
       "stable_assets": [
         "OneTagger-linux-x64-cli.tar.gz",
         "OneTagger-linux-x64.tar.gz",
@@ -1526,7 +1778,11 @@
         "SHA256SUMS-macos-arm64.txt",
         "SHA256SUMS-macos-intel.txt",
         "SHA256SUMS-windows-x64.txt"
-      ]
+      ],
+      "recent": 26,
+      "fork": true,
+      "stars": 8,
+      "forks": 0
     },
     "hsync": {
       "commits": 3375,
@@ -1798,6 +2054,7 @@
           },
           "latest": [],
           "stable": null,
+          "stable_assets": [],
           "recent": 0,
           "fork": true,
           "stars": 0,
@@ -1930,6 +2187,7 @@
           },
           "latest": [],
           "stable": null,
+          "stable_assets": [],
           "recent": 0,
           "fork": true,
           "stars": 0,
@@ -2078,6 +2336,7 @@
           },
           "latest": [],
           "stable": null,
+          "stable_assets": [],
           "recent": 0,
           "fork": true,
           "stars": 0,
@@ -2217,6 +2476,7 @@
           },
           "latest": [],
           "stable": null,
+          "stable_assets": [],
           "recent": 0,
           "fork": true,
           "stars": 0,
@@ -2339,6 +2599,7 @@
           },
           "latest": [],
           "stable": null,
+          "stable_assets": [],
           "recent": 0,
           "fork": true,
           "stars": 0,
@@ -2586,10 +2847,6 @@
         }
       ],
       "stable": "v4.13.4-modern",
-      "recent": 19,
-      "fork": true,
-      "stars": 15,
-      "forks": 4,
       "stable_assets": [
         "dnsp-modern-4.13.4-1.el9.aarch64.rpm",
         "dnsp-modern-4.13.4-1.el9.x86_64.rpm",
@@ -2614,7 +2871,11 @@
         "dnsp-modern_4.13.4+ubuntu24.04_amd64.deb",
         "dnsp-modern_4.13.4+ubuntu24.04_arm64.deb",
         "SHA256SUMS"
-      ]
+      ],
+      "recent": 19,
+      "fork": true,
+      "stars": 15,
+      "forks": 4
     },
     "NSLU2-revival": {
       "sha": "eaf672813f9b8fdf13a79a4122e7a13358760147",
@@ -2650,11 +2911,11 @@
       },
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": false,
       "stars": 1,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
     },
     "QR-Rechnung": {
       "sha": "6912d318a51fdba203ded4755cc2fc2333c15af2",
@@ -2676,11 +2937,11 @@
       },
       "latest": [],
       "stable": null,
+      "stable_assets": [],
       "recent": 0,
       "fork": false,
       "stars": 1,
-      "forks": 0,
-      "stable_assets": []
+      "forks": 0
     }
   }
 }

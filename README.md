@@ -6,6 +6,8 @@
 
 The gallery links in `index.html` select the projects. Totals always cover the whole gallery, including when a category filter is active. HSYNC has one card for its guide, Desktop, Client, Server and Common repositories. Its badge counts components with matching workflow runs. All five repositories contribute to the totals.
 
+[OpenTheremin V4 MIDI](https://fantuznet.github.io/OpenTheremin_V4_with_MIDI/) opens the existing instrument on the organization's Pages site. The portfolio hosts the [SDR Revival guide](https://fantuz.github.io/SDR-revival/) and its simulated waterfall. Both cards measure the corresponding public repositories under `fantuznet`. The `FANTUZNET` set in [metrics.py](scripts/metrics.py) selects the owner for API requests, source archives, releases, downloads and CI links. Gallery keys must be unique across both accounts.
+
 Use the links near the heading to open three sections below the gallery.
 
 - **Development activity** covers 365 UTC calendar days through the current partial day, using commit dates on each default branch. Select a project or inspect a day with the slider, pointer or keyboard. Each column represents a week starting on Monday. Color levels start at 1, 5, 20 and 60 commits. The compact charts on the cards group 90 days into seven-day periods, with a shorter final period. Bar heights use a square root scale relative to that project.
@@ -20,7 +22,7 @@ Use the links near the heading to open three sections below the gallery.
 
 ## Publication
 
-[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. Only `_site/index.html` and `_site/favicon.ico` are published. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
+[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, favicon and `SDR-revival/index.html` from `_site`. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
 
 The checked-in HTML and `_metrics.json` provide an offline snapshot. The workflow refreshes metadata each time and reuses source line counts only when the revision matches. The latest generated HTML can differ from the snapshot.
 

@@ -5,7 +5,7 @@ import json
 import re
 import shutil
 
-from metrics import CARD, ROOT
+from metrics import CARD, ROOT, github_url
 from insights import resources, sections
 
 ICONS = {
@@ -33,7 +33,7 @@ def label(count, noun):
 
 
 def project(repo, data, name, suites):
-    url = "https://github.com/fantuz/" + repo
+    url = github_url(repo)
     if "components" in data:
         parts = data["components"]
         checked = [p["ci"] for p in parts.values() if p["ci"]["state"] != "none"]
@@ -45,7 +45,7 @@ def project(repo, data, name, suites):
         tests = label(steps, "test step") if steps else label(sum(c["jobs"] for c in checked), "CI job")
         stats = (f'<div class="stats"><span class="state {color}">{status}</span>'
                  f'<span>{icon("lines")}{data["lines"]:,} lines</span><span>{icon("test")}{tests}</span></div>')
-        links = " · ".join(f'<a href="https://github.com/fantuz/{key}/actions">{key.removeprefix("hsync-").title()}</a>'
+        links = " · ".join(f'<a href="{github_url(key)}/actions">{key.removeprefix("hsync-").title()}</a>'
                            for key in parts if key != "hsync")
         row = (f'<tr><th scope="row"><a href="./hsync/#docs">HSYNC · {len(parts)} repos</a></th>'
                f'<td>{data["commits"]:,}</td><td>{data["lines"]:,}</td><td>{data["releases"]:,}</td>'
@@ -155,3 +155,5 @@ if __name__ == "__main__":
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(output, "utf-8", newline="\n")
     shutil.copyfile(ROOT / "favicon.ico", site / "favicon.ico")
+    (site / "SDR-revival").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "SDR-revival/index.html", site / "SDR-revival/index.html")

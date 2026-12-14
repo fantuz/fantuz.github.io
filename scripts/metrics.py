@@ -22,7 +22,22 @@ START = (NOW - timedelta(days=364)).replace(hour=0, minute=0, second=0)
 HSYNC = ("hsync-desktop", "hsync-client", "hsync-server", "hsync-common")
 CLOC = "https://github.com/AlDanial/cloc/releases/download/v2.12/cloc-2.12.pl"
 DIGEST = "621592d34f835ef178115a1643f15ebc8e73ec1d47b5484c46376fc15b78f03e"
-CARD = re.compile(r'<article\b[^>]*>\s*<a href="\./([\w.-]+)/">')
+CARD = re.compile(r'<article\b[^>]*>\s*<a href="(?:\./|https://fantuznet\.github\.io/)([\w.-]+)/">')
+# Gallery keys are unique across owners. A project's website can be hosted
+# separately from its source, as with the SDR Revival guide.
+FANTUZNET = {"OpenTheremin_V4_with_MIDI", "SDR-revival"}
+
+
+def github_path(path):
+    repo = path.partition("/")[0]
+    owner = "fantuznet" if repo in FANTUZNET else "fantuz"
+    return f"{owner}/{path}"
+
+
+def github_url(repo):
+    return "https://github.com/" + github_path(repo)
+
+
 # Exclude packaged copies even when their HTML is different from the original JS.
 EXCLUDE = {
     "KORG-VOLCA-revival": {"studio.html", "docs/index.html", "recovery/index.html"},
@@ -52,7 +67,7 @@ def fetch(url, *, api=False):
 
 
 def request(path, **params):
-    url = "https://api.github.com/repos/fantuz/" + path + "?" + urlencode(params)
+    url = "https://api.github.com/repos/" + github_path(path) + "?" + urlencode(params)
     with fetch(url, api=True) as response:
         return json.load(response), response.headers.get("Link", "")
 
@@ -106,7 +121,7 @@ def count_lines(repo, sha, tool):
         raise ValueError("Invalid revision")
     with tempfile.TemporaryDirectory(dir=tool.parent) as temp:
         directory = Path(temp)
-        url = f"https://codeload.github.com/fantuz/{repo}/tar.gz/{sha}"
+        url = f"https://codeload.github.com/{github_path(repo)}/tar.gz/{sha}"
         count = 0
         # Never check out or run project code. Only copy regular source files,
         # with local names that preserve the language extension for cloc.
@@ -222,7 +237,7 @@ def ci(repo, branch, sha):
 
 def measure(repo, tool, previous):
     info, _ = request(repo)
-    if info["private"] or info["full_name"].lower() != "fantuz/" + repo.lower():
+    if info["private"] or info["full_name"].lower() != github_path(repo).lower():
         raise ValueError("Expected public portfolio repository")
     sha, commits = history(repo)
     languages = (previous["languages"] if previous.get("sha") == sha and "languages" in previous

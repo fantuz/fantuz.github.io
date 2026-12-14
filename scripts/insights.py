@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from html import escape
 import json
 from urllib.parse import quote
+from metrics import github_url
 
 
 def history(data, stop):
@@ -23,7 +24,7 @@ def sparkline(data, stop):
 
 
 def tag_url(repo, tag):
-    return "https://github.com/fantuz/" + repo + "/releases/tag/" + quote(tag, safe="")
+    return github_url(repo) + "/releases/tag/" + quote(tag, safe="")
 
 
 PLATFORMS = {
@@ -48,7 +49,7 @@ def resources(repo, data, stop):
     elif data.get("components"):
         label = f'<a href="./{repo}/#docs">4 components</a>'
     else:
-        label = f'<a href="https://github.com/fantuz/{repo}">Source ↗</a>'
+        label = f'<a href="{github_url(repo)}">Source ↗</a>'
     badges = "".join(f'<svg width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="{os}">'
                      f'<title>{os}</title><path d="{PLATFORMS[os][1]}" fill="currentColor" fill-rule="evenodd"/></svg>'
                      for os in platforms(data))
@@ -102,7 +103,7 @@ def releases(projects, names):
         label = names.get(repo, repo)
         files = []
         for asset in row["assets"]:
-            link = f'https://github.com/fantuz/{repo}/releases/download/{quote(tag, safe="")}/{quote(asset, safe="")}'
+            link = f'{github_url(repo)}/releases/download/{quote(tag, safe="")}/{quote(asset, safe="")}'
             files.append(f'<a href="{link}">{escape(asset)}</a>')
         links = (f'<details class="downloads"><summary>Downloads ({len(files)})</summary><div>{"".join(files)}</div></details>'
                  if files else f'<a href="{url}">Source archives ↗</a>')
