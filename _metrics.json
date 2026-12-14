@@ -1075,30 +1075,6 @@
       "forks": 0,
       "stable_assets": []
     },
-    "rfm12b-calculator": {
-      "sha": "cce001c6e0d7ec9f65690d9168f5d0424c377c44",
-      "commits": 14,
-      "lines": 126,
-      "releases": 0,
-      "downloads": 0,
-      "ci": {
-        "state": "none",
-        "jobs": 0,
-        "steps": 0
-      },
-      "languages": {
-        "C/C++ Header": 36,
-        "Objective-C": 90
-      },
-      "activity": {},
-      "latest": [],
-      "stable": null,
-      "recent": 0,
-      "fork": false,
-      "stars": 2,
-      "forks": 0,
-      "stable_assets": []
-    },
     "OpenThereminV4": {
       "sha": "71c73ad93ec0a0366fb0e692190a0a3ddb8e5cb7",
       "commits": 22,
@@ -1114,30 +1090,6 @@
         "Arduino Sketch": 7,
         "C++": 550,
         "C/C++ Header": 8500
-      },
-      "activity": {},
-      "latest": [],
-      "stable": null,
-      "recent": 0,
-      "fork": true,
-      "stars": 0,
-      "forks": 0,
-      "stable_assets": []
-    },
-    "rdrand": {
-      "sha": "81099de2ff1f637bcf3814bd798c2484ff60c107",
-      "commits": 13,
-      "lines": 59,
-      "releases": 0,
-      "downloads": 0,
-      "ci": {
-        "state": "none",
-        "jobs": 0,
-        "steps": 0
-      },
-      "languages": {
-        "Assembly": 55,
-        "Go": 4
       },
       "activity": {},
       "latest": [],

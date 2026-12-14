@@ -78,8 +78,6 @@ def history(repo):
 
 def source_file(repo, name):
     path = PurePosixPath(name)
-    if repo == "rfm12b-calculator" and name.startswith(("branches/", "RFM12B Command Calculator - JeeLabs")):
-        return False
     if (name in EXCLUDE.get(repo, set()) or IGNORED.intersection(path.parts)
             or ".min." in path.name or ".bundle." in path.name
             or name.startswith("cmd/entropy-server/internal/wordlist/data/")):
