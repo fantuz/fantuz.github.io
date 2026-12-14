@@ -52,11 +52,11 @@ SOURCE = set("""
 """.split())
 
 
-def fetch(url, *, api=False):
+def fetch(url, *, api=False, token=None):
     headers = {"User-Agent": "fantuz-browser-studio"}
     # Credentials only go to GitHub's REST API. Source archives are public.
-    if api and os.getenv("GH_TOKEN"):
-        headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+    if api and (token or os.getenv("GH_TOKEN")):
+        headers["Authorization"] = "Bearer " + (token or os.environ["GH_TOKEN"])
     for attempt in range(3):
         try:
             return urlopen(Request(url, headers=headers), timeout=60)
@@ -66,9 +66,9 @@ def fetch(url, *, api=False):
             time.sleep(2 ** attempt)
 
 
-def request(path, **params):
+def request(path, *, token=None, **params):
     url = "https://api.github.com/repos/" + github_path(path) + "?" + urlencode(params)
-    with fetch(url, api=True) as response:
+    with fetch(url, api=True, token=token) as response:
         return json.load(response), response.headers.get("Link", "")
 
 
@@ -88,7 +88,8 @@ def history(repo):
     last = re.search(r'[?&]page=(\d+)[^>]*>;\s*rel="last"', links)
     if not result or ('rel="next"' in links and not last):
         raise ValueError("Cannot count the history of " + repo)
-    return result[0]["sha"], int(last[1]) if last else 1
+    tip = result[0]
+    return tip["sha"], int(last[1]) if last else 1, tip["commit"]["committer"]["date"]
 
 
 def source_file(repo, name):
@@ -239,7 +240,7 @@ def measure(repo, tool, previous):
     info, _ = request(repo)
     if info["private"] or info["full_name"].lower() != github_path(repo).lower():
         raise ValueError("Expected public portfolio repository")
-    sha, commits = history(repo)
+    sha, commits, committed = history(repo)
     languages = (previous["languages"] if previous.get("sha") == sha and "languages" in previous
                  else count_lines(repo, sha, tool))
     lines = sum(languages.values())
@@ -251,7 +252,7 @@ def measure(repo, tool, previous):
     recent = [r for r in records if r["date"][:10] >= (NOW - timedelta(days=29)).date().isoformat()]
     checks = ci(repo, info["default_branch"], sha)
     print(repo, sha[:8], commits, lines, releases, downloads, checks["state"], flush=True)
-    return dict(sha=sha, commits=commits, lines=lines, releases=releases,
+    return dict(sha=sha, committed=committed, commits=commits, lines=lines, releases=releases,
                 downloads=downloads, ci=checks, languages=languages, activity=days,
                 latest=records[:5], stable=stable.get("tag"), stable_assets=stable.get("assets", []),
                 recent=len(recent), fork=info["fork"],

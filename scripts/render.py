@@ -7,8 +7,14 @@ import shutil
 
 from metrics import CARD, ROOT, github_url
 from insights import resources, sections
+from traffic import repositories
 
 ICONS = {
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+    "clones": '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/>',
+    "cloners": '<circle cx="6" cy="5" r="2.4"/><circle cx="18" cy="5" r="2.4"/><circle cx="12" cy="19" r="2.4"/><path d="M6 8v1q0 3 3 3h6q3 0 3-3V8m-6 4v4"/>',
+    "views": '<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    "visitors": '<circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m0-18a4 4 0 0 1 0 8m2 3q4 1 4 6"/>',
     "commits": '<circle cx="12" cy="12" r="5"/><path d="M2 12h5m10 0h5"/>',
     "lines": '<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>',
     "releases": '<path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>',
@@ -32,8 +38,23 @@ def label(count, noun):
     return f"{count:,} {noun}" + ("" if count == 1 else "s")
 
 
+def tip(repo, data):
+    parts = data.get("components", {repo: data})
+    slug, record = max(parts.items(), key=lambda part: part[1]["committed"])
+    return record["committed"], slug, record["sha"]
+
+
+def commit_link(latest, *, show_repo=False):
+    stamp, slug, sha = latest
+    label = datetime.fromisoformat(stamp).strftime("%d %b %Y · %H:%M UTC")
+    prefix = escape(slug) + " · " if show_repo else ""
+    return (f'<a href="{github_url(slug)}/commit/{sha}" title="{escape(slug)} · {sha[:8]}">'
+            f'{prefix}<time datetime="{stamp}">{label}</time></a>')
+
+
 def project(repo, data, name, suites):
     url = github_url(repo)
+    last = commit_link(tip(repo, data))
     if "components" in data:
         parts = data["components"]
         checked = [p["ci"] for p in parts.values() if p["ci"]["state"] != "none"]
@@ -48,7 +69,7 @@ def project(repo, data, name, suites):
         links = " · ".join(f'<a href="{github_url(key)}/actions">{key.removeprefix("hsync-").title()}</a>'
                            for key in parts if key != "hsync")
         row = (f'<tr><th scope="row"><a href="./hsync/#docs">HSYNC · {len(parts)} repos</a></th>'
-               f'<td>{data["commits"]:,}</td><td>{data["lines"]:,}</td><td>{data["releases"]:,}</td>'
+               f'<td>{data["commits"]:,}</td><td>{data["lines"]:,}</td><td>{last}</td><td>{data["releases"]:,}</td>'
                f'<td>{data["downloads"]:,}</td><td>{status}</td><td>{links}</td></tr>')
         return stats, row
     ci, sha = data["ci"], data["sha"]
@@ -80,6 +101,7 @@ def project(repo, data, name, suites):
     row = (f'<tr><th scope="row"><a href="{url}">{escape(name)}</a></th>'
            f'<td><a href="{url}/commits/{sha}/">{data["commits"]:,}</a></td>'
            f'<td><a href="{url}/tree/{sha}">{data["lines"]:,}</a></td>'
+           f'<td>{last}</td>'
            f'<td><a href="{url}/releases">{data["releases"]:,}</a></td>'
            f'<td>{data["downloads"]:,}</td><td><a href="{checks}">{status}</a></td>'
            f'<td>{report}</td></tr>')
@@ -92,18 +114,23 @@ def totals(snapshot, rows):
     for key, caption in LABELS.items():
         number = sum(item[key] for item in entries)
         blocks.append(f'<span class="metric">{icon(key)}<span><b>{number:,}</b>{caption}</span></span>')
+    latest = max(tip(repo, item) for repo, item in snapshot["projects"].items())
     stamp = snapshot["updated"]
+    day = datetime.fromisoformat(latest[0]).strftime("%d %b")
+    blocks.append(f'<span class="metric" title="{escape(latest[1])} · {latest[0]}">{icon("clock")}'
+                  f'<span><time id="last-commit" datetime="{latest[0]}">{day}</time>Last commit</span></span>')
     date = datetime.fromisoformat(stamp).strftime("%d %b %Y")
     return f'''<!-- totals -->
-<details class="activity">
+<details class="activity counters">
 <summary>
 {chr(10).join(blocks)}
 <span class="updated"><span><strong>{len(entries)} projects</strong><time datetime="{stamp}">{date}</time></span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
+<p class="tip">Latest commit · {commit_link(latest, show_repo=True)}</p>
 <div class="scroll" role="region" aria-label="Statistics by project" tabindex="0">
 <table aria-label="Project totals and build results">
-<thead><tr><th scope="col">Project</th><th scope="col">Commits</th><th scope="col">Lines of code</th><th scope="col">Releases</th><th scope="col">Downloads</th><th scope="col">Build</th><th scope="col">Test results</th></tr></thead>
+<thead><tr><th scope="col">Project</th><th scope="col">Commits</th><th scope="col">Lines of code</th><th scope="col">Last commit</th><th scope="col">Releases</th><th scope="col">Downloads</th><th scope="col">Build</th><th scope="col">Test results</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody></table></div>
@@ -116,7 +143,62 @@ def totals(snapshot, rows):
 <!-- /totals -->'''
 
 
-def render(html, snapshot, suites):
+TRAFFIC = [
+    ("clones", "clones", "count", "Clones"),
+    ("cloners", "clones", "unique", "Unique cloners"),
+    ("views", "views", "count", "Page views"),
+    ("visitors", "views", "unique", "Unique visitors"),
+]
+
+
+def traffic_panel(projects, reports):
+    repos = repositories(projects)
+    available = [reports[k] for k in repos if reports.get(k)]
+    dates = sorted({item["captured"] for item in available})
+    def date_label(stamp):
+        return datetime.fromisoformat(stamp).strftime("%d %b %Y")
+    captured = date_label(dates[0]) if dates else "Unavailable"
+    if dates and dates[0][:10] != dates[-1][:10]:
+        captured += " – " + date_label(dates[-1])
+    coverage = f"{len(available)} of {len(repos)} repositories"
+    stats, headers = [], []
+    for symbol, source, key, title in TRAFFIC:
+        total = sum(report[source][key] for report in available)
+        value = f"{total:,}" if available else "—"
+        stats.append(f'<span class="metric">{icon(symbol)}<span><strong>{value}</strong>'
+                     f'{title}{"*" if key == "unique" else ""}</span></span>')
+        headers.append(f'<th scope="col">{title}</th>')
+    rows = []
+    for repo in sorted(repos, key=lambda k: -(reports[k]["views"]["count"] if reports.get(k) else -1)):
+        data = reports.get(repo)
+        name = f'<th scope="row"><a href="{github_url(repo)}">{escape(repo)}</a></th>'
+        if not data:
+            rows.append(f'<tr>{name}<td colspan="6">No traffic report</td></tr>')
+            continue
+        cells = "".join(f'<td>{data[source][key]:,}</td>' for _, source, key, _ in TRAFFIC)
+        days = [data[k]["last"] for k in ("clones", "views")]
+        through = [date_label(day) if day else "—" for day in days]
+        last = through[0] if days[0] == days[1] else " / ".join(through)
+        rows.append(f'<tr>{name}{cells}<td>{last}</td><td>{date_label(data["captured"])}</td></tr>')
+    return f'''<details id="traffic" class="traffic counters">
+<summary>
+<span class="traffic-label">GitHub traffic<small>14 days per repo</small></span>
+{chr(10).join(stats)}
+<span class="updated"><span><strong>{coverage if len(available) != len(repos) else "Collected"}</strong>{captured}</span>{icon("expand")}</span>
+</summary>
+<div class="breakdown">
+<p>These are visits to GitHub repositories and full clones. Visits to the Browser Studio website are separate.</p>
+<p>* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.</p>
+<p>Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Repository traffic">
+<table aria-label="GitHub traffic by repository">
+<thead><tr><th scope="col">Repository</th>{"".join(headers)}<th scope="col">Last day · clones / views</th><th scope="col">Collected</th></tr></thead>
+<tbody>{chr(10).join(rows)}</tbody>
+</table></div>
+</div></details>'''
+
+
+def render(html, snapshot, suites, reports):
     cards = CARD.findall(html)
     if not cards or len(set(cards)) != len(cards) or set(cards) != set(snapshot["projects"]):
         raise ValueError("Snapshot and gallery disagree")
@@ -136,7 +218,9 @@ def render(html, snapshot, suites):
         return re.sub(r'(?:<div class="extras">.*?</div>)?</article>$',
                       lambda _: extra + '</article>', card)
     page = re.sub(r"<article\b.*?</article>", decorate, html, flags=re.S)
-    page, count = re.subn(r"<!-- totals -->.*?<!-- /totals -->", lambda _: totals(snapshot, rows),
+    summary = totals(snapshot, rows).replace("<!-- /totals -->",
+        traffic_panel(snapshot["projects"], reports) + "\n<!-- /totals -->")
+    page, count = re.subn(r"<!-- totals -->.*?<!-- /totals -->", lambda _: summary,
                           page, flags=re.S)
     if count != 1 or len(rows) != len(cards):
         raise ValueError("Missing totals or project cards")
@@ -150,7 +234,8 @@ def render(html, snapshot, suites):
 if __name__ == "__main__":
     snapshot = json.loads((ROOT / "_metrics.json").read_text("utf-8"))
     suites = json.loads((ROOT / "scripts/suites.json").read_text("utf-8"))
-    output = render((ROOT / "index.html").read_text("utf-8"), snapshot, suites)
+    reports = json.loads((ROOT / "_traffic.json").read_text("utf-8"))
+    output = render((ROOT / "index.html").read_text("utf-8"), snapshot, suites, reports)
     site = ROOT / "_site"
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(output, "utf-8", newline="\n")

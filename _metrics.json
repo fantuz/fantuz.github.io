@@ -1,45 +1,91 @@
 {
-  "updated": "2026-12-14T00:50Z",
+  "updated": "2026-12-14T04:24Z",
   "projects": {
     "KORG-VOLCA-revival": {
-      "sha": "f3bc89272ed30372e6e8cbb54965d7b192876297",
-      "commits": 41,
-      "lines": 21655,
-      "releases": 10,
-      "downloads": 215,
+      "sha": "9efb16e2307a59f5d169d97fce1af4d8d3817812",
+      "committed": "2026-12-14T02:52:29Z",
+      "commits": 45,
+      "lines": 24822,
+      "releases": 14,
+      "downloads": 267,
       "ci": {
         "state": "passed",
-        "revision": "f3bc89272ed30372e6e8cbb54965d7b192876297",
+        "revision": "5d09467b51f88e1d8efd236afaa3294a9f8b86ce",
         "runs": [
-          49179890183,
-          49179856380
+          49201211270
         ],
-        "jobs": 6,
+        "jobs": 1,
         "steps": 0,
-        "evidence": 49179890183,
+        "evidence": 49201211270,
         "successful_jobs": [
-          151289894434,
-          151289894673,
-          151289894745,
-          151289894778,
-          151290001908,
-          151290428282
+          151358983461
         ]
       },
       "languages": {
         "Assembly": 717,
-        "CSS": 506,
-        "HTML": 1292,
-        "JavaScript": 9500,
+        "CSS": 580,
+        "HTML": 1384,
+        "JavaScript": 12483,
         "Lua": 122,
         "PowerShell": 30,
-        "Python": 9488
+        "Python": 9506
       },
       "activity": {
         "2026-12-12": 4,
-        "2026-12-13": 37
+        "2026-12-13": 37,
+        "2026-12-14": 4
       },
       "latest": [
+        {
+          "repo": "KORG-VOLCA-revival",
+          "tag": "studio-v1.5.0",
+          "date": "2026-12-14T02:50:42Z",
+          "preview": false,
+          "assets": [
+            "SHA256SUMS.txt",
+            "Volca-Revival-Studio-1.5-portable.zip"
+          ]
+        },
+        {
+          "repo": "KORG-VOLCA-revival",
+          "tag": "studio-v1.5.0-beta.1",
+          "date": "2026-12-14T02:50:41Z",
+          "preview": true,
+          "assets": [
+            "SHA256SUMS.txt",
+            "Volca-Revival-Studio-1.5.0-beta.1-linux-amd64.tar.gz",
+            "Volca-Revival-Studio-1.5.0-beta.1-macos-arm64.dmg",
+            "Volca-Revival-Studio-1.5.0-beta.1-macos-x64.dmg",
+            "Volca-Revival-Studio-1.5.0-beta.1-windows-x64-setup.exe",
+            "Volca-Revival-Studio-1.5.0-beta.1-windows-x64.zip",
+            "volca-revival-studio_1.5.0-beta.1_amd64.deb"
+          ]
+        },
+        {
+          "repo": "KORG-VOLCA-revival",
+          "tag": "studio-v1.4.0",
+          "date": "2026-12-14T02:04:51Z",
+          "preview": false,
+          "assets": [
+            "SHA256SUMS.txt",
+            "Volca-Revival-Studio-1.4-portable.zip"
+          ]
+        },
+        {
+          "repo": "KORG-VOLCA-revival",
+          "tag": "studio-v1.4.0-beta.1",
+          "date": "2026-12-14T02:04:50Z",
+          "preview": true,
+          "assets": [
+            "SHA256SUMS.txt",
+            "Volca-Revival-Studio-1.4.0-beta.1-linux-amd64.tar.gz",
+            "Volca-Revival-Studio-1.4.0-beta.1-macos-arm64.dmg",
+            "Volca-Revival-Studio-1.4.0-beta.1-macos-x64.dmg",
+            "Volca-Revival-Studio-1.4.0-beta.1-windows-x64-setup.exe",
+            "Volca-Revival-Studio-1.4.0-beta.1-windows-x64.zip",
+            "volca-revival-studio_1.4.0-beta.1_amd64.deb"
+          ]
+        },
         {
           "repo": "KORG-VOLCA-revival",
           "tag": "studio-v1.3.0",
@@ -49,124 +95,62 @@
             "SHA256SUMS.txt",
             "Volca-Revival-Studio-1.3-portable.zip"
           ]
-        },
-        {
-          "repo": "KORG-VOLCA-revival",
-          "tag": "studio-v1.3.0-beta.1",
-          "date": "2026-12-13T23:40:26Z",
-          "preview": true,
-          "assets": [
-            "SHA256SUMS.txt",
-            "Volca-Revival-Studio-1.3.0-beta.1-linux-amd64.tar.gz",
-            "Volca-Revival-Studio-1.3.0-beta.1-macos-arm64.dmg",
-            "Volca-Revival-Studio-1.3.0-beta.1-macos-x64.dmg",
-            "Volca-Revival-Studio-1.3.0-beta.1-windows-x64-setup.exe",
-            "Volca-Revival-Studio-1.3.0-beta.1-windows-x64.zip",
-            "volca-revival-studio_1.3.0-beta.1_amd64.deb"
-          ]
-        },
-        {
-          "repo": "KORG-VOLCA-revival",
-          "tag": "studio-v1.2.0-beta.1",
-          "date": "2026-12-13T23:02:44Z",
-          "preview": true,
-          "assets": [
-            "SHA256SUMS.txt",
-            "Volca-Revival-Studio-1.2-beta.1-portable.zip",
-            "Volca-Revival-Studio-1.2.0-beta.1-linux-amd64.tar.gz",
-            "Volca-Revival-Studio-1.2.0-beta.1-macos-arm64.dmg",
-            "Volca-Revival-Studio-1.2.0-beta.1-macos-x64.dmg",
-            "Volca-Revival-Studio-1.2.0-beta.1-windows-x64-setup.exe",
-            "Volca-Revival-Studio-1.2.0-beta.1-windows-x64.zip",
-            "volca-revival-studio_1.2.0-beta.1_amd64.deb"
-          ]
-        },
-        {
-          "repo": "KORG-VOLCA-revival",
-          "tag": "studio-v1.1.0-beta.2",
-          "date": "2026-12-13T22:45:32Z",
-          "preview": true,
-          "assets": [
-            "SHA256SUMS.txt",
-            "Volca-Revival-Studio-1.1-beta.2-portable.zip",
-            "Volca-Revival-Studio-1.1.0-beta.2-linux-amd64.tar.gz",
-            "Volca-Revival-Studio-1.1.0-beta.2-macos-arm64.dmg",
-            "Volca-Revival-Studio-1.1.0-beta.2-macos-x64.dmg",
-            "Volca-Revival-Studio-1.1.0-beta.2-windows-x64-setup.exe",
-            "Volca-Revival-Studio-1.1.0-beta.2-windows-x64.zip",
-            "volca-revival-studio_1.1.0-beta.2_amd64.deb"
-          ]
-        },
-        {
-          "repo": "KORG-VOLCA-revival",
-          "tag": "studio-v1.1.0-beta.1",
-          "date": "2026-12-13T22:11:18Z",
-          "preview": true,
-          "assets": [
-            "SHA256SUMS.txt",
-            "Volca-Revival-Studio-1.1-beta.1-portable.zip",
-            "Volca-Revival-Studio-1.1.0-beta.1-linux-amd64.tar.gz",
-            "Volca-Revival-Studio-1.1.0-beta.1-macos-arm64.dmg",
-            "Volca-Revival-Studio-1.1.0-beta.1-macos-x64.dmg",
-            "Volca-Revival-Studio-1.1.0-beta.1-windows-x64-setup.exe",
-            "Volca-Revival-Studio-1.1.0-beta.1-windows-x64.zip",
-            "volca-revival-studio_1.1.0-beta.1_amd64.deb"
-          ]
         }
       ],
-      "stable": "studio-v1.3.0",
+      "stable": "studio-v1.5.0",
       "stable_assets": [
         "SHA256SUMS.txt",
-        "Volca-Revival-Studio-1.3-portable.zip"
+        "Volca-Revival-Studio-1.5-portable.zip"
       ],
-      "recent": 10,
+      "recent": 14,
       "fork": false,
-      "stars": 0,
+      "stars": 1,
       "forks": 0
     },
     "entropy-service": {
-      "sha": "9db470bc2d9de8b291ee86d69cd12063ecb69187",
-      "commits": 444,
-      "lines": 67512,
+      "sha": "22e85bb19e61239d46a43b709572bfd17fd4ce0f",
+      "committed": "2026-12-14T01:05:51Z",
+      "commits": 445,
+      "lines": 69283,
       "releases": 40,
-      "downloads": 1395,
+      "downloads": 1403,
       "ci": {
         "state": "passed",
-        "revision": "9db470bc2d9de8b291ee86d69cd12063ecb69187",
+        "revision": "22e85bb19e61239d46a43b709572bfd17fd4ce0f",
         "runs": [
-          49166920431,
-          49166920495,
-          49166920461
+          49189371832,
+          49189371801,
+          49189372014
         ],
         "jobs": 25,
         "steps": 72,
-        "evidence": 49166920431,
+        "evidence": 49189371832,
         "successful_jobs": [
-          151248499815,
-          151248500124,
-          151248500582,
-          151248500599,
-          151248500762,
-          151248540134,
-          151248540149,
-          151248550261,
-          151248550292,
-          151248550317,
-          151248550329,
-          151248550348,
-          151248550350,
-          151248550357,
-          151248550376,
-          151248550465,
-          151248550699,
-          151248550749,
-          151248976363,
-          151248976378,
-          151248976451,
-          151250277182,
-          151257701183,
-          151258450065,
-          151258516951
+          151320634595,
+          151320634919,
+          151320635014,
+          151320636104,
+          151320636324,
+          151320671845,
+          151320671862,
+          151320709424,
+          151320709442,
+          151320709492,
+          151320709574,
+          151320709592,
+          151320709603,
+          151320709615,
+          151320709628,
+          151320709660,
+          151320710017,
+          151320710076,
+          151321145549,
+          151321145551,
+          151321145615,
+          151321650114,
+          151328962056,
+          151332305179,
+          151332370765
         ]
       },
       "languages": {
@@ -174,13 +158,13 @@
         "Bourne Shell": 447,
         "C": 782,
         "C/C++ Header": 136,
-        "CSS": 853,
+        "CSS": 1092,
         "Dockerfile": 54,
-        "Go": 36353,
-        "HTML": 1987,
-        "JavaScript": 7100,
+        "Go": 36381,
+        "HTML": 2204,
+        "JavaScript": 8269,
         "Objective-C": 47,
-        "Python": 19603,
+        "Python": 19721,
         "Ruby": 41,
         "Swift": 25,
         "make": 31
@@ -246,7 +230,8 @@
         "2026-12-10": 6,
         "2026-12-11": 4,
         "2026-12-12": 7,
-        "2026-12-13": 1
+        "2026-12-13": 1,
+        "2026-12-14": 1
       },
       "latest": [
         {
@@ -461,35 +446,36 @@
       "forks": 2
     },
     "OpenTheremin-Bridge": {
-      "sha": "bee3e82e106fec373ab406fe97697e9bebc4154a",
-      "commits": 55,
-      "lines": 8203,
-      "releases": 7,
-      "downloads": 137,
+      "sha": "009a89751b11c6cd115c827f97e8c3f4db7413ca",
+      "committed": "2026-12-14T01:29:34Z",
+      "commits": 58,
+      "lines": 8490,
+      "releases": 8,
+      "downloads": 155,
       "ci": {
         "state": "passed",
-        "revision": "bee3e82e106fec373ab406fe97697e9bebc4154a",
+        "revision": "009a89751b11c6cd115c827f97e8c3f4db7413ca",
         "runs": [
-          49180410315,
-          49180410522
+          49193103341,
+          49193103535
         ],
         "jobs": 13,
         "steps": 4,
-        "evidence": 49180410315,
+        "evidence": 49193103341,
         "successful_jobs": [
-          151291665907,
-          151291666191,
-          151291666204,
-          151291666237,
-          151291666252,
-          151291666467,
-          151291666471,
-          151291666514,
-          151291666528,
-          151291666537,
-          151291666581,
-          151291666601,
-          151291666626
+          151332687265,
+          151332687292,
+          151332687311,
+          151332687402,
+          151332687470,
+          151332687488,
+          151332687513,
+          151332687518,
+          151332687523,
+          151332687550,
+          151332687577,
+          151332687604,
+          151332687640
         ]
       },
       "languages": {
@@ -500,15 +486,33 @@
         "JavaScript": 177,
         "PowerShell": 509,
         "Python": 273,
-        "Rust": 5563
+        "Rust": 5850
       },
       "activity": {
         "2026-12-10": 6,
         "2026-12-11": 8,
         "2026-12-12": 10,
-        "2026-12-13": 31
+        "2026-12-13": 32,
+        "2026-12-14": 2
       },
       "latest": [
+        {
+          "repo": "OpenTheremin-Bridge",
+          "tag": "v0.5.1",
+          "date": "2026-12-14T01:52:37Z",
+          "preview": false,
+          "assets": [
+            "opentheremin-bridge-v0.5.1-aarch64-apple-darwin.dmg",
+            "opentheremin-bridge-v0.5.1-aarch64-apple-darwin.tar.gz",
+            "opentheremin-bridge-v0.5.1-x86_64-apple-darwin.dmg",
+            "opentheremin-bridge-v0.5.1-x86_64-apple-darwin.tar.gz",
+            "opentheremin-bridge-v0.5.1-x86_64-pc-windows-msvc-setup.exe",
+            "opentheremin-bridge-v0.5.1-x86_64-pc-windows-msvc.zip",
+            "opentheremin-bridge-v0.5.1-x86_64-unknown-linux-gnu.tar.gz",
+            "opentheremin-bridge_0.5.1_amd64.deb",
+            "SHA256SUMS"
+          ]
+        },
         {
           "repo": "OpenTheremin-Bridge",
           "tag": "v0.5.0",
@@ -576,76 +580,62 @@
             "opentheremin-bridge_0.2.2_amd64.deb",
             "SHA256SUMS"
           ]
-        },
-        {
-          "repo": "OpenTheremin-Bridge",
-          "tag": "v0.2.1",
-          "date": "2026-12-13T10:59:30Z",
-          "preview": false,
-          "assets": [
-            "opentheremin-bridge-v0.2.1-aarch64-apple-darwin.dmg",
-            "opentheremin-bridge-v0.2.1-aarch64-apple-darwin.tar.gz",
-            "opentheremin-bridge-v0.2.1-x86_64-pc-windows-msvc-setup.exe",
-            "opentheremin-bridge-v0.2.1-x86_64-pc-windows-msvc.zip",
-            "opentheremin-bridge-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
-            "opentheremin-bridge_0.2.1_amd64.deb",
-            "SHA256SUMS"
-          ]
         }
       ],
-      "stable": "v0.5.0",
+      "stable": "v0.5.1",
       "stable_assets": [
-        "opentheremin-bridge-v0.5.0-aarch64-apple-darwin.dmg",
-        "opentheremin-bridge-v0.5.0-aarch64-apple-darwin.tar.gz",
-        "opentheremin-bridge-v0.5.0-x86_64-apple-darwin.dmg",
-        "opentheremin-bridge-v0.5.0-x86_64-apple-darwin.tar.gz",
-        "opentheremin-bridge-v0.5.0-x86_64-pc-windows-msvc-setup.exe",
-        "opentheremin-bridge-v0.5.0-x86_64-pc-windows-msvc.zip",
-        "opentheremin-bridge-v0.5.0-x86_64-unknown-linux-gnu.tar.gz",
-        "opentheremin-bridge_0.5.0_amd64.deb",
+        "opentheremin-bridge-v0.5.1-aarch64-apple-darwin.dmg",
+        "opentheremin-bridge-v0.5.1-aarch64-apple-darwin.tar.gz",
+        "opentheremin-bridge-v0.5.1-x86_64-apple-darwin.dmg",
+        "opentheremin-bridge-v0.5.1-x86_64-apple-darwin.tar.gz",
+        "opentheremin-bridge-v0.5.1-x86_64-pc-windows-msvc-setup.exe",
+        "opentheremin-bridge-v0.5.1-x86_64-pc-windows-msvc.zip",
+        "opentheremin-bridge-v0.5.1-x86_64-unknown-linux-gnu.tar.gz",
+        "opentheremin-bridge_0.5.1_amd64.deb",
         "SHA256SUMS"
       ],
-      "recent": 7,
+      "recent": 8,
       "fork": false,
       "stars": 0,
       "forks": 0
     },
     "prolink": {
-      "sha": "b987ae200ed9a8b720fa94b63399d3578fcf9eb2",
-      "commits": 263,
-      "lines": 56237,
+      "sha": "1254073ad04e1800760969295b388eeeb2afd41e",
+      "committed": "2026-12-14T01:52:58Z",
+      "commits": 265,
+      "lines": 56359,
       "releases": 8,
       "downloads": 351,
       "ci": {
         "state": "passed",
-        "revision": "b987ae200ed9a8b720fa94b63399d3578fcf9eb2",
+        "revision": "1254073ad04e1800760969295b388eeeb2afd41e",
         "runs": [
-          49161726672,
-          49161726729,
-          49161726702,
-          49161726680
+          49194634347,
+          49194634336,
+          49194634259,
+          49194634235
         ],
         "jobs": 17,
-        "steps": 9,
-        "evidence": 49161726672,
+        "steps": 24,
+        "evidence": 49194634347,
         "successful_jobs": [
-          151231957347,
-          151231957372,
-          151231957573,
-          151231957636,
-          151231957639,
-          151231957641,
-          151231957644,
-          151231957683,
-          151231957702,
-          151231957718,
-          151231957843,
-          151231957877,
-          151231957889,
-          151231957899,
-          151231957933,
-          151231957975,
-          151231958052
+          151337593493,
+          151337593527,
+          151337593821,
+          151337593825,
+          151337593866,
+          151337593867,
+          151337593879,
+          151337593882,
+          151337593904,
+          151337594006,
+          151337594028,
+          151337594137,
+          151337594311,
+          151337594491,
+          151337594564,
+          151337594644,
+          151337594672
         ]
       },
       "languages": {
@@ -653,7 +643,7 @@
         "PowerShell": 292,
         "Python": 3157,
         "Ruby": 39,
-        "Rust": 52361
+        "Rust": 52483
       },
       "activity": {
         "2026-07-31": 53,
@@ -672,7 +662,8 @@
         "2026-12-10": 4,
         "2026-12-11": 13,
         "2026-12-12": 47,
-        "2026-12-13": 24
+        "2026-12-13": 24,
+        "2026-12-14": 2
       },
       "latest": [
         {
@@ -853,42 +844,43 @@
       "forks": 0
     },
     "rekordbox-migration-helper": {
-      "sha": "83b33a785ef3f0a94d49bc3c890ed4c07a914968",
-      "commits": 1008,
-      "lines": 91875,
-      "releases": 60,
-      "downloads": 1178,
+      "sha": "09d3f8ce5924653dc1d2bb0d0944d204779e4a00",
+      "committed": "2026-12-14T03:47:38Z",
+      "commits": 1040,
+      "lines": 93249,
+      "releases": 61,
+      "downloads": 1210,
       "ci": {
-        "state": "incomplete",
-        "revision": "83b33a785ef3f0a94d49bc3c890ed4c07a914968",
+        "state": "failed",
+        "revision": "09d3f8ce5924653dc1d2bb0d0944d204779e4a00",
         "runs": [
-          49179204241,
-          49179204341
+          49207779506,
+          49207779516
         ],
-        "jobs": 12,
+        "jobs": 13,
         "steps": 8,
-        "evidence": 49179204241,
+        "evidence": 49207779516,
         "successful_jobs": [
-          151287794740,
-          151287794878,
-          151287794991,
-          151287795006,
-          151287795017,
-          151287795023,
-          151287795075,
-          151287795099,
-          151287795133,
-          151287795173,
-          151288084909
+          151380103433,
+          151380103659,
+          151380103925,
+          151380103931,
+          151380104016,
+          151380104085,
+          151380104153,
+          151380104268,
+          151380104830,
+          151380105544,
+          151380444005
         ]
       },
       "languages": {
         "Bourne Shell": 147,
         "C": 24,
-        "CSS": 1975,
-        "HTML": 711,
-        "JavaScript": 11525,
-        "Python": 77480,
+        "CSS": 2053,
+        "HTML": 721,
+        "JavaScript": 11647,
+        "Python": 78644,
         "Ruby": 13
       },
       "activity": {
@@ -918,9 +910,28 @@
         "2026-12-09": 13,
         "2026-12-10": 6,
         "2026-12-11": 24,
-        "2026-12-13": 55
+        "2026-12-13": 55,
+        "2026-12-14": 32
       },
       "latest": [
+        {
+          "repo": "rekordbox-migration-helper",
+          "tag": "v1.8.0",
+          "date": "2026-12-14T03:30:15Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "Library-Workbench-1.8.0-linux-source.tar.gz",
+            "Library-Workbench-1.8.0-linux-x86_64.tar.gz",
+            "Library-Workbench-1.8.0-macos-arm64.zip",
+            "Library-Workbench-1.8.0-macos-x86_64.zip",
+            "Library-Workbench-1.8.0-windows-x64-setup.exe",
+            "Library-Workbench-1.8.0-windows-x64.zip",
+            "library-workbench.rb",
+            "MACOS-CODE-SIGNATURES.json",
+            "SHA256SUMS"
+          ]
+        },
         {
           "repo": "rekordbox-migration-helper",
           "tag": "v1.7.0",
@@ -992,72 +1003,53 @@
             "MACOS-CODE-SIGNATURES.json",
             "SHA256SUMS"
           ]
-        },
-        {
-          "repo": "rekordbox-migration-helper",
-          "tag": "v1.4.0",
-          "date": "2026-12-11T14:28:49Z",
-          "preview": false,
-          "assets": [
-            "COMMIT-LOG.txt",
-            "Library-Workbench-1.4.0-linux-source.tar.gz",
-            "Library-Workbench-1.4.0-linux-x86_64.tar.gz",
-            "Library-Workbench-1.4.0-macos-arm64.zip",
-            "Library-Workbench-1.4.0-macos-x86_64.zip",
-            "Library-Workbench-1.4.0-windows-x64-setup.exe",
-            "Library-Workbench-1.4.0-windows-x64.zip",
-            "library-workbench.rb",
-            "MACOS-CODE-SIGNATURES.json",
-            "SHA256SUMS"
-          ]
         }
       ],
-      "stable": "v1.7.0",
+      "stable": "v1.8.0",
       "stable_assets": [
         "COMMIT-LOG.txt",
-        "Library-Workbench-1.7.0-linux-source.tar.gz",
-        "Library-Workbench-1.7.0-linux-x86_64.tar.gz",
-        "Library-Workbench-1.7.0-macos-arm64.zip",
-        "Library-Workbench-1.7.0-macos-x86_64.zip",
-        "Library-Workbench-1.7.0-windows-x64-setup.exe",
-        "Library-Workbench-1.7.0-windows-x64.zip",
+        "Library-Workbench-1.8.0-linux-source.tar.gz",
+        "Library-Workbench-1.8.0-linux-x86_64.tar.gz",
+        "Library-Workbench-1.8.0-macos-arm64.zip",
+        "Library-Workbench-1.8.0-macos-x86_64.zip",
+        "Library-Workbench-1.8.0-windows-x64-setup.exe",
+        "Library-Workbench-1.8.0-windows-x64.zip",
         "library-workbench.rb",
         "MACOS-CODE-SIGNATURES.json",
         "SHA256SUMS"
       ],
-      "recent": 54,
+      "recent": 55,
       "fork": false,
-      "stars": 5,
+      "stars": 6,
       "forks": 1
     },
     "rekordbox-beatgrid-reconstruction": {
-      "sha": "b8424bde3fced76df1a8c710fc6f18464f4a8143",
-      "commits": 92,
-      "lines": 6463,
+      "sha": "c6f205144223637627ae2141c06e53e9685c8a06",
+      "committed": "2026-12-14T04:24:15Z",
+      "commits": 97,
+      "lines": 6486,
       "releases": 0,
       "downloads": 0,
       "ci": {
-        "state": "passed",
-        "revision": "b8424bde3fced76df1a8c710fc6f18464f4a8143",
+        "state": "running",
+        "revision": "c6f205144223637627ae2141c06e53e9685c8a06",
         "runs": [
-          49178575540
+          49212050739
         ],
-        "jobs": 5,
+        "jobs": 3,
         "steps": 3,
-        "evidence": 49178575540,
+        "evidence": 49212050739,
         "successful_jobs": [
-          151285756424,
-          151285836903,
-          151285836913,
-          151285837024,
-          151286213493
+          151393793279,
+          151393864712,
+          151393864742
         ]
       },
       "languages": {
         "C++": 806,
         "HTML": 639,
         "JavaScript": 208,
-        "Python": 4414,
+        "Python": 4437,
         "Rust": 396
       },
       "activity": {
@@ -1065,7 +1057,8 @@
         "2026-11-08": 1,
         "2026-11-09": 44,
         "2026-11-30": 9,
-        "2026-12-13": 36
+        "2026-12-13": 38,
+        "2026-12-14": 3
       },
       "latest": [],
       "stable": null,
@@ -1076,33 +1069,33 @@
       "forks": 0
     },
     "OpenTheremin_V4_with_MIDI": {
-      "sha": "1fffed2149007e83a8ebd4d2d9a529f2bfcfad45",
-      "commits": 215,
-      "lines": 13646,
-      "releases": 2,
-      "downloads": 16,
+      "sha": "eac880cfcc0cc537ee56ebdec1cf2a973466d9e4",
+      "committed": "2026-12-14T04:04:58Z",
+      "commits": 218,
+      "lines": 13848,
+      "releases": 3,
+      "downloads": 22,
       "ci": {
         "state": "passed",
-        "revision": "1fffed2149007e83a8ebd4d2d9a529f2bfcfad45",
+        "revision": "eac880cfcc0cc537ee56ebdec1cf2a973466d9e4",
         "runs": [
-          49174160192
+          49209747455
         ],
-        "jobs": 2,
+        "jobs": 1,
         "steps": 0,
-        "evidence": 49174160192,
+        "evidence": 49209747455,
         "successful_jobs": [
-          151271669844,
-          151271934241
+          151386425269
         ]
       },
       "languages": {
         "Arduino Sketch": 141,
         "C": 8221,
-        "C++": 2036,
-        "C/C++ Header": 606,
+        "C++": 2081,
+        "C/C++ Header": 613,
         "CSS": 118,
         "HTML": 112,
-        "JavaScript": 2412
+        "JavaScript": 2562
       },
       "activity": {
         "2026-02-28": 2,
@@ -1133,9 +1126,22 @@
         "2026-12-10": 9,
         "2026-12-11": 5,
         "2026-12-12": 2,
-        "2026-12-13": 8
+        "2026-12-13": 8,
+        "2026-12-14": 3
       },
       "latest": [
+        {
+          "repo": "OpenTheremin_V4_with_MIDI",
+          "tag": "v2.3.1",
+          "date": "2026-12-14T04:23:09Z",
+          "preview": false,
+          "assets": [
+            "OpenThereminV4-audio-midi-31250.hex",
+            "OpenThereminV4-midi-only-31250.hex",
+            "OpenThereminV4-v2.3.1-manifest.txt",
+            "SHA256SUMS"
+          ]
+        },
         {
           "repo": "OpenTheremin_V4_with_MIDI",
           "tag": "v2.3.0",
@@ -1159,19 +1165,21 @@
           ]
         }
       ],
-      "stable": "v2.3.0",
+      "stable": "v2.3.1",
       "stable_assets": [
         "OpenThereminV4-audio-midi-31250.hex",
         "OpenThereminV4-midi-only-31250.hex",
+        "OpenThereminV4-v2.3.1-manifest.txt",
         "SHA256SUMS"
       ],
-      "recent": 2,
+      "recent": 3,
       "fork": true,
       "stars": 0,
       "forks": 0
     },
     "rfm12b-calculator": {
       "sha": "cce001c6e0d7ec9f65690d9168f5d0424c377c44",
+      "committed": "2017-04-03T17:53:44Z",
       "commits": 14,
       "lines": 126,
       "releases": 0,
@@ -1196,6 +1204,7 @@
     },
     "OpenThereminV4": {
       "sha": "71c73ad93ec0a0366fb0e692190a0a3ddb8e5cb7",
+      "committed": "2025-12-08T14:06:30Z",
       "commits": 22,
       "lines": 9057,
       "releases": 0,
@@ -1220,71 +1229,104 @@
       "forks": 0
     },
     "SDR-revival": {
-      "sha": "5740a7e63b7119c941ff1580dfb90ec6c9405503",
-      "commits": 100,
-      "lines": 29490,
-      "releases": 4,
-      "downloads": 255,
+      "sha": "d1bf499d4e604431512ce37f2b86bda69221ef8b",
+      "committed": "2026-12-14T04:14:02Z",
+      "commits": 131,
+      "lines": 42570,
+      "releases": 5,
+      "downloads": 411,
       "ci": {
-        "state": "incomplete",
-        "revision": "5740a7e63b7119c941ff1580dfb90ec6c9405503",
+        "state": "passed",
+        "revision": "d1bf499d4e604431512ce37f2b86bda69221ef8b",
         "runs": [
-          49184265324,
-          49184265366
+          49210821070,
+          49210821152
         ],
-        "jobs": 33,
+        "jobs": 35,
         "steps": 12,
-        "evidence": 49184265324,
+        "evidence": 49210821070,
         "successful_jobs": [
-          151304119928,
-          151304120216,
-          151304120221,
-          151304120257,
-          151304120263,
-          151304120266,
-          151304120268,
-          151304120269,
-          151304120286,
-          151304120295,
-          151304120297,
-          151304120303,
-          151304120323,
-          151304120348,
-          151304120354,
-          151304120364,
-          151304120375,
-          151304120402,
-          151304120405,
-          151304120417,
-          151304120432,
-          151304120439,
-          151304120445,
-          151304120451,
-          151304120460,
-          151304120496,
-          151304120580,
-          151304120784,
-          151304120787,
-          151304120837,
-          151304120871,
-          151305333129,
-          151305779886
+          151389874989,
+          151389875701,
+          151389875970,
+          151389875985,
+          151389876009,
+          151389876012,
+          151389876059,
+          151389876060,
+          151389876065,
+          151389876071,
+          151389876091,
+          151389876096,
+          151389876111,
+          151389876119,
+          151389876123,
+          151389876139,
+          151389876173,
+          151389876188,
+          151389876196,
+          151389876201,
+          151389876207,
+          151389876211,
+          151389876232,
+          151389876261,
+          151389876276,
+          151389876285,
+          151389876306,
+          151389876377,
+          151389876379,
+          151389876477,
+          151389876495,
+          151389877095,
+          151391064620,
+          151391187148,
+          151391830282
         ]
       },
       "languages": {
-        "Bourne Shell": 3945,
+        "Bourne Shell": 3949,
         "C": 759,
-        "HTML": 363,
-        "JavaScript": 520,
-        "Python": 23859,
+        "CSS": 53,
+        "HTML": 618,
+        "JavaScript": 1090,
+        "Python": 36057,
         "make": 44
       },
       "activity": {
         "2026-12-12": 48,
-        "2026-12-13": 51,
-        "2026-12-14": 1
+        "2026-12-13": 52,
+        "2026-12-14": 31
       },
       "latest": [
+        {
+          "repo": "SDR-revival",
+          "tag": "v0.6.0",
+          "date": "2026-12-14T00:52:21Z",
+          "preview": false,
+          "assets": [
+            "COMMIT-LOG.txt",
+            "sdr-box-0.6.0-live-debian-13-amd64.iso",
+            "sdr-box-0.6.0-live-debian-13-amd64.iso.sha256",
+            "sdr-box-0.6.0-live-debian-13-arm64.iso",
+            "sdr-box-0.6.0-live-debian-13-arm64.iso.sha256",
+            "sdr-box-0.6.0-live-ubuntu-26.04-amd64.iso",
+            "sdr-box-0.6.0-live-ubuntu-26.04-amd64.iso.sha256",
+            "sdr-box-0.6.0-live-ubuntu-26.04-arm64.iso",
+            "sdr-box-0.6.0-live-ubuntu-26.04-arm64.iso.sha256",
+            "sdr-box-0.6.0-pi-raspios-2026-12-11-arm64.img.xz",
+            "sdr-box-0.6.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
+            "sdr-box-0.6.0-pi-ubuntu-26.04.1-arm64.img.xz",
+            "sdr-box-0.6.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
+            "sdr-box_0.6.0_all.deb",
+            "sdrbox-0.6.0-py3-none-any.whl",
+            "sdrbox-0.6.0.tar.gz",
+            "sdrbox_0.6.0_all.deb",
+            "sdrdsp-vulkan_0.6.0_amd64.deb",
+            "sdrdsp-vulkan_0.6.0_arm64.deb",
+            "sdrdsp_0.6.0_all.deb",
+            "SHA256SUMS"
+          ]
+        },
         {
           "repo": "SDR-revival",
           "tag": "v0.5.0",
@@ -1354,27 +1396,38 @@
           ]
         }
       ],
-      "stable": "v0.5.0",
+      "stable": "v0.6.0",
       "stable_assets": [
         "COMMIT-LOG.txt",
-        "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz",
-        "sdr-box-0.5.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
-        "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz",
-        "sdr-box-0.5.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
-        "sdr-box_0.5.0_all.deb",
-        "sdrbox-0.5.0-py3-none-any.whl",
-        "sdrbox-0.5.0.tar.gz",
-        "sdrbox_0.5.0_all.deb",
-        "sdrdsp_0.5.0_all.deb",
+        "sdr-box-0.6.0-live-debian-13-amd64.iso",
+        "sdr-box-0.6.0-live-debian-13-amd64.iso.sha256",
+        "sdr-box-0.6.0-live-debian-13-arm64.iso",
+        "sdr-box-0.6.0-live-debian-13-arm64.iso.sha256",
+        "sdr-box-0.6.0-live-ubuntu-26.04-amd64.iso",
+        "sdr-box-0.6.0-live-ubuntu-26.04-amd64.iso.sha256",
+        "sdr-box-0.6.0-live-ubuntu-26.04-arm64.iso",
+        "sdr-box-0.6.0-live-ubuntu-26.04-arm64.iso.sha256",
+        "sdr-box-0.6.0-pi-raspios-2026-12-11-arm64.img.xz",
+        "sdr-box-0.6.0-pi-raspios-2026-12-11-arm64.img.xz.sha256",
+        "sdr-box-0.6.0-pi-ubuntu-26.04.1-arm64.img.xz",
+        "sdr-box-0.6.0-pi-ubuntu-26.04.1-arm64.img.xz.sha256",
+        "sdr-box_0.6.0_all.deb",
+        "sdrbox-0.6.0-py3-none-any.whl",
+        "sdrbox-0.6.0.tar.gz",
+        "sdrbox_0.6.0_all.deb",
+        "sdrdsp-vulkan_0.6.0_amd64.deb",
+        "sdrdsp-vulkan_0.6.0_arm64.deb",
+        "sdrdsp_0.6.0_all.deb",
         "SHA256SUMS"
       ],
-      "recent": 4,
+      "recent": 5,
       "fork": false,
       "stars": 1,
       "forks": 0
     },
     "rdrand": {
       "sha": "81099de2ff1f637bcf3814bd798c2484ff60c107",
+      "committed": "2025-05-27T03:58:27Z",
       "commits": 13,
       "lines": 59,
       "releases": 0,
@@ -1398,31 +1451,32 @@
       "forks": 0
     },
     "recordbox": {
-      "sha": "1af4667171bac912d8e1db2d8830a6266ad48c23",
-      "commits": 677,
-      "lines": 223439,
+      "sha": "ec06a9f61ebd248a19a57bd9b392fc4fd3a291b9",
+      "committed": "2026-12-14T01:19:22Z",
+      "commits": 680,
+      "lines": 223501,
       "releases": 47,
-      "downloads": 1051,
+      "downloads": 1052,
       "ci": {
         "state": "passed",
-        "revision": "1af4667171bac912d8e1db2d8830a6266ad48c23",
+        "revision": "ec06a9f61ebd248a19a57bd9b392fc4fd3a291b9",
         "runs": [
-          49180672066
+          49190930568
         ],
         "jobs": 10,
         "steps": 23,
-        "evidence": 49180672066,
+        "evidence": 49190930568,
         "successful_jobs": [
-          151292500243,
-          151292544106,
-          151292544160,
-          151292544187,
-          151292544214,
-          151292544215,
-          151292544220,
-          151292544352,
-          151308234803,
-          151308450718
+          151347363389,
+          151347364546,
+          151347365602,
+          151347395071,
+          151347401013,
+          151347411876,
+          151347416324,
+          151347420217,
+          151357180289,
+          151357353174
         ]
       },
       "languages": {
@@ -1430,7 +1484,7 @@
         "PowerShell": 83,
         "Python": 8339,
         "Ruby": 79,
-        "Rust": 214818,
+        "Rust": 214880,
         "SQL": 29
       },
       "activity": {
@@ -1458,7 +1512,8 @@
         "2026-12-10": 14,
         "2026-12-11": 3,
         "2026-12-12": 25,
-        "2026-12-13": 15
+        "2026-12-13": 17,
+        "2026-12-14": 1
       },
       "latest": [
         {
@@ -1566,10 +1621,11 @@
     },
     "onetagger": {
       "sha": "438284c496c4cc3ca8fd89876cbcc20f35d2e0cf",
+      "committed": "2026-12-10T19:16:34Z",
       "commits": 986,
       "lines": 37287,
       "releases": 26,
-      "downloads": 949,
+      "downloads": 952,
       "ci": {
         "state": "passed",
         "revision": "438284c496c4cc3ca8fd89876cbcc20f35d2e0cf",
@@ -1781,7 +1837,7 @@
       ],
       "recent": 26,
       "fork": true,
-      "stars": 8,
+      "stars": 9,
       "forks": 0
     },
     "hsync": {
@@ -2014,6 +2070,7 @@
       "components": {
         "hsync": {
           "sha": "8d317c2a230ea18544f7c8b56d0355a6d37fe497",
+          "committed": "2026-11-29T19:49:44Z",
           "commits": 65,
           "lines": 0,
           "releases": 0,
@@ -2062,6 +2119,7 @@
         },
         "hsync-desktop": {
           "sha": "1e2e141c738614d4738be05376dcf34c9ede318e",
+          "committed": "2026-11-30T13:39:15Z",
           "commits": 782,
           "lines": 57020,
           "releases": 0,
@@ -2195,6 +2253,7 @@
         },
         "hsync-client": {
           "sha": "05af9d50bc6b523be37b93b4ca78fee606c154e9",
+          "committed": "2026-11-30T13:43:31Z",
           "commits": 1240,
           "lines": 91661,
           "releases": 0,
@@ -2344,6 +2403,7 @@
         },
         "hsync-server": {
           "sha": "ed5dd38fbf4a8afb188897b549873932bd389fb5",
+          "committed": "2026-11-30T13:46:05Z",
           "commits": 663,
           "lines": 28017,
           "releases": 0,
@@ -2484,6 +2544,7 @@
         },
         "hsync-common": {
           "sha": "da4857678c368750c4285378dbf1c2bb0105848e",
+          "committed": "2026-12-11T21:09:22Z",
           "commits": 625,
           "lines": 25683,
           "releases": 0,
@@ -2609,6 +2670,7 @@
     },
     "DNSProxy": {
       "sha": "e04f02c6296bde6c395097f579fd9cb0c956a10c",
+      "committed": "2026-12-10T09:30:32Z",
       "commits": 707,
       "lines": 27995,
       "releases": 33,
@@ -2879,6 +2941,7 @@
     },
     "NSLU2-revival": {
       "sha": "eaf672813f9b8fdf13a79a4122e7a13358760147",
+      "committed": "2026-12-12T17:55:44Z",
       "commits": 269,
       "lines": 6261,
       "releases": 0,
@@ -2919,6 +2982,7 @@
     },
     "QR-Rechnung": {
       "sha": "6912d318a51fdba203ded4755cc2fc2333c15af2",
+      "committed": "2026-11-25T21:10:34Z",
       "commits": 40,
       "lines": 894,
       "releases": 0,

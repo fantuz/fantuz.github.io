@@ -1,0 +1,275 @@
+{
+  "KORG-VOLCA-revival": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-14"
+    },
+    "clones": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-14"
+    }
+  },
+  "entropy-service": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 521,
+      "unique": 28,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 3361,
+      "unique": 308,
+      "last": "2026-12-11"
+    }
+  },
+  "OpenTheremin-Bridge": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 4,
+      "unique": 2,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 203,
+      "unique": 49,
+      "last": "2026-12-11"
+    }
+  },
+  "prolink": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 109,
+      "unique": 3,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 1619,
+      "unique": 312,
+      "last": "2026-12-11"
+    }
+  },
+  "rekordbox-migration-helper": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 697,
+      "unique": 22,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 8365,
+      "unique": 640,
+      "last": "2026-12-11"
+    }
+  },
+  "rekordbox-beatgrid-reconstruction": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 52,
+      "unique": 19,
+      "last": "2026-12-11"
+    }
+  },
+  "OpenTheremin_V4_with_MIDI": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 19,
+      "unique": 4,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 41,
+      "unique": 14,
+      "last": "2026-12-11"
+    }
+  },
+  "rfm12b-calculator": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 4,
+      "unique": 4,
+      "last": "2026-12-11"
+    }
+  },
+  "OpenThereminV4": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 23,
+      "unique": 3,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 26,
+      "unique": 14,
+      "last": "2026-12-11"
+    }
+  },
+  "SDR-revival": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-14"
+    },
+    "clones": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-14"
+    }
+  },
+  "rdrand": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 5,
+      "unique": 5,
+      "last": "2026-12-11"
+    }
+  },
+  "recordbox": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 2233,
+      "unique": 30,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 6834,
+      "unique": 936,
+      "last": "2026-12-11"
+    }
+  },
+  "onetagger": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 302,
+      "unique": 29,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 2338,
+      "unique": 253,
+      "last": "2026-12-11"
+    }
+  },
+  "hsync": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 9,
+      "unique": 2,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 6,
+      "unique": 6,
+      "last": "2026-12-11"
+    }
+  },
+  "hsync-desktop": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 9,
+      "unique": 4,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 35,
+      "unique": 15,
+      "last": "2026-12-11"
+    }
+  },
+  "hsync-client": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 12,
+      "unique": 3,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 172,
+      "unique": 42,
+      "last": "2026-12-11"
+    }
+  },
+  "hsync-server": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 13,
+      "unique": 6,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 89,
+      "unique": 32,
+      "last": "2026-12-11"
+    }
+  },
+  "hsync-common": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 1,
+      "unique": 1,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 7,
+      "unique": 7,
+      "last": "2026-12-11"
+    }
+  },
+  "DNSProxy": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 568,
+      "unique": 29,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 2782,
+      "unique": 315,
+      "last": "2026-12-11"
+    }
+  },
+  "NSLU2-revival": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 79,
+      "unique": 14,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 2149,
+      "unique": 587,
+      "last": "2026-12-11"
+    }
+  },
+  "QR-Rechnung": {
+    "captured": "2026-12-14T04:25Z",
+    "views": {
+      "count": 2,
+      "unique": 2,
+      "last": "2026-12-11"
+    },
+    "clones": {
+      "count": 8,
+      "unique": 8,
+      "last": "2026-12-11"
+    }
+  }
+}

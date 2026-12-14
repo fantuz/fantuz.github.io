@@ -6,6 +6,7 @@ from unittest.mock import patch
 import metrics
 import render
 import insights
+import traffic
 from datetime import date
 
 
@@ -62,10 +63,12 @@ class Counts(unittest.TestCase):
         self.assertNotIn("allow-same-origin", guide)
 
     def test_default_branch_history(self):
+        stamp = "2026-01-02T03:04:05Z"
+        result = [{"sha":"abc", "commit":{"committer":{"date":stamp}}}]
         for links, count in [("", 1), ('<a?per_page=1&page=2>; rel="next", '
                                          '<a?per_page=1&page=214>; rel="last"', 214)]:
-            with patch.object(metrics, "request", return_value=([{"sha": "abc"}], links)):
-                self.assertEqual(metrics.history("repo"), ("abc", count))
+            with patch.object(metrics, "request", return_value=(result, links)):
+                self.assertEqual(metrics.history("repo"), ("abc", count, stamp))
         with patch.object(metrics, "request", return_value=([{"sha": "abc"}], 'rel="next"')):
             with self.assertRaises(ValueError):
                 metrics.history("repo")
@@ -98,7 +101,7 @@ class Counts(unittest.TestCase):
             ci = metrics.ci("repo", "main", "abc")
         self.assertEqual((ci["state"], ci["evidence"], ci["steps"], ci["jobs"]),
                          ("failed", 2, 1, 1))
-        data = dict(sha="abc", ci=ci, commits=2, releases=0, downloads=0, lines=4)
+        data = dict(sha="abc", committed="2026-01-01T00:00:00Z", ci=ci, commits=2, releases=0, downloads=0, lines=4)
         suite = {"repo": dict(sha="abc", run=1, job=1, passed=5, kind="Rust", suite="Linux")}
         self.assertIn("5 Rust tests", render.project("repo", data, "Demo", suite)[0])
         ci["successful_jobs"] = [4]
@@ -113,14 +116,19 @@ class Counts(unittest.TestCase):
         data = json.loads((root / "_metrics.json").read_text("utf-8"))
         suites = json.loads((root / "scripts/suites.json").read_text("utf-8"))
         html = (root / "_site/index.html").read_text("utf-8")
-        self.assertEqual(render.render(html, data, suites), html)
+        reports = json.loads((root / "_traffic.json").read_text("utf-8"))
+        self.assertEqual(render.render(html, data, suites, reports), html)
+        summary, traffic_html = html.split('<details id="traffic"', 1)
+        self.assertEqual(traffic_html.split("</details>", 1)[0].count('<th scope="row">'),
+                         len(traffic.repositories(data["projects"])))
+        self.assertEqual(summary.count('/commit/'), len(data["projects"]) + 1)
         self.assertEqual(html.count('<div class="stats">'), len(data["projects"]))
-        self.assertEqual(html.count('<th scope="row">'), len(data["projects"]))
+        self.assertEqual(summary.count('<th scope="row">'), len(data["projects"]))
         self.assertEqual(re.findall(r"<b>([\d,]+)</b>", html),
                          [format(sum(d[k] for d in data["projects"].values()), ",")
                           for k in render.LABELS])
         with self.assertRaises(ValueError):
-            render.render(html, {"projects": {}}, suites)
+            render.render(html, {"projects": {}}, suites, reports)
         self.assertEqual(html.count('<div class="release">'), 5)
         self.assertEqual(html.count('<div class="extras">'), len(data["projects"]))
         self.assertEqual(html.count('<span data-level="'), 365)
@@ -131,6 +139,43 @@ class Counts(unittest.TestCase):
         self.assertEqual(len(group["components"]), 5)
         for field in ("commits", "lines", "releases", "downloads"):
             self.assertEqual(group[field], sum(x[field] for x in group["components"].values()))
+
+    def test_latest_commit_in_group(self):
+        group = {"components": {
+            "hsync": {"committed":"2025-01-01T00:00:00Z","sha":"abc"},
+            "hsync-client": {"committed":"2026-01-02T12:00:00Z","sha":"def"}}}
+        link = render.commit_link(render.tip("hsync", group))
+        self.assertIn("github.com/fantuz/hsync-client/commit/def", link)
+        self.assertIn("02 Jan 2026 · 12:00 UTC", link)
+
+    def test_traffic_reports(self):
+        payload = {"count": 4, "uniques": 2, "views": [
+            {"timestamp": f"2026-01-0{i}T00:00:00Z", "count": 2, "uniques": 2}
+            for i in (2, 1)]}
+        item = traffic.totals(payload, "views")
+        self.assertEqual(item, {"count":4,"unique":2,"last":"2026-01-02"})
+        zero = traffic.totals({"count":0, "uniques":0, "clones":[]}, "clones")
+        projects = {"hsync":{"components":{"hsync":{}, "hsync-client":{}}}, "other":{}}
+        report = {"captured":"2026-01-04T00:00Z","views":item,"clones":zero}
+        reports = {"hsync":report,"hsync-client":report,"unlisted":report}
+        html = render.traffic_panel(projects, reports)
+        self.assertEqual(re.findall(r"<strong>([0-9]+)</strong>",html), ["0","0","8","4"])
+        self.assertIn("2 of 3 repositories",html)
+        self.assertIn("No traffic report",html)
+        self.assertIn("Unavailable",render.traffic_panel(projects,{}))
+        with self.assertRaises(ValueError):
+            traffic.totals(dict(payload, uniques=99),"views")
+
+    def test_traffic_fallback_and_owner_isolation(self):
+        previous = {"SDR-revival":{"captured":"2026-01-01T00:00Z"}}
+        projects = {"SDR-revival":{},"hsync":{}}
+        with patch.object(traffic, "request", side_effect=TimeoutError()) as request, patch("builtins.print"):
+            result = traffic.collect(projects,previous,{"fantuznet":"org"})
+            request.assert_called_once_with("SDR-revival",token="org")
+        self.assertEqual(result,dict(previous,hsync=None))
+        with patch.object(traffic, "request", return_value=({"private":True}, "")):
+            with self.assertRaises(ValueError):
+                traffic.read("SDR-revival","org")
 
     def test_calendar_and_packages(self):
         data = {"activity":{"2024-02-29": 4, "2025-02-27": 7, "2025-02-28": 8},

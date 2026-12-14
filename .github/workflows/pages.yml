@@ -28,6 +28,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/metrics.py
+      - name: Refresh aggregate repository traffic when authorized
+        env:
+          FANTUZ_TRAFFIC_TOKEN: ${{ secrets.FANTUZ_TRAFFIC_TOKEN }}
+          FANTUZNET_TRAFFIC_TOKEN: ${{ secrets.FANTUZNET_TRAFFIC_TOKEN }}
+        run: python3 scripts/traffic.py
       - name: Render and test the static homepage
         run: |
           python3 scripts/render.py

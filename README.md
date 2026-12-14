@@ -2,6 +2,18 @@
 
 [Open fantuz.github.io](https://fantuz.github.io/) and expand the totals above the gallery for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
 
+**Last commit** shows the age of the newest default-branch tip among the featured repositories. Expand the top row for a direct link to that commit and a UTC date and time for each project. HSYNC uses the most recent of its five repositories.
+
+## GitHub repository traffic
+
+Expand [GitHub traffic](https://fantuz.github.io/#traffic) for each repository’s 14-day report, ordered by page views. These figures measure activity on GitHub. Browser Studio uses no visitor tracking. The clone count includes full clones, which can include automated jobs. Each repository contributes its own period totals for unique visitors and unique cloners. Someone visiting three repositories contributes three to the combined figure. Daily unique counts are never added together.
+
+Each row includes the date of collection and the last day returned by [GitHub’s traffic API](https://docs.github.com/en/rest/metrics/traffic). The dates can differ between repositories. Each of the five HSYNC repositories appears once. A missing report is excluded from the totals and marked unavailable. A measured zero remains zero.
+
+The checked-in `_traffic.json` holds only aggregate counts and dates. The normal [Actions token](https://docs.github.com/en/actions/concepts/security/github_token) is scoped to this repository. For automatic traffic refresh on the existing Pages schedule, the workflow accepts two optional repository secrets, `FANTUZ_TRAFFIC_TOKEN` and `FANTUZNET_TRAFFIC_TOKEN`. Use a fine-grained token per owner, limited to that owner’s featured repositories and **Administration → Read-only**. The GitHub account must have write access to the repositories being measured. These secrets are supplied only to the traffic step.
+
+Without a credential for an owner, or if an individual report cannot be read, the build uses the dated checked-in snapshot for that repository. Each run starts from the checkout and publishes HTML only. To replace the fallback, run `python scripts/traffic.py` locally with `GH_TOKEN` from an authenticated GitHub CLI session, then render, test and commit the refreshed aggregate snapshot. Do not put credentials in the snapshot or HTML.
+
 ## How the counters work
 
 The gallery links in `index.html` select the projects. Totals always cover the whole gallery, including when a category filter is active. HSYNC has one card for its guide, Desktop, Client, Server and Common repositories. Its badge counts components with matching workflow runs. All five repositories contribute to the totals.
