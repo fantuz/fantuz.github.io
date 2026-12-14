@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SDR Revival · fantuz</title>
-<meta name="description" content="Explore SDR Revival, a Linux home for five radio receivers. Try a simulated waterfall display and find the SDR box hardware, software and live USB guides.">
+<meta name="description" content="Explore SDR Revival in five interactive radio demos. Read a waterfall, follow aircraft, locate a signal and run the SDR box dashboard on Linux.">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -68,6 +68,37 @@ input{display:block;width:100%;height:40px;accent-color:#ff987d;cursor:pointer;m
 .panel :focus-visible{outline-color:#fff}
 #reading{color:#d1d4e1;font-size:16px;line-height:1.42;min-height:5.7em}
 #reading b{display:block;color:#88f1c0;margin-bottom:5px;font-size:18px;letter-spacing:-.4px}
+.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;scroll-margin-top:16px}
+.chapters a{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:10px;padding:16px 14px;font-size:17px;letter-spacing:-.45px;font-weight:600}
+.chapters svg{flex:none;width:36px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chapters a:hover{background:var(--tint);border-color:transparent;text-decoration:none}
+.chapters [aria-current]{background:var(--accent);border-color:var(--ink);box-shadow:0 3px var(--ink)}
+.chapters span{display:block;font:12px/1.4 var(--mono);letter-spacing:.05em}
+.chapters b{font-weight:inherit}
+#chapter{overflow-anchor:none}
+.lesson{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:center;margin:30px 0 18px}
+.lesson h3{margin:0}.lesson p{grid-column:1/-1;max-width:82ch}
+.lesson a,.after a{font-weight:bold;font-size:14px}
+#stage iframe{display:block;width:100%;height:500px;border:0}
+/* Keep the dashboard's native log dialog within reach of the selected station. */
+#stage .dashboard{max-height:82vh;max-height:82svh;border:1px solid var(--line);border-radius:10px}
+#loading:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:15px;min-height:200px;padding:20px;border-radius:12px;background:var(--tint)}
+#loading:not([hidden])+#stage{height:1px;overflow:hidden}
+#loading p{color:var(--ink)}
+.after{padding-top:18px;gap:15px}.after a:last-child{border-bottom:2px solid var(--accent);padding:6px 0}
+.diagram,.setup{margin-top:20px}
+summary{cursor:pointer;font-weight:600;font-size:16px}
+.diagram img{display:block;width:100%;margin-top:12px;border-radius:10px;background:white}
+.setup pre{background:#1a1d24;color:var(--paper);font:14px/1.6 var(--mono);padding:18px;overflow:auto;border-radius:10px}
+@media(max-width:1030px){.chapters a{gap:9px;padding:13px 9px;font-size:16px}.chapters svg{width:29px}}
+@media(max-width:850px){.chapters a{flex-direction:column;text-align:center;gap:4px}.chapters span{display:none}}
+@media(max-width:600px){
+  .chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .chapters a{grid-column:span 2;font-size:14px;padding:9px 2px}
+  .chapters a:nth-last-child(-n+2){grid-column:span 3;flex-direction:row;justify-content:center;gap:8px}
+  .chapters svg{width:26px;height:22px}.lesson{grid-template-columns:1fr;gap:9px;margin:23px 0 12px}
+  .lesson a{grid-row:3;justify-self:start}.lesson p{font-size:16px}
+}
 [hidden]{display:none}
 @media(max-width:860px){.hero,.intro,.journal,.end,.panel{grid-template-columns:minmax(0,1fr);gap:22px}h1{font-size:min(15vw,89px)}.hero svg{max-width:630px}.intro{gap:14px}.controls .actions{margin-bottom:15px}}
 @media(max-width:470px){.panel{padding:16px}.controls button{font-size:13px;padding:9px 10px}.caption,.scale{font-size:11px}.controls .actions{gap:5px}.controls label,output{font-size:16px}}
@@ -80,7 +111,7 @@ input{display:block;width:100%;height:40px;accent-color:#ff987d;cursor:pointer;m
 <div><div class="tag">Radio guide · Linux</div>
 <h1>SDR Revival<span>.</span></h1>
 <p>Give an old PC a second life as a radio station. SDR Revival brings five software-defined radios together on one Linux machine, with a browser dashboard for the whole bench.</p>
-<div class="actions"><a class="btn" href="https://fantuznet.github.io/SDR-revival/">Open the five demos ↗</a><a class="btn outline" id="try" href="#waterfall" hidden>Try the tuner ↓</a><a class="btn outline" href="#docs">Inside the box</a></div></div>
+<div class="actions"><a class="btn" href="#demos">Explore five demos ↓</a><a class="btn outline" id="try" href="#waterfall" hidden>Try the tuner ↓</a><a class="btn outline" href="#docs">Inside the box</a></div></div>
 <svg viewBox="0 0 600 405" role="img" aria-labelledby="radio-title" xmlns="http://www.w3.org/2000/svg">
 <title id="radio-title">Illustrated receiver with a tuning dial, antenna and three bright peaks on its display</title>
 <defs>
@@ -105,6 +136,41 @@ input{display:block;width:100%;height:40px;accent-color:#ff987d;cursor:pointer;m
 <rect x="29" y="140" width="183" height="15" fill="url(#vents)"/><circle cx="241" cy="148" r="8" fill="#fc6b4a"/><circle cx="273" cy="148" r="8" fill="#1c1c1b"/>
 <use href="#dial" transform="translate(389 89) rotate(33)"/>
 </g></svg>
+</section>
+<section class="lab" id="demos" aria-labelledby="demos-title">
+<div class="intro"><h2 id="demos-title">On the air</h2><p>Start with a single signal and work up to a whole radio station. These five demos use simulated signals, flights and locations. You can follow along without a receiver.</p></div>
+<nav class="chapters" aria-label="Radio demos">
+<a data-demo="signals" href="https://fantuznet.github.io/SDR-revival/signals.html"
+   data-title="Spot a transmission" data-tip="Pause the waterfall and drag the timeline. Find the steady line at 145.300 MHz. How does it differ from the dots and dashes of the Morse beacon at 144.580 MHz?">
+  <svg viewBox="0 0 36 32" aria-hidden="true"><path d="M2 14h6l3-10 3 10h8l3-6 2 6h7M11 19v10m14-10v3m0 4v3M4 20h2m10 7h4m10-6h2"/></svg>
+  <div><span>01</span><b>Signals</b></div></a>
+<a data-demo="adsb" href="https://fantuznet.github.io/SDR-revival/adsb.html"
+   data-title="Follow a flight" data-tip="Aircraft broadcast their positions over ADS-B. Pick a callsign in the table and find it on the map. Speed up the replay and watch the last minute of its flight trace out a trail.">
+  <svg viewBox="0 0 36 32" aria-hidden="true"><path d="m4 17 2-3 11 1L28 4q5-3 4 2L21 18l1 10-3 2-4-9-7-1-3 3-2-2 3-4Z"/></svg>
+  <div><span>02</span><b>ADS-B</b></div></a>
+<a data-demo="tdoa" href="https://fantuznet.github.io/SDR-revival/tdoa.html"
+   data-title="Locate the signal" data-tip="Four receivers use the time difference of arrival (TDOA) to locate a moving car. Pause the replay and turn on the expected-error map. How close is the estimate to the green marker?">
+  <svg viewBox="0 0 36 32" aria-hidden="true"><circle cx="18" cy="16" r="11"/><circle cx="18" cy="16" r="3"/><path d="M18 1v7m0 16v7M3 16h7m16 0h7"/></svg>
+  <div><span>03</span><b>TDOA</b></div></a>
+<a data-demo="dashboard" href="https://fantuznet.github.io/SDR-revival/dashboard/"
+   data-title="Run the radio bench" data-tip="Match a receiver to its active station, then watch the decoded messages arrive. You can pause or change the playback speed. This recorded session leaves the radios unchanged.">
+  <svg viewBox="0 0 36 32" aria-hidden="true"><rect x="2" y="4" width="32" height="24" rx="4"/><path d="M3 17h4l3-6 4 11 3-7 3 2m6-3v3"/><circle cx="26" cy="17" r="5"/></svg>
+  <div><span>04</span><b>Dashboard</b></div></a>
+<a data-demo="inventions" href="https://fantuznet.github.io/SDR-revival/inventions.html"
+   data-title="Explore the experiments" data-tip="Compare the estimated transmitter locations with the small rings on the map. Then browse the experiments below it, from measuring winds aloft to spotting meteors.">
+  <svg viewBox="0 0 36 32" aria-hidden="true"><path d="M13 27h10m-8 3h6M13 23c0-5-5-5-5-12a10 10 0 1 1 20 0c0 7-5 7-5 12ZM18 23v-8l-4-4m4 4 4-4"/></svg>
+  <div><span>05</span><b>Inventions</b></div></a>
+</nav>
+<div id="chapter" hidden>
+  <div class="lesson">
+    <h3 id="lesson-title" aria-live="polite"></h3>
+    <a id="standalone" target="_blank" rel="noopener">Open separately ↗</a>
+    <p id="tip"></p>
+  </div>
+  <div id="loading"><p role="status"></p><button id="retry" hidden>Try again</button></div>
+  <div id="stage"></div>
+</div>
+<div class="row after"><a href="#demos">↑ Back to demos</a><a href="https://fantuznet.github.io/SDR-revival/">SDR box demo site ↗</a><a id="next-demo" hidden></a></div>
 </section>
 <section class="lab" id="waterfall" hidden>
 <div class="intro"><h2>Read a waterfall</h2><p>The top trace shows signal strength across a band. Below it, each stripe records a moment in time, newest at the top. Brighter spots mean stronger signals. Tap a peak or choose a preset to see how it changes over time.</p></div>
@@ -132,6 +198,8 @@ input{display:block;width:100%;height:40px;accent-color:#ff987d;cursor:pointer;m
 <a href="https://github.com/fantuznet/SDR-revival/blob/main/docs/hardware.md">Compare the radios ↗</a></article>
 <article><small>02 / Software</small><h3>From samples to a screen</h3>
 <p>The SDR box dashboard manages the radios. OpenWebRX+ lets you browse the spectrum from a web browser. GNU Radio can process or record samples for later study. Each program takes its turn with a receiver, so a second radio lets you keep listening while the first records.</p>
+<details class="diagram"><summary>See how the parts connect</summary>
+<a href="https://fantuznet.github.io/SDR-revival/img/architecture.svg"><img loading="lazy" src="https://fantuznet.github.io/SDR-revival/img/architecture.svg" alt="Radios send samples over USB to SDR box, which assigns jobs to receivers and sends their output to the dashboard.">Open the diagram ↗</a></details>
 <a href="https://github.com/fantuznet/SDR-revival/blob/main/docs/diagrams.md">Follow the signal path ↗</a></article>
 <article><small>03 / Computers</small><h3>A PC or a Raspberry Pi?</h3>
 <p>The full setup runs on Debian 13 or Ubuntu 26.04 LTS. A Raspberry Pi 3 or 4 can host a smaller setup and share a receiver with the main computer over the network. The Pi guide compares how much data each board can move over USB.</p>
@@ -140,9 +208,176 @@ input{display:block;width:100%;height:40px;accent-color:#ff987d;cursor:pointer;m
 </section>
 <section class="end"><h2>Try SDR box</h2>
 <div><p>Explore the system from a live USB stick, or follow the installation guide to add the packages to an existing Linux machine.</p>
-<div class="actions"><a class="btn" href="https://github.com/fantuznet/SDR-revival/releases/latest">Latest release ↗</a><a class="btn outline" href="https://github.com/fantuznet/SDR-revival/blob/main/image/README.md#live-usb-image">Live USB ↗</a><a class="btn outline" href="https://github.com/fantuznet/SDR-revival/blob/main/docs/install.md">Installation ↗</a></div></div></section>
+<div class="actions"><a class="btn" href="https://github.com/fantuznet/SDR-revival/releases/latest">Latest release ↗</a><a class="btn outline" href="https://github.com/fantuznet/SDR-revival/blob/main/image/README.md#live-usb-image">Live USB ↗</a><a class="btn outline" href="https://github.com/fantuznet/SDR-revival/blob/main/docs/install.md">Installation ↗</a></div>
+<details class="setup"><summary>Run the simulated dashboard on Linux</summary>
+<pre tabindex="0"><code>git clone https://github.com/fantuznet/SDR-revival
+cd SDR-revival
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -e './sdrbox[web,sat]' numpy
+sdrbox --config sdrbox/examples/stations.yaml --simulate demo serve</code></pre>
+<p class="note">Open <code>http://localhost:8080</code> in your browser. To rebuild all five demos locally, stop the server with Ctrl+C and run the following commands. Then visit <code>http://localhost:8000</code>.</p>
+<pre tabindex="0"><code>python3 tools/make_site.py --out _site
+python3 -m http.server --bind 127.0.0.1 --directory _site 8000</code></pre>
+</details></div></section>
 </main>
 <footer><a href="https://fantuz.github.io/">← Browser Studio</a><a href="https://github.com/fantuznet/SDR-revival">fantuznet / SDR-revival ↗</a></footer>
+
+<!-- This template only runs inside the sandbox. Keep the project's controls,
+     diagrams, notes and data, and let the guide handle chapter navigation. -->
+<template id="embed">
+<style>
+  :root{--bg:#f8f7f1;--card:#fffefa;--text:#1c1c1b;--line:#d6d4ca;--muted:#52534f;--accent:#5745aa;--ok:#137550;--warn:#a24b0c;--fail:#b33223;--fix:#d62728;--ref:#ff7f0e}
+  body{display:flow-root;font-family:"Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+  .top,main>h1,body>div:has(>#replay-pause)>a{display:none}
+  main{max-width:none;padding:0;grid-template-columns:minmax(0,2fr) minmax(295px,1fr)}
+  main>*,.split>*,.grid>*,.devices>*{min-width:0}
+  main>.lead{max-width:none}
+  .card{padding:14px;overflow-x:auto}
+  table{overflow-wrap:normal;font-variant-numeric:tabular-nums}
+  #scene td:first-child,#scene td:nth-child(2){white-space:nowrap}
+  .map{height:clamp(330px,43vw,550px)}
+  .player,body>div:has(>#replay-pause){background:#1a1d24!important;padding:12px 16px!important;color:#fff;border-radius:10px;margin:0 0 16px}
+  body>div:has(>#replay-pause){position:sticky;top:0;z-index:2}
+  .player .muted{color:#f8f7f1}
+  .player input{accent-color:#b8afff}
+  .player button.primary{background:#b8afff;border-color:transparent;color:#17171c;min-width:76px;font-weight:bold}
+  header{padding:12px;gap:9px;border-radius:10px;flex-wrap:wrap;margin-bottom:16px}
+  .devices{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+  .row,.dev-head{flex-wrap:wrap}
+  .kv{grid-template-columns:fit-content(55%) minmax(0,1fr)}
+  footer{padding:16px 0 0;border:0;text-align:left}
+  summary{cursor:pointer}
+  details.explanation{margin:0 0 16px;font-size:14px;color:var(--muted)}
+  .explanation summary{font-weight:600;color:var(--accent)}
+  .explanation .lead{margin:8px 0}
+  @media(max-width:960px){main,.split{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:520px){
+    body>div:has(>#replay-pause)>span:first-of-type{display:none}
+    .player{padding:10px;gap:8px}.player input[type=range]{min-width:90px;width:100%}
+    .player select{margin-left:auto}.card{padding:10px}td,th{padding:5px 4px}
+    #axis{font-size:11px}#axis span:nth-child(even){display:none}
+    .form{grid-template-columns:minmax(0,1fr)}.actions{flex-wrap:wrap}
+  }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const lead=document.querySelector('main>.lead');
+  if(lead){
+    const details=document.createElement('details');
+    details.className='explanation';
+    const summary=document.createElement('summary');
+    summary.textContent='How this demo works';
+    details.append(summary);
+    lead.before(details);
+    details.append(...document.querySelectorAll('main>.lead,main>.note'));
+  }
+  // Wait for the data, not just the outer HTML or a map tile request.
+  const ready=new MutationObserver(check);
+  function check(){
+    if(!document.querySelector('#scene tr,#planes tr,#fix span,#devices .card,#map-legend span')) return;
+    ready.disconnect();
+    function reportHeight(){
+      parent.postMessage({type:'sdr-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');
+    }
+    reportHeight();
+    new ResizeObserver(reportHeight).observe(document.body);
+  }
+  ready.observe(document.body,{childList:true,subtree:true});
+  check();
+});
+</script>
+</template>
+<script>
+(() => {
+  'use strict';
+  const byId=id=>document.getElementById(id);
+  const nav=document.querySelector('.chapters');
+  const demos=Array.from(nav.querySelectorAll('[data-demo]'),link=>({
+    link,url:link.href,hash:'#demo-'+link.dataset.demo,name:link.querySelector('b').textContent
+  }));
+  const stage=byId('stage'), loading=byId('loading'), retry=byId('retry'), next=byId('next-demo');
+  let active, request, timeout;
+  function failed(){
+    request.abort();
+    clearTimeout(timeout);
+    stage.replaceChildren();
+    loading.querySelector('p').textContent='The demo couldn’t load. Try again or open it separately.';
+    retry.hidden=false;
+  }
+  window.addEventListener('message',event=>{
+    const frame=stage.firstElementChild;
+    if(!frame || event.source!==frame.contentWindow || event.data?.type!=='sdr-height') return;
+    const height=event.data.height;
+    if(!Number.isFinite(height) || height<=0) return;
+    clearTimeout(timeout);
+    frame.style.height=Math.min(height,30000)+'px';
+    loading.hidden=true;
+  });
+  async function show(demo){
+    active=demo;
+    request?.abort();
+    clearTimeout(timeout);
+    stage.replaceChildren();
+    const {link,url}=demo;
+    for(const item of demos) item.link.removeAttribute('aria-current');
+    link.setAttribute('aria-current','step');
+    byId('lesson-title').textContent=link.dataset.title;
+    byId('tip').textContent=link.dataset.tip;
+    byId('standalone').href=url;
+    const following=demos[demos.indexOf(demo)+1];
+    next.href=following?.hash || '#waterfall';
+    next.textContent=following ? 'Next · '+following.name+' →' : 'Try the tuner ↓';
+    next.hidden=false;
+    loading.querySelector('p').textContent='Loading the '+demo.name+' demo…';
+    retry.hidden=true;
+    byId('chapter').hidden=loading.hidden=false;
+    request=new AbortController();
+    const {signal}=request;
+    timeout=setTimeout(failed,20000);
+    try{
+      // The URL always comes from one of the five static links, never the hash.
+      const response=await fetch(url,{signal,credentials:'omit',redirect:'error'});
+      if(!response.ok) throw new Error('Demo unavailable');
+      const html=await response.text();
+      if(signal.aborted) return;
+      if(!html.includes('<head>') || !html.includes('</head>')) throw new Error('Unknown demo format');
+      const frame=document.createElement('iframe');
+      if(link.dataset.demo==='dashboard') frame.className='dashboard';
+      frame.title=link.dataset.title+' · SDR box demo';
+      // No same-origin access. In particular, the dashboard's fetch and
+      // EventSource shims must never run in the guide's own window.
+      frame.setAttribute('sandbox','allow-scripts allow-popups');
+      frame.srcdoc=html.replace('<head>','<head><base target="_blank" href="'+url+'">')
+        .replace('</head>',()=>byId('embed').innerHTML+'</head>');
+      stage.append(frame);
+    }catch(error){
+      if(!signal.aborted) failed();
+    }
+  }
+  retry.addEventListener('click',()=>show(active));
+  for(const demo of demos) demo.link.href=demo.hash;
+  function follow(){
+    const demo=demos.find(item=>item.hash===location.hash);
+    if(demo){
+      if(active!==demo) show(demo);
+      demo.link.focus({preventScroll:true});
+      nav.scrollIntoView();
+    }else if(location.hash==='#demos' && !active) show(demos[0]);
+  }
+  window.addEventListener('hashchange',follow);
+  follow();
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting)) return;
+      observer.disconnect();
+      if(!active) show(demos[0]);
+    });
+    observer.observe(nav);
+  }else if(!active) show(demos[0]);
+})();
+</script>
 <script>
 'use strict';
 const plot=document.getElementById('plot'), ctx=plot.getContext('2d');
