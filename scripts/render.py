@@ -83,6 +83,8 @@ def project(repo, data, name, suites):
         title = "Last " + title
     status = f'<span class="state {state}">{title}</span>'
     checks = f"{url}/actions/runs/{ci['evidence']}" if revision else url + "/actions"
+    badge = (f'<a class="check" href="{checks}" title="View the GitHub Actions run">{status}</a>'
+             if revision else status)
     # A verified suite belongs to one specific job. An unrelated build or a
     # different revision must never inherit the old test count.
     suite = suites.get(repo)
@@ -99,7 +101,7 @@ def project(repo, data, name, suites):
         test = label(data["commits"], "commit")
         report = "—"
     downloads = label(data["downloads"], "download") if data["releases"] else "No releases"
-    stats = (f'<div class="stats">{star}{status}<span>{icon("downloads")}{downloads}</span>'
+    stats = (f'<div class="stats">{star}{badge}<span>{icon("downloads")}{downloads}</span>'
              f'<span>{icon("test" if report != "—" else "commits")}{test}</span></div>')
     row = (f'<tr><th scope="row"><a href="{url}">{escape(name)}</a></th>'
            f'<td><a href="{url}/commits/{sha}/">{data["commits"]:,}</a></td>'
@@ -210,14 +212,17 @@ def render(html, snapshot, suites, reports):
     def decorate(match):
         card = match[0]
         repo = CARD.match(card)[1]
-        name = re.search(r"<h2>([^<]+)", card)[1]
+        title = re.search(r"<h3>([^<]+)", card)
+        if not title:
+            raise ValueError(repo + " needs a gallery heading")
+        name = title[1]
         names[repo] = name
         stats, row = project(repo, snapshot["projects"][repo], name, suites)
         rows.append(row)
-        card, count = re.subn(r'</h2></a>(?:<div class="stats">.*?</div>)?',
-                              lambda _: "</h2></a>" + stats, card)
+        card, count = re.subn(r'</p>(?:<div class="stats">.*?</div>)?',
+                              lambda _: "</p>" + stats, card)
         if count != 1:
-            raise ValueError(repo + " needs exactly one title")
+            raise ValueError(repo + " needs exactly one gallery description")
         extra = resources(repo, snapshot["projects"][repo], stop)
         return re.sub(r'(?:<div class="extras">.*?</div>)?</article>$',
                       lambda _: extra + '</article>', card)
@@ -243,6 +248,7 @@ if __name__ == "__main__":
     site = ROOT / "_site"
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(output, "utf-8", newline="\n")
-    shutil.copyfile(ROOT / "favicon.ico", site / "favicon.ico")
+    for asset in ("favicon.ico", "Massimiliano-Fantuzzi-CV.pdf"):
+        shutil.copyfile(ROOT / asset, site / asset)
     (site / "SDR-revival").mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "SDR-revival/index.html", site / "SDR-revival/index.html")
