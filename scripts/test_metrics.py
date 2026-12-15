@@ -55,11 +55,29 @@ class Counts(unittest.TestCase):
         html = (metrics.ROOT / "_site/index.html").read_text("utf-8")
         for card in re.findall(r"<article\b.*?</article>", html, re.S):
             repo = metrics.CARD.match(card)[1]
-            name = re.search(r"<h2>([^<]+)", card)[1]
+            name = re.search(r"<h3>([^<]+)", card)[1]
             with self.subTest(repo=repo):
                 self.assertEqual(card.count('class="star"'), 1)
-                self.assertIn('</h2></a><div class="stats"><a class="star" '
+                self.assertIn('</p><div class="stats"><a class="star" '
                               f'href="{metrics.github_url(repo)}" aria-label="Star {name} on GitHub"', card)
+
+    def test_professional_homepage(self):
+        root = metrics.ROOT
+        site = root / "_site"
+        html = (site / "index.html").read_text("utf-8")
+        selected = html.split('id="selected"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r'aria-label="Open ([^"]+)"', selected),
+                         ["DNSProxy", "NSLU2 Revival", "Entropy Service"])
+        self.assertEqual(html.count('class="result"'), 12)
+        cards = set(metrics.CARD.findall(html))
+        self.assertEqual(set(re.findall(r'data-project="([^"]+)"', html)), cards)
+        topics = [set(value.split()) for value in re.findall(r'data-show="([^"]+)"', html)]
+        self.assertEqual(set.union(*topics[:-1]), cards)
+        self.assertEqual(topics[-1], cards)
+        cv = "Massimiliano-Fantuzzi-CV.pdf"
+        self.assertEqual(html.count(f'href="./{cv}"'), 2)
+        self.assertEqual((root / cv).read_bytes(), (site / cv).read_bytes())
+        self.assertNotRegex(html.lower(), r"mailto:|tel:|file:///|noindex|data:application/pdf")
 
     def test_sdr_guide_chapters(self):
         guide = (metrics.ROOT / "_site/SDR-revival/index.html").read_text("utf-8")

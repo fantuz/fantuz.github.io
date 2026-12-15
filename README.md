@@ -1,6 +1,8 @@
-# Browser Studio
+# Massimiliano Fantuzzi’s engineering portfolio
 
-[Open fantuz.github.io](https://fantuz.github.io/) and expand the totals above the gallery for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
+[Open the portfolio](https://fantuz.github.io/) to see selected work, engineering achievements and professional experience. Choose an [area of expertise](https://fantuz.github.io/#expertise) to filter the project gallery. The header and contact section offer a [two-page CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV.pdf).
+
+Expand the totals under [Repository activity](https://fantuz.github.io/#statistics) for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
 
 **Last commit** shows the age of the newest default-branch tip among the featured repositories. Expand the top row for a direct link to that commit and a UTC date and time for each project. HSYNC uses the most recent of its five repositories.
 
@@ -20,7 +22,7 @@ The gallery links in `index.html` select the projects. Totals always cover the w
 
 [OpenTheremin V4 MIDI](https://fantuznet.github.io/OpenTheremin_V4_with_MIDI/) opens the existing instrument on the organization's Pages site. The portfolio hosts the [SDR Revival guide](https://fantuz.github.io/SDR-revival/) and its simulated waterfall. Both cards measure the corresponding public repositories under `fantuznet`. The `FANTUZNET` set in [metrics.py](scripts/metrics.py) selects the owner for API requests, source archives, releases, downloads and CI links. Gallery keys must be unique across both accounts.
 
-Use the links near the heading to open three sections below the gallery.
+The links beside Repository activity open three sections below the gallery.
 
 - **Development activity** covers 365 UTC calendar days through the current partial day, using commit dates on each default branch. Select a project or inspect a day with the slider, pointer or keyboard. Each column represents a week starting on Monday. Color levels start at 1, 5, 20 and 60 commits. The compact charts on the cards group 90 days into seven-day periods, with a shorter final period. Bar heights use a square root scale relative to that project.
 - **Latest releases** lists the five newest public releases by publication time, including labeled prereleases. Each includes a link to the original release notes and available downloads.
@@ -42,7 +44,7 @@ For an optional online check, render the site as described below. In a Python en
 
 ## Publication
 
-[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, favicon and `SDR-revival/index.html` from `_site`. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
+[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, the public CV PDF, the favicon and `SDR-revival/index.html` from `_site`. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
 
 The checked-in HTML and `_metrics.json` provide an offline snapshot. The workflow refreshes metadata each time and reuses source line counts only when the revision matches. The latest generated HTML can differ from the snapshot.
 
