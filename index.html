@@ -6,6 +6,11 @@
 <title>Massimiliano Fantuzzi · Software &amp; Systems Engineer</title>
 <meta name="author" content="Massimiliano Fantuzzi">
 <meta name="description" content="Massimiliano Fantuzzi, Software &amp; Systems Engineer. Building open-source software across networking, embedded systems, digital audio and signal processing.">
+<link rel="canonical" href="https://fantuz.github.io/">
+<link rel="alternate" hreflang="en" href="https://fantuz.github.io/">
+<link rel="alternate" hreflang="fr" href="https://fantuz.github.io/fr.html">
+<link rel="alternate" hreflang="it" href="https://fantuz.github.io/it.html">
+<link rel="alternate" hreflang="x-default" href="https://fantuz.github.io/">
 <style>
 :root{--ink:#1c1c1b;--accent:#ff5026;--line:#cbc9c2;--secondary:#555650}
 *{box-sizing:border-box}
@@ -406,6 +411,78 @@ footer{border-top:1px solid var(--ink)}
 @media(max-width:379px){.primary .cv{display:none}}
 @media(max-width:380px){.contact-actions{gap:16px;flex-wrap:wrap}}
 
+
+/* Languages and compact navigation */
+html:lang(it) article[data-type="Guides"] .cover:before{content:"Guida"}
+.locales{display:flex;gap:1px;align-items:center;border-radius:24px;border:1px solid #b6b5ae;padding:3px}
+.locales a{display:grid;place-items:center;border-radius:20px;min-width:37px;min-height:32px;font:600 13px/1 Arial,sans-serif;letter-spacing:.02em}
+.locales a:hover{background:#e5e3dd}
+.locales a[aria-current=page]{background:var(--ink);color:white}
+.locales a:focus-visible{outline-offset:1px}
+.primary{margin-left:auto;margin-right:clamp(16px,2.1vw,30px)}
+.primary .nav-about,.primary .cv,.primary a[rel=me]{display:flex}
+html:lang(it) #intro h1{font-size:min(5.52vw,78px)}
+html:lang(fr) #intro h1{font-size:min(6.5vw,92px)}
+html:not(:lang(en)) #intro p{max-width:67ch}
+html:not(:lang(en)) .stats{row-gap:6px;column-gap:10px}
+html:not(:lang(en)) .stats span{white-space:normal}
+html:not(:lang(en)) .metric span,html:not(:lang(en)) .traffic-label{text-wrap:balance;line-height:1.28}
+html:not(:lang(en)) .metric b,html:not(:lang(en)) .metric strong,html:not(:lang(en)) #last-commit{margin-bottom:3px}
+html:not(:lang(en)) .sections{flex-wrap:wrap}
+html:not(:lang(en)) .sections a{white-space:nowrap}
+html:not(:lang(en)) .extras{flex-wrap:wrap}
+html:not(:lang(en)) .pick,html:not(:lang(en)) .result,.area,.area span,#gallery article,.role>div,.bio,.roles,.metric{min-width:0}
+html:not(:lang(en)) .area b,html:not(:lang(en)) .role h4,html:not(:lang(en)) .result b{overflow-wrap:break-word;hyphens:auto}
+.area .number{flex:none}
+html:not(:lang(en)) .result .source{white-space:normal}
+html:not(:lang(en)) #choice{flex-wrap:wrap}
+html:not(:lang(en)) .bar>a{flex:none}
+html:not(:lang(en)) .stats .star{align-self:center}
+@media(max-width:1000px){
+ .primary{gap:15px;margin-right:16px}
+ header .brand{font-size:23px}
+}
+@media(max-width:950px){
+ html:lang(it) #intro h1,html:lang(fr) #intro h1{font-size:8.7vw}
+}
+@media(max-width:850px){
+ header{display:grid;grid-template-columns:1fr auto;height:auto;row-gap:5px;padding:12px 0 10px}
+ header .brand{font-size:clamp(17px,5.2vw,24px);gap:7px;white-space:nowrap}
+ header .brand svg{width:clamp(24px,7vw,33px)}
+ .locales{grid-row:1;grid-column:2;justify-self:end}
+ .primary{grid-row:2;grid-column:1/-1;margin:0;justify-content:space-between;gap:7px}
+ .primary a{font-size:15px;gap:5px;min-height:39px}
+ .primary a.contact-link{padding:9px 16px}
+ .locales a{min-width:35px;min-height:31px}
+ .locales{padding:2px}
+}
+@media(max-width:760px){
+ html:lang(fr) #intro h1{font-size:10.3vw}
+ html:lang(it) #intro h1{font-size:9.2vw}
+ html:not(:lang(en)) .sections{gap:14px}
+ html:not(:lang(en)) #statistics .bar{align-items:flex-start;flex-direction:column}
+ html:not(:lang(en)) .primary a{font-size:14px}
+ html:not(:lang(en)) .area b{line-height:1.2}
+}
+@media(max-width:540px){
+ html:not(:lang(en)) .bar{align-items:baseline}
+ html:not(:lang(en)) .bar>a{font-size:14px}
+ html:not(:lang(en)) .bar h2{text-wrap:balance}
+ html:not(:lang(en)) #choice{gap:8px}
+ html:not(:lang(en)) .stats{gap:5px 9px}
+ html:not(:lang(en)) .stats span{overflow-wrap:anywhere}
+ html:not(:lang(en)) .metric span{font-size:12px}
+ .primary a{font-size:14px}
+}
+@media(max-width:380px){
+ .primary a,.primary a.contact-link,html:not(:lang(en)) .primary a{font-size:13px}
+ .primary a.contact-link{padding:8px 10px}
+ header .brand{font-size:clamp(15px,4.85vw,18px);gap:5px}
+ header .brand svg{width:6.2vw}
+ .locales a{min-width:30px;min-height:30px;font-size:12px}
+ html:not(:lang(en)) .bar>a{font-size:13px}
+ html:not(:lang(en)) .sections{gap:10px}
+}
 </style></head>
 <body id="top">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter></svg>
@@ -414,8 +491,13 @@ footer{border-top:1px solid var(--ink)}
 <nav class="primary" aria-label="Profile">
 <a class="nav-about" href="#about">About</a>
 <a href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub">GitHub <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
-<a href="./Massimiliano-Fantuzzi-CV.pdf" class="cv" download aria-label="Download two-page CV (PDF)">CV ↓</a>
+<a href="./Massimiliano-Fantuzzi-CV.pdf" class="cv" download hreflang="en" aria-label="Download CV in English (PDF, two pages)">CV ↓</a>
 <a class="contact-link" href="#contact">Contact <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a>
+</nav>
+<nav class="locales" aria-label="Language">
+<a lang="en" hreflang="en" href="./" title="English" aria-label="English" aria-current="page">EN</a>
+<a lang="fr" hreflang="fr" href="./fr.html" title="Français" aria-label="Français">FR</a>
+<a lang="it" hreflang="it" href="./it.html" title="Italiano" aria-label="Italiano">IT</a>
 </nav></header>
 <main>
 <section id="intro" aria-labelledby="headline">
@@ -463,7 +545,7 @@ footer{border-top:1px solid var(--ink)}
  <h3>8 bits, yet fully predictable</h3><p class="description">Select Counter in my browser lab. Every byte value occurs equally often, so Shannon entropy reaches 8 bits per byte. The byte map reveals the repeating pattern.</p><a class="source" href="./entropy-service/">Try the randomness lab <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div>
 </div></section>
 <section id="achievements" class="block" aria-labelledby="result-title"><div class="bar"><h2 id="result-title">Engineering achievements</h2><a href="#activity">Activity ↓</a></div><div class="achievements"><div class="result" style="--tone:#4166f4"><h3>RFC 8484</h3><b>DNS over HTTPS</b><p>I demonstrated DNSProxy at the IETF 101 Hackathon. The authors of RFC 8484 named me in the acknowledgments.</p><a class="source" href="https://www.rfc-editor.org/rfc/rfc8484.html#:~:text=Massimiliano%20Fantuzzi">Read the RFC <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div><div class="result" style="--tone:#e06128"><h3>3 seconds</h3><b>Satellite connectivity</b><p>At OnAir, I tuned the Linux networking stack to cut three seconds from TCP connection setup over satellite links.</p><a class="source" href="#onair">See the OnAir work <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#0b8867"><h3>40 TB</h3><b>Cloud operations</b><p>At Infomaniak, I managed a 40 TB logging cluster and monitored more than 3,000 hosts.</p><a class="source" href="#infomaniak">See the cloud work <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#9574da"><h3>OCP &amp; LPIC</h3><b>Oracle and Linux certifications</b><p>I earned the Oracle Database OCP in 2010 and the Linux Professional Institute certification in 2011.</p><a class="source" href="#credentials">View credentials <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#1878c0"><h3>50+ apps</h3><b>Web application security</b><p>In banking, I supported more than 50 applications behind reverse proxies and web application firewalls. I helped teams bring new services online.</p><a class="source" href="#banking">Banking experience <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#d54d70"><h3>DDoS</h3><b>Incident response</b><p>At Infomaniak, I analysed network traffic during denial-of-service incidents, helped mitigate attacks and documented what happened.</p><a class="source" href="#infomaniak">Cloud operations <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#089577"><h3>Anti-spam</h3><b>Email protection</b><p>At OCAS, I managed spam and malware filtering for email and helped move users from Zimbra to Exchange.</p><a class="source" href="#ocas">Infrastructure work <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#e06424"><h3>100 TB</h3><b>Oracle migrations</b><p>I developed and tested migration procedures for databases of 100 TB each. Telecom Italia reused those procedures across multiple clusters.</p><a class="source" href="#early-career">Database experience <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#c94671"><h3>2 guides</h3><b>HTTP/2 and HTTP/3</b><p>I translated Daniel Stenberg’s explanations of both protocols from English into Italian.</p><a class="source" href="#translations">Translation credits <span aria-hidden="true">↓</span></a></div><div class="result" style="--tone:#9375df"><h3>0.206 ms</h3><b>recordbox</b><p>At one-second zoom, median CPU time to build four RGB waveforms fell from 1.002 to 0.206 ms per frame in a Linux development build.</p><a class="source" href="https://github.com/fantuz/recordbox/blob/main/docs/PLAYBACK-PERFORMANCE.md#L32-L42">Compare timings <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div><div class="result" style="--tone:#0b8867"><h3>32 channels</h3><b>SDR Revival</b><p>In a CPU benchmark, the radio software separated 32 narrowband FM channels from one stream at about 3.5 times real time.</p><a class="source" href="https://github.com/fantuznet/SDR-revival/blob/main/docs/gpu.md#L34-L39">See the CPU test <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div><div class="result" style="--tone:#ff5026"><h3>23 parts</h3><b>Volca Revival Studio</b><p>Switch instrument racks in the browser while all 23 parts keep playing. Export each part as a separate stereo track.</p><a class="source" href="./KORG-VOLCA-revival/">Open Studio <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a></div></div></section>
-<section class="block" id="expertise" aria-labelledby="expert-title"><div><h2 id="expert-title">Explore my expertise</h2><p>Choose an area to see the projects behind it.</p></div><div class="disciplines"><a href="#projects" class="area" data-show="DNSProxy hsync prolink" data-name="Networking &amp; protocols" aria-controls="gallery"><svg aria-hidden="true" style="background:#829bff" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v5H4zM14 14h6v5h-6zM14 5h6v5h-6zM4 14h6v5H4zM7 10v4m10-4v4m-7-7h4m-4 10h4"/></svg><span><b>Networking &amp; protocols</b><small>DNS over HTTPS, file sync, DJ networks</small></span><span class="number">3 ↓</span></a><a href="#projects" class="area" data-show="NSLU2-revival KORG-VOLCA-revival OpenThereminV4 OpenTheremin_V4_with_MIDI rfm12b-calculator" data-name="Embedded systems &amp; firmware" aria-controls="gallery"><svg aria-hidden="true" style="background:#c0db55" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span><b>Embedded systems &amp; firmware</b><small>ARM, Linux, microcontrollers</small></span><span class="number">5 ↓</span></a><a href="#projects" class="area" data-show="rekordbox-beatgrid-reconstruction recordbox SDR-revival KORG-VOLCA-revival" data-name="Digital signal processing" aria-controls="gallery"><svg aria-hidden="true" style="background:#ffad47" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/></svg><span><b>Digital signal processing</b><small>Beat detection, audio, SDR</small></span><span class="number">4 ↓</span></a><a href="#projects" class="area" data-show="DNSProxy hsync onetagger recordbox SDR-revival" data-name="Performance engineering" aria-controls="gallery"><svg aria-hidden="true" style="background:#ff9273" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-5M6 13h1m5-6v1m5 5h1M9 18h6"/></svg><span><b>Performance engineering</b><small>Caching, compression, CPU profiling</small></span><span class="number">5 ↓</span></a><a href="#projects" class="area" data-show="entropy-service rdrand" data-name="Randomness &amp; hardware entropy" aria-controls="gallery"><svg aria-hidden="true" style="background:#70d7b5" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h1v1H5zM12 7h1v1h-1zM18 3h1v1h-1zM4 14h1v1H4zM10 18h1v1h-1zM18 16h1v1h-1zM14 12h1v1h-1zM8 10h1v1H8zM20 9h1v1h-1zM4 20h1v1H4z"/></svg><span><b>Randomness &amp; hardware entropy</b><small>Random bytes, bit planes, CPU instructions</small></span><span class="number">2 ↓</span></a><a href="#projects" class="area" data-show="QR-Rechnung" data-name="Business integration" aria-controls="gallery"><svg aria-hidden="true" style="background:#ff9db5" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4zM14 3h6v6h-6zM4 14h6v6H4zM14 14h2v3h4v3h-3m3-6h.1M7 6h.1M17 6h.1M7 17h.1"/></svg><span><b>Business integration</b><small>FileMaker, Swiss QR-bills, PDF export</small></span><span class="number">1 ↓</span></a><a href="#projects" class="area" data-show="OpenTheremin-Bridge onetagger rekordbox-migration-helper recordbox DNSProxy hsync" data-name="Cross-platform development" aria-controls="gallery"><svg aria-hidden="true" style="background:#c4adff" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H3V4h16v5M9 16v4m-4 0h8m3-8h6v9h-6z"/></svg><span><b>Cross-platform development</b><small>Desktop tools, browsers, mobile sensors</small></span><span class="number">6 ↓</span></a><a href="#projects" class="area" data-show="KORG-VOLCA-revival entropy-service OpenTheremin-Bridge prolink rekordbox-migration-helper rekordbox-beatgrid-reconstruction OpenTheremin_V4_with_MIDI rfm12b-calculator OpenThereminV4 SDR-revival rdrand recordbox onetagger hsync DNSProxy NSLU2-revival QR-Rechnung" data-name="All projects" aria-controls="gallery"><svg aria-hidden="true" style="background:#e6e3da" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span><b>All projects</b><small>Browse all 17 apps and guides</small></span><span class="number">17 ↓</span></a></div></section>
+<section class="block" id="expertise" aria-labelledby="expert-title"><div><h2 id="expert-title">Explore my expertise</h2><p>Choose an area to see the projects behind it.</p></div><div class="disciplines"><a href="#projects" class="area" data-area="networks" data-show="DNSProxy hsync prolink" data-name="Networking &amp; protocols" aria-controls="gallery"><svg aria-hidden="true" style="background:#829bff" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6v5H4zM14 14h6v5h-6zM14 5h6v5h-6zM4 14h6v5H4zM7 10v4m10-4v4m-7-7h4m-4 10h4"/></svg><span><b>Networking &amp; protocols</b><small>DNS over HTTPS, file sync, DJ networks</small></span><span class="number">3 ↓</span></a><a href="#projects" class="area" data-area="embedded" data-show="NSLU2-revival KORG-VOLCA-revival OpenThereminV4 OpenTheremin_V4_with_MIDI rfm12b-calculator" data-name="Embedded systems &amp; firmware" aria-controls="gallery"><svg aria-hidden="true" style="background:#c0db55" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><span><b>Embedded systems &amp; firmware</b><small>ARM, Linux, microcontrollers</small></span><span class="number">5 ↓</span></a><a href="#projects" class="area" data-area="signals" data-show="rekordbox-beatgrid-reconstruction recordbox SDR-revival KORG-VOLCA-revival" data-name="Digital signal processing" aria-controls="gallery"><svg aria-hidden="true" style="background:#ffad47" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/></svg><span><b>Digital signal processing</b><small>Beat detection, audio, SDR</small></span><span class="number">4 ↓</span></a><a href="#projects" class="area" data-area="performance" data-show="DNSProxy hsync onetagger recordbox SDR-revival" data-name="Performance engineering" aria-controls="gallery"><svg aria-hidden="true" style="background:#ff9273" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-5M6 13h1m5-6v1m5 5h1M9 18h6"/></svg><span><b>Performance engineering</b><small>Caching, compression, CPU profiling</small></span><span class="number">5 ↓</span></a><a href="#projects" class="area" data-area="randomness" data-show="entropy-service rdrand" data-name="Randomness &amp; hardware entropy" aria-controls="gallery"><svg aria-hidden="true" style="background:#70d7b5" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h1v1H5zM12 7h1v1h-1zM18 3h1v1h-1zM4 14h1v1H4zM10 18h1v1h-1zM18 16h1v1h-1zM14 12h1v1h-1zM8 10h1v1H8zM20 9h1v1h-1zM4 20h1v1H4z"/></svg><span><b>Randomness &amp; hardware entropy</b><small>Random bytes, bit planes, CPU instructions</small></span><span class="number">2 ↓</span></a><a href="#projects" class="area" data-area="business" data-show="QR-Rechnung" data-name="Business integration" aria-controls="gallery"><svg aria-hidden="true" style="background:#ff9db5" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4zM14 3h6v6h-6zM4 14h6v6H4zM14 14h2v3h4v3h-3m3-6h.1M7 6h.1M17 6h.1M7 17h.1"/></svg><span><b>Business integration</b><small>FileMaker, Swiss QR-bills, PDF export</small></span><span class="number">1 ↓</span></a><a href="#projects" class="area" data-area="cross-platform" data-show="OpenTheremin-Bridge onetagger rekordbox-migration-helper recordbox DNSProxy hsync" data-name="Cross-platform development" aria-controls="gallery"><svg aria-hidden="true" style="background:#c4adff" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H3V4h16v5M9 16v4m-4 0h8m3-8h6v9h-6z"/></svg><span><b>Cross-platform development</b><small>Desktop tools, browsers, mobile sensors</small></span><span class="number">6 ↓</span></a><a href="#projects" class="area" data-area="all" data-show="KORG-VOLCA-revival entropy-service OpenTheremin-Bridge prolink rekordbox-migration-helper rekordbox-beatgrid-reconstruction OpenTheremin_V4_with_MIDI rfm12b-calculator OpenThereminV4 SDR-revival rdrand recordbox onetagger hsync DNSProxy NSLU2-revival QR-Rechnung" data-name="All projects" aria-controls="gallery"><svg aria-hidden="true" style="background:#e6e3da" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span><b>All projects</b><small>Browse all 17 apps and guides</small></span><span class="number">17 ↓</span></a></div></section>
 <section class="block" id="projects" aria-labelledby="gallery-heading" tabindex="-1"><div class="bar"><h2 id="gallery-heading">Project gallery <span id="count" aria-live="polite">17</span></h2><a href="#expertise">Expertise ↑</a></div>
 <div id="choice" hidden><span></span><button class="reset" type="button">Show all 17 ×</button></div><div class="filters" role="group" aria-label="Filter projects" hidden><button aria-pressed="true" data-filter="All">All<span>17</span></button><button aria-pressed="false" data-filter="Sound">Sound<span>6</span></button><button aria-pressed="false" data-filter="DJ Tools">DJ Tools<span>6</span></button><button aria-pressed="false" data-filter="Data">Data<span>5</span></button><button aria-pressed="false" data-filter="Networking">Networking<span>5</span></button><button aria-pressed="false" data-filter="Electronics">Electronics<span>7</span></button><button aria-pressed="false" data-filter="Retro Computing">Retro Computing<span>1</span></button><button aria-pressed="false" data-filter="Guides">Guides<span>9</span></button></div>
 <div id="gallery">
@@ -729,17 +811,26 @@ footer{border-top:1px solid var(--ink)}
 <p>Italian is my native language. I also speak English, French and basic Russian. My amateur radio call sign is <strong>HB9GUS</strong>.</p></div></div>
 <div class="roles"><h3>Professional experience</h3><div class="role" id="banking"><span>2021–2026</span><div><h4>Credit Suisse / UBS</h4><b>Security and network engineering</b><p>As a contractor, I supported more than 50 web applications. I operated Linux reverse proxies and web application firewalls and automated monitoring and certificate management tasks.</p></div></div><div class="role" id="ocas"><span>2018–2021</span><div><h4>OCAS, Geneva</h4><b>Infrastructure engineering</b><p>I supported 500 users and a mixed environment of 300 Windows and 200 Linux virtual machines. I managed spam and malware filtering, designed a firewall migration and helped move messaging services to Exchange.</p></div></div><div class="role" id="infomaniak"><span>2016–2017</span><div><h4>Infomaniak</h4><b>Cloud operations</b><p>I managed a 40 TB Elasticsearch logging cluster, monitored over 3,000 hosts and helped mitigate DDoS attacks. I used logs and network traces to reconstruct incidents.</p></div></div><div class="role" id="cern"><span>2014–2015</span><div><h4>CERN</h4><b>Scientific computing</b><p>I maintained a 200-node Linux cluster and its network and storage infrastructure. I worked directly with the teams collecting experimental data.</p></div></div><div class="role" id="onair"><span>2013–2015</span><div><h4>OnAir</h4><b>Satellite communications</b><p>I used session data to map connection delays by region. Tuning the Linux TCP stack cut connection setup time by three seconds.</p></div></div><div class="role" id="early-career"><span>2006–2013</span><div><h4>From Linux migrations to Oracle</h4><b>Italy and the Czech Republic</b><p>I migrated about 400 computers to Debian at HERA, worked on databases at Telecom Italia and IBM, and helped move Oracle workloads to Teradata. Back in Milan, I worked on database migrations of 100 TB each.</p></div></div></div>
 <div id="contact" tabindex="-1"><div><h3>Get in touch</h3><p>Message me on LinkedIn about professional opportunities. For code and project discussions, find me on GitHub.</p></div>
-<div class="contact-actions"><a class="contact-link" href="https://ch.linkedin.com/in/mfantuzzi" rel="me">LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a><a href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub">GitHub <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a><a href="./Massimiliano-Fantuzzi-CV.pdf" class="cv" download aria-label="Download two-page CV (PDF)">CV ↓</a></div></div></section>
+<div class="contact-actions"><a class="contact-link" href="https://ch.linkedin.com/in/mfantuzzi" rel="me">LinkedIn <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a><a href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub">GitHub <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M2 14 14 2M3 2H14V13"/></svg></a><a href="./Massimiliano-Fantuzzi-CV.pdf" class="cv" download hreflang="en" aria-label="Download CV in English (PDF, two pages)">CV ↓</a></div></div></section>
 </main>
 <footer><a href="#top">Massimiliano Fantuzzi ↑</a><span>Repositories &nbsp; <a href="https://github.com/fantuz?tab=repositories">fantuz ↗</a> &nbsp; <a href="https://github.com/orgs/fantuznet/repositories">fantuznet ↗</a></span></footer>
 
 <script>
 
+const language=document.documentElement.lang;
+const locale={en:'en-US',fr:'fr-FR',it:'it-IT'}[language];
 const latest=document.getElementById('last-commit');
 function updateCommitAge(){
  const elapsed=Math.floor((Date.now()-Date.parse(latest.dateTime))/60000);
  if(elapsed<0||!Number.isFinite(elapsed))return;
- latest.textContent=elapsed<1?'Just now':elapsed<60?elapsed+'m ago':elapsed<1440?Math.floor(elapsed/60)+'h ago':Math.floor(elapsed/1440)+'d ago';
+ const value=elapsed<60?elapsed:elapsed<1440?Math.floor(elapsed/60):Math.floor(elapsed/1440);
+ const unit=elapsed<60?'minute':elapsed<1440?'hour':'day';
+ if(elapsed<1)latest.textContent={en:'Just now',fr:'À l’instant',it:'Ora'}[language];
+ else if(language==='en')latest.textContent=value+unit[0]+' ago';
+ else {
+   const suffix=unit==='minute'?'min':unit==='hour'?'h':language==='fr'?'j':'g';
+   latest.textContent=language==='fr'?'Il y a '+value+' '+suffix:value+' '+suffix+' fa';
+ }
 }
 updateCommitAge();
 setInterval(updateCommitAge,60000);
@@ -769,7 +860,7 @@ filters.addEventListener('click',e=>{
   if(current)choose(current.dataset.filter);
 });
 for(const a of expertise)a.addEventListener('click',()=>{
-  if(a.dataset.name==='All projects')choose('All');
+  if(a.dataset.area==='all')choose('All');
   else choose(null,a);
 });
 document.querySelector('.return-all').addEventListener('click',()=>choose('All'));
@@ -787,18 +878,32 @@ function showSection(){
 }
 document.querySelectorAll('.sections a').forEach(a=>a.onclick=()=>{document.getElementById(a.hash.slice(1)).open=true});
 window.addEventListener('hashchange',showSection);
-showSection();
 const heat=document.getElementById('heat'), days=[...heat.querySelectorAll('[data-level]')];
 const yearly=JSON.parse(document.getElementById('annual').textContent);
 const range=document.getElementById('day'),scope=document.getElementById('scope');
-const fmt=n=>n.toLocaleString('en-US'),sum=values=>values.reduce((a,b)=>a+b,0);
-const dates=days.map((_,i)=>new Date(Date.parse(heat.dataset.start)+86400000*i).toISOString().slice(0,10));
+const fmt=new Intl.NumberFormat(locale).format,sum=values=>values.reduce((a,b)=>a+b,0);
+const calendar=new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const dates=days.map((_,i)=>{
+ const day=new Date(Date.parse(heat.dataset.start)+86400000*i);
+ return language==='en'?day.toISOString().slice(0,10):calendar.format(day);
+});
+const plurals=new Intl.PluralRules(locale);
+function dayLabel(i){
+ const unit=language==='it'||plurals.select(counts[i])==='one'?' commit':' commits';
+ return dates[i]+' · '+fmt(counts[i])+unit;
+}
+function setCount(id,value){
+ const el=document.getElementById(id);
+ el.textContent=fmt(value);
+ const label=plurals.select(value)==='one'?el.dataset.one:el.dataset.many;
+ if(label)el.nextSibling.textContent=' '+label;
+}
 let counts,selected;
 function inspect(i,scroll=false){
  selected?.removeAttribute('data-selected');
  selected=days[i];selected.setAttribute('data-selected','');
  range.value=i;
- const message=dates[i]+' · '+fmt(counts[i])+(counts[i]===1?' commit':' commits');
+ const message=dayLabel(i);
  range.setAttribute('aria-valuetext',message);
  document.getElementById('reading').value=message;
  if(scroll)selected.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -807,13 +912,13 @@ function redraw(){
  const rows=scope.value==='all'?Object.values(yearly):[yearly[scope.value]];
  counts=days.map((_,i)=>sum(rows.map(r=>r[0][i])));
  days.forEach((cell,i)=>{
-   cell.title=dates[i]+' · '+fmt(counts[i])+' commits';
+   cell.title=dayLabel(i);
    cell.dataset.level=[1,5,20,60].filter(v=>counts[i]>=v).length;
  });
- document.getElementById('year-count').textContent=fmt(sum(counts));
- document.getElementById('month-count').textContent=fmt(sum(counts.slice(-30)));
- document.getElementById('day-count').textContent=fmt(counts.filter(Boolean).length);
- document.getElementById('recent-count').textContent=fmt(sum(rows.map(r=>r[1])));
+ setCount('year-count',sum(counts));
+ setCount('month-count',sum(counts.slice(-30)));
+ setCount('day-count',counts.filter(Boolean).length);
+ setCount('recent-count',sum(rows.map(r=>r[1])));
  inspect(Number(range.value));
 }
 document.getElementById('scope-label').hidden=range.parentElement.hidden=false;
@@ -823,7 +928,43 @@ heat.onpointerover=heat.onclick=e=>{const i=days.indexOf(e.target);if(i>=0)inspe
 document.getElementById('activity').addEventListener('toggle',function(){
  if(this.open)heat.parentElement.scrollLeft=heat.scrollWidth;
 });
+
+// Keep the gallery, expanded sections and selected day when changing languages.
+const panels = [...document.querySelectorAll('.counters,.insight')];
+const params = new URLSearchParams(location.search);
+const area = expertise.find(a=>a.dataset.area===params.get('area'));
+const filter = [...filters.children].find(b=>b.dataset.filter===params.get('topic'));
+if(area)choose(null,area);
+else if(filter)choose(filter.dataset.filter);
+for(const [index,panel] of panels.entries()){
+ if(params.getAll('open').includes(String(index)))panel.open=true;
+}
+if([...scope.options].some(o=>o.value===params.get('repo')))scope.value=params.get('repo');
+if(params.has('day'))range.value=params.get('day');
 redraw();
+showSection();
+
+function updateLanguages(){
+ const selection = new URLSearchParams();
+ const active = expertise.find(a=>a.hasAttribute('aria-current'));
+ const topic = filters.querySelector('button[aria-pressed=true]')?.dataset.filter;
+ if(active)selection.set('area',active.dataset.area);
+ else if(topic && topic!=='All')selection.set('topic',topic);
+ panels.forEach((panel,i)=>{if(panel.open)selection.append('open',i)});
+ if(scope.value!=='all')selection.set('repo',scope.value);
+ if(range.value!==range.defaultValue)selection.set('day',range.value);
+ for(const link of document.querySelectorAll('.locales a')){
+   const dest=new URL(link.href);
+   dest.search=selection.toString();
+   dest.hash=location.hash;
+   link.href=dest.href;
+ }
+}
+for(const event of ['click','contextmenu','focusin','pointerdown']){
+ document.querySelector('.locales').addEventListener(event,updateLanguages);
+}
+window.addEventListener('hashchange',updateLanguages);
+updateLanguages();
 </script>
 </body>
 </html>

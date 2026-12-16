@@ -2,6 +2,8 @@
 
 [Open the portfolio](https://fantuz.github.io/) to see selected work, engineering achievements and professional experience. Choose an [area of expertise](https://fantuz.github.io/#expertise) to filter the project gallery. The header and contact section offer a [two-page CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV.pdf).
 
+Use the language selector to switch between [English](https://fantuz.github.io/), [French](https://fantuz.github.io/fr.html) and [Italian](https://fantuz.github.io/it.html). Both CV links on each page download the matching PDF. The English CV keeps its original URL. The [French CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-fr.pdf) and [Italian CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-it.pdf) also have permanent links.
+
 Expand the totals under [Repository activity](https://fantuz.github.io/#statistics) for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
 
 **Last commit** shows the age of the newest default-branch tip among the featured repositories. Expand the top row for a direct link to that commit and a UTC date and time for each project. HSYNC uses the most recent of its five repositories.
@@ -51,6 +53,8 @@ The checked-in HTML and `_metrics.json` provide an offline snapshot. The workflo
 ## Preview and verify
 
 Python 3.11 or newer renders the snapshot without a network connection.
+
+The renderer builds all three pages in _site from one English template and one snapshot. Update the corresponding English keys and translations in [profile.json](scripts/translations/profile.json) when editing the biography, projects or navigation in index.html. The other two catalogs in that directory cover generated statistics. Keep the named placeholders intact in every language. Edit the source files and rerun the build to preview the changes.
 
 ```sh
 python3 scripts/render.py

@@ -1,0 +1,318 @@
+{
+  "Star": {
+    "fr": "Étoile",
+    "it": "Stella"
+  },
+  "CI passed": {
+    "fr": "CI réussie",
+    "it": "CI superata"
+  },
+  "CI failed": {
+    "fr": "Échec de la CI",
+    "it": "CI fallita"
+  },
+  "CI stopped": {
+    "fr": "CI arrêtée",
+    "it": "CI interrotta"
+  },
+  "No releases": {
+    "fr": "Aucune version",
+    "it": "Nessuna versione"
+  },
+  "No build": {
+    "fr": "Aucun build",
+    "it": "Nessuna build"
+  },
+  "CI running": {
+    "fr": "CI en cours",
+    "it": "CI in corso"
+  },
+  "Last CI passed": {
+    "fr": "CI précédente réussie",
+    "it": "CI precedente superata"
+  },
+  "Desktop": {
+    "fr": "Bureau",
+    "it": "Desktop"
+  },
+  "Client": {
+    "fr": "Client",
+    "it": "Client"
+  },
+  "Server": {
+    "fr": "Serveur",
+    "it": "Server"
+  },
+  "Common": {
+    "fr": "Code commun",
+    "it": "Codice comune"
+  },
+  "Commits": {
+    "fr": "Commits",
+    "it": "Commit"
+  },
+  "Lines of code": {
+    "fr": "Lignes de code",
+    "it": "Righe di codice"
+  },
+  "Releases": {
+    "fr": "Versions",
+    "it": "Versioni"
+  },
+  "Release downloads": {
+    "fr": "Téléchargements",
+    "it": "Download delle versioni"
+  },
+  "Last commit": {
+    "fr": "Dernier commit",
+    "it": "Ultimo commit"
+  },
+  "Latest commit ·": {
+    "fr": "Dernier commit ·",
+    "it": "Ultimo commit ·"
+  },
+  "Project": {
+    "fr": "Projet",
+    "it": "Progetto"
+  },
+  "Downloads": {
+    "fr": "Téléchargements",
+    "it": "Download"
+  },
+  "Build": {
+    "fr": "Build",
+    "it": "Build"
+  },
+  "Test results": {
+    "fr": "Résultats des tests",
+    "it": "Esito dei test"
+  },
+  "Totals cover all {n} projects, including inherited fork history. HSYNC combines its overview and four component repositories. Lines of code cover source and tests on the default branches. We exclude recognized comments, blank lines, known libraries and generated bundles.": {
+    "fr": "Les totaux couvrent les {n} projets et incluent l’historique hérité des dépôts d’origine. HSYNC regroupe le dépôt principal et les quatre dépôts de ses composants. Le décompte des lignes porte sur le code source et les tests des branches par défaut. Il exclut les commentaires reconnus, les lignes vides, les bibliothèques connues et les fichiers générés automatiquement lors du regroupement du code.",
+    "it": "I totali comprendono tutti e {n} i progetti e la cronologia ereditata dai repository di origine. HSYNC riunisce il repository principale e quelli dei quattro componenti. Il conteggio delle righe include il codice sorgente e i test nei rami predefiniti. Sono esclusi i commenti riconosciuti, le righe vuote, le librerie note e i pacchetti generati automaticamente."
+  },
+  "Releases include public prereleases. Downloads count individual release assets. A project can have several downloads per user.": {
+    "fr": "Les versions incluent les préversions publiques. Chaque fichier téléchargé est compté séparément. Une même personne peut donc générer plusieurs téléchargements par projet.",
+    "it": "Le versioni includono quelle di anteprima pubblicate. Ogni file scaricato conta come un download. Per uno stesso progetto, un utente può scaricare più file."
+  },
+  "CI covers builds triggered by pushes or started manually. “Last CI” indicates an earlier revision. A test count covers the linked suite on one runner. Other projects show completed test steps or CI jobs. A suite can pass while another part of the build fails.": {
+    "fr": "L’intégration continue (CI) couvre les builds lancés manuellement ou à chaque envoi de code. « CI précédente » désigne une révision antérieure. Le nombre de tests correspond à la suite indiquée, exécutée sur une seule machine. Pour les autres projets, le chiffre indique les étapes de test ou les tâches de CI terminées. Une suite peut réussir même si une autre partie du build échoue.",
+    "it": "L’integrazione continua (CI) comprende le build avviate manualmente o con un push. «CI precedente» indica una revisione precedente del codice. Il numero di test si riferisce alla suite collegata, eseguita su un solo runner. Per gli altri progetti si contano i passaggi di test o i processi di CI completati. Una suite può superare i test anche se un’altra parte della build fallisce."
+  },
+  "Counting method": {
+    "fr": "Méthode de calcul",
+    "it": "Metodo di calcolo"
+  },
+  "GitHub traffic": {
+    "fr": "Trafic sur GitHub",
+    "it": "Traffico su GitHub"
+  },
+  "14 days per repo": {
+    "fr": "14 jours par dépôt",
+    "it": "14 giorni per repository"
+  },
+  "Clones": {
+    "fr": "Clonages",
+    "it": "Clonazioni"
+  },
+  "Page views": {
+    "fr": "Pages vues",
+    "it": "Pagine viste"
+  },
+  "Collected": {
+    "fr": "Relevé du",
+    "it": "Dati del"
+  },
+  "These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.": {
+    "fr": "Ces chiffres comptent les pages consultées sur GitHub et les clonages complets des dépôts. Les visites de ce portfolio sont exclues.",
+    "it": "Questi dati comprendono le visualizzazioni delle pagine dei repository GitHub e le clonazioni complete. Sono escluse le visite a questo portfolio."
+  },
+  "* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.": {
+    "fr": "* Chaque dépôt compte séparément les personnes qui le consultent et celles qui le clonent. Une personne qui visite trois dépôts compte donc trois fois dans le total.",
+    "it": "* Ogni repository conta separatamente gli utenti unici che lo visitano o lo clonano. Chi visita tre repository compare quindi tre volte nel totale."
+  },
+  "Repository": {
+    "fr": "Dépôt",
+    "it": "Repository"
+  },
+  "Unique cloners": {
+    "fr": "Clonages uniques",
+    "it": "Clonazioni uniche"
+  },
+  "Unique visitors": {
+    "fr": "Visiteurs uniques",
+    "it": "Visitatori unici"
+  },
+  "Last day · clones / views": {
+    "fr": "Dernier jour · clonages / vues",
+    "it": "Ultimo giorno · clonazioni / visualizzazioni"
+  },
+  "Open this project on GitHub to star it": {
+    "fr": "Ouvrir le projet sur GitHub pour lui attribuer une étoile",
+    "it": "Apri il progetto su GitHub per aggiungere una stella"
+  },
+  "View the GitHub Actions run": {
+    "fr": "Voir l’exécution sur GitHub Actions",
+    "it": "Visualizza l’esecuzione su GitHub Actions"
+  },
+  "Statistics by project": {
+    "fr": "Statistiques par projet",
+    "it": "Statistiche per progetto"
+  },
+  "Project totals and build results": {
+    "fr": "Totaux par projet et résultats des builds",
+    "it": "Totali per progetto ed esiti delle build"
+  },
+  "Repository traffic": {
+    "fr": "Trafic des dépôts",
+    "it": "Traffico dei repository"
+  },
+  "GitHub traffic by repository": {
+    "fr": "Trafic GitHub par dépôt",
+    "it": "Traffico GitHub per repository"
+  },
+  "Star {name} on GitHub": {
+    "fr": "Attribuer une étoile à {name} sur GitHub",
+    "it": "Aggiungi una stella a {name} su GitHub"
+  },
+  "Last CI failed": {
+    "fr": "Échec de la CI précédente",
+    "it": "CI precedente fallita"
+  },
+  "Last CI running": {
+    "fr": "CI précédente en cours",
+    "it": "CI precedente in corso"
+  },
+  "Last CI stopped": {
+    "fr": "CI précédente arrêtée",
+    "it": "CI precedente interrotta"
+  },
+  "{passed}/{total} CI passed": {
+    "fr": "{passed}/{total} CI réussies",
+    "it": "{passed}/{total} CI superate"
+  },
+  "{passed}/1 CI passed": {
+    "fr": "{passed}/1 CI réussie",
+    "it": "{passed}/1 CI superata"
+  },
+  "{n} repo": {
+    "fr": "{n} dépôt",
+    "it": "{n} repository"
+  },
+  "{n} repos": {
+    "fr": "{n} dépôts",
+    "it": "{n} repository"
+  },
+  "{n} project": {
+    "fr": "{n} projet",
+    "it": "{n} progetto"
+  },
+  "{n} projects": {
+    "fr": "{n} projets",
+    "it": "{n} progetti"
+  },
+  "{n} commit": {
+    "fr": "{n} commit",
+    "it": "{n} commit"
+  },
+  "{n} commits": {
+    "fr": "{n} commits",
+    "it": "{n} commit"
+  },
+  "{n} line": {
+    "fr": "{n} ligne",
+    "it": "{n} riga"
+  },
+  "{n} lines": {
+    "fr": "{n} lignes",
+    "it": "{n} righe"
+  },
+  "{n} download": {
+    "fr": "{n} téléchargement",
+    "it": "{n} download"
+  },
+  "{n} downloads": {
+    "fr": "{n} téléchargements",
+    "it": "{n} download"
+  },
+  "{n} test step": {
+    "fr": "{n} étape de test",
+    "it": "{n} passaggio di test"
+  },
+  "{n} test steps": {
+    "fr": "{n} étapes de test",
+    "it": "{n} passaggi di test"
+  },
+  "{n} CI job": {
+    "fr": "{n} tâche de CI",
+    "it": "{n} processo di CI"
+  },
+  "{n} CI jobs": {
+    "fr": "{n} tâches de CI",
+    "it": "{n} processi di CI"
+  },
+  "{n} {kind} test": {
+    "fr": "{n} test {kind}",
+    "it": "{n} test {kind}"
+  },
+  "{n} {kind} tests": {
+    "fr": "{n} tests {kind}",
+    "it": "{n} test {kind}"
+  },
+  "Scheduler": {
+    "fr": "Planificateur",
+    "it": "Pianificatore"
+  },
+  "Workstation": {
+    "fr": "Station de travail",
+    "it": "Postazione di lavoro"
+  },
+  "Linux quality": {
+    "fr": "Contrôles qualité sous Linux",
+    "it": "Controlli di qualità su Linux"
+  },
+  "Linux with ALSA": {
+    "fr": "Linux avec ALSA",
+    "it": "Linux con ALSA"
+  },
+  "Source checks": {
+    "fr": "Vérification du code source",
+    "it": "Verifiche del codice sorgente"
+  },
+  "Ubuntu 3.11": {
+    "fr": "Ubuntu 3.11",
+    "it": "Ubuntu 3.11"
+  },
+  "Application and fixtures": {
+    "fr": "Application et données de test",
+    "it": "Applicazione e dati di test"
+  },
+  "Sanitizer integration": {
+    "fr": "Intégration du module de nettoyage",
+    "it": "Integrazione del modulo di pulizia"
+  },
+  "Measured {date} at {time} UTC": {
+    "fr": "Relevé du {date} à {time} UTC",
+    "it": "Dati rilevati il {date} alle {time} UTC"
+  },
+  "Unavailable": {
+    "fr": "Indisponible",
+    "it": "Non disponibile"
+  },
+  "No traffic report": {
+    "fr": "Aucun rapport de trafic",
+    "it": "Nessun rapporto sul traffico"
+  },
+  "{n} of {total} repositories": {
+    "fr": "{n} dépôts sur {total}",
+    "it": "{n} repository su {total}"
+  },
+  "{n} of {total} repository": {
+    "fr": "{n} dépôt sur {total}",
+    "it": "{n} repository su {total}"
+  },
+  "Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.": {
+    "fr": "Données disponibles pour {coverage}. Chaque ligne reprend le rapport GitHub sur 14 jours. La dernière date disponible peut varier selon le dépôt et l’indicateur. Toutes les dates sont en UTC.",
+    "it": "Dati disponibili per {coverage}. Ogni riga riporta i dati di GitHub su 14 giorni. L’ultimo giorno disponibile può variare in base al repository e alla metrica. Tutte le date sono in UTC."
+  }
+}

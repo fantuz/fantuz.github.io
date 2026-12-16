@@ -8,6 +8,7 @@ import shutil
 from metrics import CARD, ROOT, github_url
 from insights import resources, sections
 from traffic import repositories
+from languages import EN
 
 ICONS = {
     "star": '<path d="M12 3l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.5l-5.7 3.1 1.1-6.4-4.6-4.5 6.4-.9Z"/>',
@@ -35,8 +36,17 @@ def icon(key):
             f'stroke-linejoin="round">{ICONS[key]}</svg>')
 
 
-def label(count, noun):
-    return f"{count:,} {noun}" + ("" if count == 1 else "s")
+def singular(count, lang):
+    return count == 1 or (count == 0 and lang.code == "fr")
+
+
+def label(count, noun, lang=EN):
+    key = "{n} " + noun + ("" if singular(count, lang) else "s")
+    return lang(key, n=lang.number(count))
+
+
+SUITES = {"Workstation", "Linux quality", "Linux with ALSA", "Source checks",
+          "Ubuntu 3.11", "Scheduler", "Application and fixtures", "Sanitizer integration"}
 
 
 def tip(repo, data):
@@ -45,104 +55,117 @@ def tip(repo, data):
     return record["committed"], slug, record["sha"]
 
 
-def commit_link(latest, *, show_repo=False):
+def commit_link(latest, *, show_repo=False, lang=EN):
     stamp, slug, sha = latest
-    label = datetime.fromisoformat(stamp).strftime("%d %b %Y · %H:%M UTC")
+    label = lang.date(datetime.fromisoformat(stamp), "%d %b %Y · %H:%M UTC")
     prefix = escape(slug) + " · " if show_repo else ""
-    return (f'<a href="{github_url(slug)}/commit/{sha}" title="{escape(slug)} · {sha[:8]}">'
+    return (f'<a href="{escape(github_url(slug))}/commit/{sha}" title="{escape(slug)} · {sha[:8]}">'
             f'{prefix}<time datetime="{stamp}">{label}</time></a>')
 
 
-def project(repo, data, name, suites):
-    url = github_url(repo)
-    star = (f'<a class="star" href="{url}" aria-label="Star {escape(name)} on GitHub" '
-            f'title="Open this project on GitHub to star it">{icon("star")}Star</a>')
-    last = commit_link(tip(repo, data))
+def project(repo, data, name, suites, lang=EN):
+    url = escape(github_url(repo))
+    star_label = lang("Star {name} on GitHub", name=escape(name))
+    star = (f'<a class="star" href="{url}" aria-label="{star_label}" '
+            f'title="{lang("Open this project on GitHub to star it")}">{icon("star")}{lang("Star")}</a>')
+    last = commit_link(tip(repo, data), lang=lang)
     if "components" in data:
         parts = data["components"]
         checked = [p["ci"] for p in parts.values() if p["ci"]["state"] != "none"]
         passed = sum(c["state"] == "passed" for c in checked)
-        status = (f'{passed}/{len(checked)} CI passed' if checked else 'No build')
+        if checked:
+            pattern = "{passed}/1 CI passed" if len(checked) == 1 else "{passed}/{total} CI passed"
+            status = lang(pattern, passed=lang.number(passed), total=lang.number(len(checked)))
+        else:
+            status = lang("No build")
         color = next((s for s in ("failed","running","incomplete","passed")
                       if any(c["state"] == s for c in checked)), "none")
         steps = sum(c["steps"] for c in checked)
-        tests = label(steps, "test step") if steps else label(sum(c["jobs"] for c in checked), "CI job")
+        tests = label(steps, "test step", lang) if steps else label(sum(c["jobs"] for c in checked), "CI job", lang)
         stats = (f'<div class="stats">{star}<span class="state {color}">{status}</span>'
-                 f'<span>{icon("lines")}{data["lines"]:,} lines</span><span>{icon("test")}{tests}</span></div>')
-        links = " · ".join(f'<a href="{github_url(key)}/actions">{key.removeprefix("hsync-").title()}</a>'
-                           for key in parts if key != "hsync")
-        row = (f'<tr><th scope="row"><a href="./hsync/#docs">HSYNC · {len(parts)} repos</a></th>'
-               f'<td>{data["commits"]:,}</td><td>{data["lines"]:,}</td><td>{last}</td><td>{data["releases"]:,}</td>'
-               f'<td>{data["downloads"]:,}</td><td>{status}</td><td>{links}</td></tr>')
+                 f'<span>{icon("lines")}{label(data["lines"], "line", lang)}</span><span>{icon("test")}{tests}</span></div>')
+        links = []
+        for key in parts:
+            if key != "hsync":
+                title = key.removeprefix("hsync-").title()
+                caption = lang(title) if title in {"Desktop", "Client", "Server", "Common"} else title
+                links.append(f'<a href="{escape(github_url(key))}/actions">{escape(caption)}</a>')
+        links = " · ".join(links)
+        row = (f'<tr><th scope="row"><a href="./hsync/#docs">HSYNC · {label(len(parts), "repo", lang)}</a></th>'
+               f'<td>{lang.number(data["commits"])}</td><td>{lang.number(data["lines"])}</td><td>{last}</td><td>{lang.number(data["releases"])}</td>'
+               f'<td>{lang.number(data["downloads"])}</td><td>{status}</td><td>{links}</td></tr>')
         return stats, row
     ci, sha = data["ci"], data["sha"]
     state = ci["state"]
     revision = ci.get("revision")
     title = STATES[state]
-    if revision and revision != sha:
+    if state != "none" and revision and revision != sha:
         title = "Last " + title
-    status = f'<span class="state {state}">{title}</span>'
+    status = f'<span class="state {state}">{lang(title)}</span>'
     checks = f"{url}/actions/runs/{ci['evidence']}" if revision else url + "/actions"
-    badge = (f'<a class="check" href="{checks}" title="View the GitHub Actions run">{status}</a>'
+    badge = (f'<a class="check" href="{checks}" title="{lang("View the GitHub Actions run")}">{status}</a>'
              if revision else status)
     # A verified suite belongs to one specific job. An unrelated build or a
     # different revision must never inherit the old test count.
     suite = suites.get(repo)
     if (suite and suite["sha"] == sha and suite["run"] in ci.get("runs", [])
             and suite["job"] in ci["successful_jobs"]):
-        test = f'{suite["passed"]:,} {escape(suite["kind"])} tests'
-        detail = escape(suite["suite"])
+        count = suite["passed"]
+        pattern = "{n} {kind} test" if singular(count, lang) else "{n} {kind} tests"
+        test = lang(pattern, n=lang.number(count), kind=escape(suite["kind"]))
+        detail = suite["suite"]
+        detail = escape(lang(detail) if detail in SUITES else detail)
         evidence = f'{url}/actions/runs/{suite["run"]}/job/{suite["job"]}'
         report = f'<a href="{evidence}">{test} · {detail}</a>'
     elif ci["steps"] or ci["jobs"]:
-        test = (label(ci["steps"], "test step") if ci["steps"] else label(ci["jobs"], "CI job"))
+        test = (label(ci["steps"], "test step", lang) if ci["steps"] else label(ci["jobs"], "CI job", lang))
         report = f'<a href="{url}/actions">{test}</a>'
     else:
-        test = label(data["commits"], "commit")
+        test = label(data["commits"], "commit", lang)
         report = "—"
-    downloads = label(data["downloads"], "download") if data["releases"] else "No releases"
+    downloads = label(data["downloads"], "download", lang) if data["releases"] else lang("No releases")
     stats = (f'<div class="stats">{star}{badge}<span>{icon("downloads")}{downloads}</span>'
              f'<span>{icon("test" if report != "—" else "commits")}{test}</span></div>')
     row = (f'<tr><th scope="row"><a href="{url}">{escape(name)}</a></th>'
-           f'<td><a href="{url}/commits/{sha}/">{data["commits"]:,}</a></td>'
-           f'<td><a href="{url}/tree/{sha}">{data["lines"]:,}</a></td>'
+           f'<td><a href="{url}/commits/{sha}/">{lang.number(data["commits"])}</a></td>'
+           f'<td><a href="{url}/tree/{sha}">{lang.number(data["lines"])}</a></td>'
            f'<td>{last}</td>'
-           f'<td><a href="{url}/releases">{data["releases"]:,}</a></td>'
-           f'<td>{data["downloads"]:,}</td><td><a href="{checks}">{status}</a></td>'
+           f'<td><a href="{url}/releases">{lang.number(data["releases"])}</a></td>'
+           f'<td>{lang.number(data["downloads"])}</td><td><a href="{checks}">{status}</a></td>'
            f'<td>{report}</td></tr>')
     return stats, row
 
 
-def totals(snapshot, rows):
+def totals(snapshot, rows, lang=EN):
     entries = snapshot["projects"].values()
     blocks = []
     for key, caption in LABELS.items():
         number = sum(item[key] for item in entries)
-        blocks.append(f'<span class="metric">{icon(key)}<span><b>{number:,}</b>{caption}</span></span>')
+        blocks.append(f'<span class="metric">{icon(key)}<span><b>{lang.number(number)}</b>{lang(caption)}</span></span>')
     latest = max(tip(repo, item) for repo, item in snapshot["projects"].items())
     stamp = snapshot["updated"]
-    day = datetime.fromisoformat(latest[0]).strftime("%d %b")
+    day = lang.date(datetime.fromisoformat(latest[0]), "%d %b")
     blocks.append(f'<span class="metric" title="{escape(latest[1])} · {latest[0]}">{icon("clock")}'
-                  f'<span><time id="last-commit" datetime="{latest[0]}">{day}</time>Last commit</span></span>')
-    date = datetime.fromisoformat(stamp).strftime("%d %b %Y")
+                  f'<span><time id="last-commit" datetime="{latest[0]}">{day}</time>{lang("Last commit")}</span></span>')
+    date = lang.date(datetime.fromisoformat(stamp), "%d %b %Y")
     return f'''<!-- totals -->
 <details class="activity counters">
 <summary>
 {chr(10).join(blocks)}
-<span class="updated"><span><strong>{len(entries)} projects</strong><time datetime="{stamp}">{date}</time></span>{icon("expand")}</span>
+<span class="updated"><span><strong>{label(len(entries), "project", lang)}</strong><time datetime="{stamp}">{date}</time></span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
-<p class="tip">Latest commit · {commit_link(latest, show_repo=True)}</p>
-<div class="scroll" role="region" aria-label="Statistics by project" tabindex="0">
-<table aria-label="Project totals and build results">
-<thead><tr><th scope="col">Project</th><th scope="col">Commits</th><th scope="col">Lines of code</th><th scope="col">Last commit</th><th scope="col">Releases</th><th scope="col">Downloads</th><th scope="col">Build</th><th scope="col">Test results</th></tr></thead>
+<p class="tip">{lang("Latest commit ·")} {commit_link(latest, show_repo=True, lang=lang)}</p>
+<div class="scroll" role="region" aria-label="{lang("Statistics by project")}" tabindex="0">
+<table aria-label="{lang("Project totals and build results")}">
+<thead><tr><th scope="col">{lang("Project")}</th><th scope="col">{lang("Commits")}</th><th scope="col">{lang("Lines of code")}</th><th scope="col">{lang("Last commit")}</th><th scope="col">{lang("Releases")}</th><th scope="col">{lang("Downloads")}</th><th scope="col">{lang("Build")}</th><th scope="col">{lang("Test results")}</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody></table></div>
-<p>Totals cover all {len(entries)} projects, including inherited fork history. HSYNC combines its overview and four component repositories. Lines of code cover source and tests on the default branches. We exclude recognized comments, blank lines, known libraries and generated bundles.</p>
-<p>Releases include public prereleases. Downloads count individual release assets. A project can have several downloads per user.</p>
-<p>CI covers builds triggered by pushes or started manually. “Last CI” indicates an earlier revision. A test count covers the linked suite on one runner. Other projects show completed test steps or CI jobs. A suite can pass while another part of the build fails.</p>
-<p>Measured {date} at {stamp[11:16]} UTC · <a href="https://github.com/fantuz/fantuz.github.io/blob/main/README.md">Counting method</a></p>
+<p>{lang("Totals cover all {n} projects, including inherited fork history. HSYNC combines its overview and four component repositories. Lines of code cover source and tests on the default branches. We exclude recognized comments, blank lines, known libraries and generated bundles.", n=lang.number(len(entries)))}</p>
+<p>{lang("Releases include public prereleases. Downloads count individual release assets. A project can have several downloads per user.")}</p>
+<p>{lang("CI covers builds triggered by pushes or started manually. “Last CI” indicates an earlier revision. A test count covers the linked suite on one runner. Other projects show completed test steps or CI jobs. A suite can pass while another part of the build fails.")}</p>
+<p>{lang("Measured {date} at {time} UTC", date=date, time=stamp[11:16])} · <a href="https://github.com/fantuz/fantuz.github.io/blob/main/README.md">{lang("Counting method")}</a></p>
 </div>
 </details>
 <!-- /totals -->'''
@@ -156,54 +179,57 @@ TRAFFIC = [
 ]
 
 
-def traffic_panel(projects, reports):
+def traffic_panel(projects, reports, lang=EN):
     repos = repositories(projects)
     available = [reports[k] for k in repos if reports.get(k)]
     dates = sorted({item["captured"] for item in available})
     def date_label(stamp):
-        return datetime.fromisoformat(stamp).strftime("%d %b %Y")
-    captured = date_label(dates[0]) if dates else "Unavailable"
+        return lang.date(datetime.fromisoformat(stamp), "%d %b %Y")
+    captured = date_label(dates[0]) if dates else lang("Unavailable")
     if dates and dates[0][:10] != dates[-1][:10]:
         captured += " – " + date_label(dates[-1])
-    coverage = f"{len(available)} of {len(repos)} repositories"
+    amount = len(available) if lang.code == "fr" else len(repos)
+    pattern = "{n} of {total} repository" if singular(amount, lang) else "{n} of {total} repositories"
+    coverage = lang(pattern, n=lang.number(len(available)), total=lang.number(len(repos)))
     stats, headers = [], []
     for symbol, source, key, title in TRAFFIC:
         total = sum(report[source][key] for report in available)
-        value = f"{total:,}" if available else "—"
+        title = lang(title)
+        value = lang.number(total) if available else "—"
         stats.append(f'<span class="metric">{icon(symbol)}<span><strong>{value}</strong>'
                      f'{title}{"*" if key == "unique" else ""}</span></span>')
         headers.append(f'<th scope="col">{title}</th>')
     rows = []
     for repo in sorted(repos, key=lambda k: -(reports[k]["views"]["count"] if reports.get(k) else -1)):
         data = reports.get(repo)
-        name = f'<th scope="row"><a href="{github_url(repo)}">{escape(repo)}</a></th>'
+        name = f'<th scope="row"><a href="{escape(github_url(repo))}">{escape(repo)}</a></th>'
         if not data:
-            rows.append(f'<tr>{name}<td colspan="6">No traffic report</td></tr>')
+            rows.append(f'<tr>{name}<td colspan="6">{lang("No traffic report")}</td></tr>')
             continue
-        cells = "".join(f'<td>{data[source][key]:,}</td>' for _, source, key, _ in TRAFFIC)
+        cells = "".join(f'<td>{lang.number(data[source][key])}</td>' for _, source, key, _ in TRAFFIC)
         days = [data[k]["last"] for k in ("clones", "views")]
         through = [date_label(day) if day else "—" for day in days]
         last = through[0] if days[0] == days[1] else " / ".join(through)
         rows.append(f'<tr>{name}{cells}<td>{last}</td><td>{date_label(data["captured"])}</td></tr>')
     return f'''<details id="traffic" class="traffic counters">
 <summary>
-<span class="traffic-label">GitHub traffic<small>14 days per repo</small></span>
+<span class="traffic-label">{lang("GitHub traffic")}<small>{lang("14 days per repo")}</small></span>
 {chr(10).join(stats)}
-<span class="updated"><span><strong>{coverage if len(available) != len(repos) else "Collected"}</strong>{captured}</span>{icon("expand")}</span>
+<span class="updated"><span><strong>{coverage if len(available) != len(repos) else lang("Collected")}</strong>{captured}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
-<p>These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.</p>
-<p>* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.</p>
-<p>Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.</p>
-<div class="scroll" role="region" tabindex="0" aria-label="Repository traffic">
-<table aria-label="GitHub traffic by repository">
-<thead><tr><th scope="col">Repository</th>{"".join(headers)}<th scope="col">Last day · clones / views</th><th scope="col">Collected</th></tr></thead>
+<p>{lang("These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.")}</p>
+<p>{lang("* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.")}</p>
+<p>{lang("Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.", coverage=coverage)}</p>
+<div class="scroll" role="region" tabindex="0" aria-label="{lang("Repository traffic")}">
+<table aria-label="{lang("GitHub traffic by repository")}">
+<thead><tr><th scope="col">{lang("Repository")}</th>{"".join(headers)}<th scope="col">{lang("Last day · clones / views")}</th><th scope="col">{lang("Collected")}</th></tr></thead>
 <tbody>{chr(10).join(rows)}</tbody>
 </table></div>
 </div></details>'''
 
 
-def render(html, snapshot, suites, reports):
+def render(html, snapshot, suites, reports, lang=EN):
     cards = CARD.findall(html)
     if not cards or len(set(cards)) != len(cards) or set(cards) != set(snapshot["projects"]):
         raise ValueError("Snapshot and gallery disagree")
@@ -217,38 +243,43 @@ def render(html, snapshot, suites, reports):
             raise ValueError(repo + " needs a gallery heading")
         name = title[1]
         names[repo] = name
-        stats, row = project(repo, snapshot["projects"][repo], name, suites)
+        stats, row = project(repo, snapshot["projects"][repo], name, suites, lang=lang)
         rows.append(row)
         card, count = re.subn(r'</p>(?:<div class="stats">.*?</div>)?',
                               lambda _: "</p>" + stats, card)
         if count != 1:
             raise ValueError(repo + " needs exactly one gallery description")
-        extra = resources(repo, snapshot["projects"][repo], stop)
+        extra = resources(repo, snapshot["projects"][repo], stop, lang=lang)
         return re.sub(r'(?:<div class="extras">.*?</div>)?</article>$',
                       lambda _: extra + '</article>', card)
     page = re.sub(r"<article\b.*?</article>", decorate, html, flags=re.S)
-    summary = totals(snapshot, rows).replace("<!-- /totals -->",
-        traffic_panel(snapshot["projects"], reports) + "\n<!-- /totals -->")
+    summary = totals(snapshot, rows, lang=lang).replace("<!-- /totals -->",
+        traffic_panel(snapshot["projects"], reports, lang=lang) + "\n<!-- /totals -->")
     page, count = re.subn(r"<!-- totals -->.*?<!-- /totals -->", lambda _: summary,
                           page, flags=re.S)
     if count != 1 or len(rows) != len(cards):
         raise ValueError("Missing totals or project cards")
     page, count = re.subn(r"<!-- insights -->.*?<!-- /insights -->",
-                          lambda _: sections(snapshot, names), page, flags=re.S)
+                          lambda _: sections(snapshot, names, lang=lang), page, flags=re.S)
     if count != 1:
         raise ValueError("Missing insights")
     return page
 
 
 if __name__ == "__main__":
+    from homepage import homepage
+    from languages import LANGUAGES
+
     snapshot = json.loads((ROOT / "_metrics.json").read_text("utf-8"))
     suites = json.loads((ROOT / "scripts/suites.json").read_text("utf-8"))
     reports = json.loads((ROOT / "_traffic.json").read_text("utf-8"))
-    output = render((ROOT / "index.html").read_text("utf-8"), snapshot, suites, reports)
+    source = (ROOT / "index.html").read_text("utf-8")
     site = ROOT / "_site"
     site.mkdir(exist_ok=True)
-    (site / "index.html").write_text(output, "utf-8", newline="\n")
-    for asset in ("favicon.ico", "Massimiliano-Fantuzzi-CV.pdf"):
-        shutil.copyfile(ROOT / asset, site / asset)
+    for lang in LANGUAGES:
+        output = render(homepage(source, lang), snapshot, suites, reports, lang)
+        (site / lang.page).write_text(output, "utf-8", newline="\n")
+        shutil.copyfile(ROOT / lang.cv, site / lang.cv)
+    shutil.copyfile(ROOT / "favicon.ico", site / "favicon.ico")
     (site / "SDR-revival").mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "SDR-revival/index.html", site / "SDR-revival/index.html")

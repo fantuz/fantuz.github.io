@@ -7,10 +7,45 @@ import metrics
 import render
 import insights
 import traffic
+from languages import LANGUAGES
 from datetime import date
 
 
 class Counts(unittest.TestCase):
+    def test_portfolio_languages(self):
+        site = metrics.ROOT / "_site"
+        source = (site / "index.html").read_text("utf-8")
+        data = json.loads((metrics.ROOT / "_metrics.json").read_text("utf-8"))
+        headings = {
+            "en": ("Software &amp; Systems Engineer", "Development activity", "No traffic report"),
+            "fr": ("Ingénieur logiciel et systèmes", "Activité de développement", "Aucun rapport de trafic"),
+            "it": ("Ingegnere del software e dei sistemi", "Attività di sviluppo", "Nessun rapporto sul traffico"),
+        }
+        for lang in LANGUAGES:
+            with self.subTest(locale=lang.code):
+                page = (site / lang.page).read_text("utf-8")
+                self.assertIn(f'<html lang="{lang.code}">', page)
+                nav = page.split('<nav class="locales"', 1)[1].split("</nav>", 1)[0]
+                self.assertEqual(nav.count('aria-current="page"'), 1)
+                self.assertRegex(nav, f'<a lang="{lang.code}"[^>]+aria-current="page"')
+                for code in ("en", "fr", "it"):
+                    self.assertIn(f'hreflang="{code}"', nav)
+                self.assertEqual(page.count(f'href="./{lang.cv}"'), 2)
+                self.assertEqual((site / lang.cv).read_bytes(), (metrics.ROOT / lang.cv).read_bytes())
+                self.assertNotRegex(page.lower(), r"mailto:|tel:|file:///|noindex|data:application/pdf")
+                self.assertEqual(metrics.CARD.findall(page), metrics.CARD.findall(source))
+                self.assertEqual(page.count('class="result"'), 12)
+                self.assertEqual(page.count('<span data-level="'), 365)
+                self.assertEqual(re.search(r'id="annual">(.+?)</script>', page)[1],
+                                 re.search(r'id="annual">(.+?)</script>', source)[1])
+                for key in render.LABELS:
+                    total = sum(item[key] for item in data["projects"].values())
+                    self.assertIn(f'<b>{lang.number(total)}</b>', page)
+                title, activity, missing = headings[lang.code]
+                self.assertIn(title, page)
+                self.assertIn(activity, page)
+                self.assertIn(missing, render.traffic_panel({"repo": {}}, {}, lang=lang))
+
     def test_repository_owners(self):
         self.assertEqual(metrics.github_path("OpenThereminV4/commits"), "fantuz/OpenThereminV4/commits")
         for key in ("OpenTheremin_V4_with_MIDI", "SDR-revival"):
