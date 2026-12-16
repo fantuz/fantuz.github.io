@@ -1,0 +1,630 @@
+{
+  "About": {
+    "fr": "À propos",
+    "it": "Chi sono"
+  },
+  "Contact": {
+    "fr": "Contact",
+    "it": "Contatti"
+  },
+  "Software & Systems Engineer": {
+    "fr": "Ingénieur logiciel et systèmes",
+    "it": "Ingegnere del software e dei sistemi"
+  },
+  "I build network services, bring modern Linux to old hardware and turn phone sensors into musical instruments.": {
+    "fr": "Je crée des services réseau, j’adapte Linux à du matériel ancien et je transforme les capteurs d’un téléphone en instruments de musique.",
+    "it": "Sviluppo servizi di rete, adatto le nuove versioni di Linux a vecchi dispositivi e trasformo i sensori dello smartphone in strumenti musicali."
+  },
+  "Selected work": {
+    "fr": "Projets choisis",
+    "it": "Progetti in evidenza"
+  },
+  "All 17 projects ↓": {
+    "fr": "Les 17 projets ↓",
+    "it": "Tutti i 17 progetti ↓"
+  },
+  "Networking": {
+    "fr": "Réseaux",
+    "it": "Reti"
+  },
+  "123,410 queries per second": {
+    "fr": "123 410 requêtes par seconde",
+    "it": "123.410 richieste al secondo"
+  },
+  "I added an optional DNS cache. In a Linux test with 32 UDP clients and 16 cached names, 99% of queries took 0.68 ms or less.": {
+    "fr": "J’ai ajouté un cache DNS facultatif. Lors d’un test sous Linux avec 32 clients UDP et 16 noms en cache, 99 % des requêtes ont pris au plus 0,68 ms.",
+    "it": "Ho aggiunto una cache DNS opzionale. In un test su Linux con 32 client UDP e 16 nomi in cache, il 99% delle richieste ha ricevuto risposta entro 0,68 ms."
+  },
+  "Read the benchmark": {
+    "fr": "Voir les résultats du test",
+    "it": "Leggi i risultati del test"
+  },
+  "Embedded Linux": {
+    "fr": "Linux embarqué",
+    "it": "Linux embedded"
+  },
+  "Linux on 32 MiB of RAM": {
+    "fr": "Linux avec 32 Mio de RAM",
+    "it": "Linux con 32 MiB di RAM"
+  },
+  "I booted Linux 6.12 from RAM on a Linksys storage device. A restart brings back the original firmware.": {
+    "fr": "J’ai démarré Linux 6.12 depuis la mémoire vive d’un boîtier de stockage Linksys. Un redémarrage suffit pour retrouver le micrologiciel d’origine.",
+    "it": "Ho avviato Linux 6.12 dalla RAM su un dispositivo di archiviazione Linksys. Basta riavviarlo per tornare al firmware originale."
+  },
+  "See the boot log": {
+    "fr": "Voir le journal de démarrage",
+    "it": "Vedi il log di avvio"
+  },
+  "Randomness analysis": {
+    "fr": "Analyse du hasard",
+    "it": "Analisi della casualità"
+  },
+  "8 bits, yet fully predictable": {
+    "fr": "8 bits, et tout est prévisible",
+    "it": "8 bit, ma tutto è prevedibile"
+  },
+  "Select Counter in my browser lab. Every byte value occurs equally often, so Shannon entropy reaches 8 bits per byte. The byte map reveals the repeating pattern.": {
+    "fr": "Sélectionnez « Counter » dans le labo. Chaque valeur d’octet apparaît aussi souvent que les autres. L’entropie de Shannon atteint 8 bits par octet, mais la carte des octets révèle un motif répétitif.",
+    "it": "Seleziona Counter nel mio laboratorio online. Tutti i valori compaiono con la stessa frequenza, quindi l’entropia di Shannon raggiunge 8 bit per byte. La mappa dei byte rivela la sequenza che si ripete."
+  },
+  "Try the randomness lab": {
+    "fr": "Essayer le labo",
+    "it": "Prova il laboratorio"
+  },
+  "Engineering achievements": {
+    "fr": "Réalisations techniques",
+    "it": "Risultati tecnici"
+  },
+  "Activity ↓": {
+    "fr": "Activité ↓",
+    "it": "Attività ↓"
+  },
+  "DNS over HTTPS": {
+    "fr": "DNS sur HTTPS",
+    "it": "DNS over HTTPS"
+  },
+  "I demonstrated DNSProxy at the IETF 101 Hackathon. The authors of RFC 8484 named me in the acknowledgments.": {
+    "fr": "J’ai fait une démonstration de DNSProxy au hackathon de l’IETF 101. Les auteurs de la RFC 8484 me citent dans les remerciements.",
+    "it": "Ho presentato DNSProxy all’IETF 101 Hackathon. Gli autori del documento RFC 8484 mi hanno citato nei ringraziamenti."
+  },
+  "Read the RFC": {
+    "fr": "Lire la RFC",
+    "it": "Leggi il documento"
+  },
+  "3 seconds": {
+    "fr": "3 secondes",
+    "it": "3 secondi"
+  },
+  "Satellite connectivity": {
+    "fr": "Liaisons par satellite",
+    "it": "Connessioni satellitari"
+  },
+  "At OnAir, I tuned the Linux networking stack to cut three seconds from TCP connection setup over satellite links.": {
+    "fr": "Chez OnAir, j’ai optimisé la pile réseau de Linux pour réduire de trois secondes le temps d’établissement des connexions TCP par satellite.",
+    "it": "In OnAir ho ottimizzato lo stack di rete di Linux, riducendo di tre secondi il tempo necessario per stabilire una connessione TCP via satellite."
+  },
+  "See the OnAir work": {
+    "fr": "Mon travail chez OnAir",
+    "it": "Il mio lavoro in OnAir"
+  },
+  "40 TB": {
+    "fr": "40 To",
+    "it": "40 TB"
+  },
+  "Cloud operations": {
+    "fr": "Exploitation du cloud",
+    "it": "Gestione del cloud"
+  },
+  "At Infomaniak, I managed a 40 TB logging cluster and monitored more than 3,000 hosts.": {
+    "fr": "Chez Infomaniak, je gérais un cluster de journalisation de 40 To et supervisais plus de 3 000 hôtes.",
+    "it": "In Infomaniak ho gestito un cluster da 40 TB per i log e monitorato oltre 3.000 host."
+  },
+  "See the cloud work": {
+    "fr": "Mon travail chez Infomaniak",
+    "it": "Il mio lavoro nel cloud"
+  },
+  "OCP & LPIC": {
+    "fr": "OCP et LPIC",
+    "it": "OCP e LPIC"
+  },
+  "Oracle and Linux certifications": {
+    "fr": "Certifications Oracle et Linux",
+    "it": "Certificazioni Oracle e Linux"
+  },
+  "I earned the Oracle Database OCP in 2010 and the Linux Professional Institute certification in 2011.": {
+    "fr": "J’ai obtenu la certification OCP pour Oracle Database en 2010 et celle du Linux Professional Institute en 2011.",
+    "it": "Ho ottenuto la certificazione OCP per Oracle Database nel 2010 e quella del Linux Professional Institute nel 2011."
+  },
+  "View credentials": {
+    "fr": "Voir mes certifications",
+    "it": "Vedi le certificazioni"
+  },
+  "50+ apps": {
+    "fr": "50+ applis",
+    "it": "Oltre 50 app"
+  },
+  "Web application security": {
+    "fr": "Sécurité des applications web",
+    "it": "Sicurezza delle applicazioni web"
+  },
+  "In banking, I supported more than 50 applications behind reverse proxies and web application firewalls. I helped teams bring new services online.": {
+    "fr": "Dans le secteur bancaire, j’assurais le support de plus de 50 applications protégées par des proxys inverses et des pare-feu applicatifs. J’aidais les équipes à mettre de nouveaux services en ligne.",
+    "it": "In banca ho seguito oltre 50 applicazioni protette da proxy inversi e firewall applicativi web. Ho aiutato i team a mettere in produzione nuovi servizi."
+  },
+  "Banking experience": {
+    "fr": "Mon expérience en banque",
+    "it": "Esperienza in banca"
+  },
+  "Incident response": {
+    "fr": "Réponse aux incidents",
+    "it": "Risposta agli incidenti"
+  },
+  "At Infomaniak, I analysed network traffic during denial-of-service incidents, helped mitigate attacks and documented what happened.": {
+    "fr": "Chez Infomaniak, j’analysais le trafic réseau lors d’attaques par déni de service, je contribuais à en limiter les effets et je documentais les incidents.",
+    "it": "In Infomaniak ho analizzato il traffico di rete durante gli attacchi DDoS, ho contribuito a mitigarne gli effetti e ho documentato gli incidenti."
+  },
+  "Anti-spam": {
+    "fr": "Antispam",
+    "it": "Antispam"
+  },
+  "Email protection": {
+    "fr": "Protection de la messagerie",
+    "it": "Sicurezza della posta"
+  },
+  "At OCAS, I managed spam and malware filtering for email and helped move users from Zimbra to Exchange.": {
+    "fr": "À l’OCAS, je gérais le filtrage des spams et des logiciels malveillants dans les e-mails. J’ai aussi aidé les utilisateurs à passer de Zimbra à Exchange.",
+    "it": "All’OCAS ho gestito i filtri antispam e antimalware per la posta e aiutato gli utenti a passare da Zimbra a Exchange."
+  },
+  "Infrastructure work": {
+    "fr": "Mon travail à l’OCAS",
+    "it": "Infrastrutture"
+  },
+  "100 TB": {
+    "fr": "100 To",
+    "it": "100 TB"
+  },
+  "Oracle migrations": {
+    "fr": "Migrations Oracle",
+    "it": "Migrazioni Oracle"
+  },
+  "I developed and tested migration procedures for databases of 100 TB each. Telecom Italia reused those procedures across multiple clusters.": {
+    "fr": "J’ai conçu et testé des procédures de migration pour des bases de données de 100 To chacune. Telecom Italia les a réutilisées sur plusieurs clusters.",
+    "it": "Ho sviluppato e collaudato procedure di migrazione per database da 100 TB ciascuno. Telecom Italia le ha riutilizzate su più cluster."
+  },
+  "Database experience": {
+    "fr": "Mon expérience avec Oracle",
+    "it": "Esperienza con i database"
+  },
+  "2 guides": {
+    "fr": "2 guides",
+    "it": "2 guide"
+  },
+  "HTTP/2 and HTTP/3": {
+    "fr": "HTTP/2 et HTTP/3",
+    "it": "HTTP/2 e HTTP/3"
+  },
+  "I translated Daniel Stenberg’s explanations of both protocols from English into Italian.": {
+    "fr": "J’ai traduit de l’anglais vers l’italien les deux guides de Daniel Stenberg sur ces protocoles.",
+    "it": "Ho tradotto dall’inglese all’italiano le guide di Daniel Stenberg sui due protocolli."
+  },
+  "Translation credits": {
+    "fr": "Voir mes traductions",
+    "it": "Le mie traduzioni"
+  },
+  "0.206 ms": {
+    "fr": "0,206 ms",
+    "it": "0,206 ms"
+  },
+  "At one-second zoom, median CPU time to build four RGB waveforms fell from 1.002 to 0.206 ms per frame in a Linux development build.": {
+    "fr": "Avec un zoom d’une seconde, le temps CPU médian pour générer quatre formes d’onde RVB est passé de 1,002 à 0,206 ms par image dans une version de développement sous Linux.",
+    "it": "Nella versione di sviluppo per Linux, con lo zoom a un secondo, il tempo mediano di CPU per generare quattro forme d’onda RGB è sceso da 1,002 a 0,206 ms per fotogramma."
+  },
+  "Compare timings": {
+    "fr": "Comparer les temps",
+    "it": "Confronta i tempi"
+  },
+  "32 channels": {
+    "fr": "32 canaux",
+    "it": "32 canali"
+  },
+  "In a CPU benchmark, the radio software separated 32 narrowband FM channels from one stream at about 3.5 times real time.": {
+    "fr": "Lors d’un test CPU, le logiciel radio a isolé 32 canaux FM à bande étroite dans un seul flux. En une seconde, il a traité environ 3,5 secondes de signal.",
+    "it": "Nel test sulla CPU, il software radio ha separato 32 canali FM a banda stretta da un unico flusso, elaborando circa 3,5 secondi di segnale al secondo."
+  },
+  "See the CPU test": {
+    "fr": "Voir le test CPU",
+    "it": "Vedi il test sulla CPU"
+  },
+  "23 parts": {
+    "fr": "23 parties",
+    "it": "23 parti"
+  },
+  "Switch instrument racks in the browser while all 23 parts keep playing. Export each part as a separate stereo track.": {
+    "fr": "Changez de rack d’instruments dans le navigateur sans interrompre la lecture des 23 parties. Exportez chacune sur une piste stéréo distincte.",
+    "it": "Cambia rack di strumenti nel browser mentre tutte e 23 le parti continuano a suonare. Esporta ogni parte come traccia stereo separata."
+  },
+  "Open Studio": {
+    "fr": "Ouvrir le studio",
+    "it": "Apri Studio"
+  },
+  "Explore my expertise": {
+    "fr": "Mes domaines d’expertise",
+    "it": "Le mie competenze"
+  },
+  "Choose an area to see the projects behind it.": {
+    "fr": "Choisissez un domaine pour découvrir les projets associés.",
+    "it": "Scegli un ambito per vedere i progetti collegati."
+  },
+  "Networking & protocols": {
+    "fr": "Réseaux et protocoles",
+    "it": "Reti e protocolli"
+  },
+  "DNS over HTTPS, file sync, DJ networks": {
+    "fr": "DNS sur HTTPS, synchronisation de fichiers, réseaux DJ",
+    "it": "DNS over HTTPS, sincronizzazione di file, reti per DJ"
+  },
+  "Embedded systems & firmware": {
+    "fr": "Systèmes embarqués et micrologiciels",
+    "it": "Sistemi embedded e firmware"
+  },
+  "ARM, Linux, microcontrollers": {
+    "fr": "ARM, Linux, microcontrôleurs",
+    "it": "ARM, Linux, microcontrollori"
+  },
+  "Digital signal processing": {
+    "fr": "Traitement numérique du signal",
+    "it": "Elaborazione digitale dei segnali"
+  },
+  "Beat detection, audio, SDR": {
+    "fr": "Détection du rythme, audio, SDR",
+    "it": "Rilevamento del ritmo, audio, SDR"
+  },
+  "Performance engineering": {
+    "fr": "Optimisation des performances",
+    "it": "Ottimizzazione delle prestazioni"
+  },
+  "Caching, compression, CPU profiling": {
+    "fr": "Mise en cache, compression, profilage CPU",
+    "it": "Cache, compressione, profilazione della CPU"
+  },
+  "Randomness & hardware entropy": {
+    "fr": "Hasard et entropie matérielle",
+    "it": "Casualità ed entropia hardware"
+  },
+  "Random bytes, bit planes, CPU instructions": {
+    "fr": "Octets aléatoires, plans de bits, instructions CPU",
+    "it": "Byte casuali, piani di bit, istruzioni della CPU"
+  },
+  "Business integration": {
+    "fr": "Intégration d’applications métier",
+    "it": "Integrazione di sistemi aziendali"
+  },
+  "FileMaker, Swiss QR-bills, PDF export": {
+    "fr": "FileMaker, QR-factures suisses, export PDF",
+    "it": "FileMaker, fatture QR svizzere, esportazione in PDF"
+  },
+  "Cross-platform development": {
+    "fr": "Développement multiplateforme",
+    "it": "Sviluppo multipiattaforma"
+  },
+  "Desktop tools, browsers, mobile sensors": {
+    "fr": "Applications de bureau, navigateurs, capteurs mobiles",
+    "it": "App desktop, browser, sensori degli smartphone"
+  },
+  "All projects": {
+    "fr": "Tous les projets",
+    "it": "Tutti i progetti"
+  },
+  "Browse all 17 apps and guides": {
+    "fr": "Découvrir les 17 applications et guides",
+    "it": "Scopri tutti i 17 progetti tra app e guide"
+  },
+  "Project gallery": {
+    "fr": "Galerie de projets",
+    "it": "Galleria dei progetti"
+  },
+  "Expertise ↑": {
+    "fr": "Expertise ↑",
+    "it": "Competenze ↑"
+  },
+  "Show all 17 ×": {
+    "fr": "Voir les 17 projets ×",
+    "it": "Mostra tutti e 17 ×"
+  },
+  "All": {
+    "fr": "Tous",
+    "it": "Tutti"
+  },
+  "Sound": {
+    "fr": "Audio",
+    "it": "Audio"
+  },
+  "DJ Tools": {
+    "fr": "Outils DJ",
+    "it": "Strumenti per DJ"
+  },
+  "Data": {
+    "fr": "Données",
+    "it": "Dati"
+  },
+  "Electronics": {
+    "fr": "Électronique",
+    "it": "Elettronica"
+  },
+  "Retro Computing": {
+    "fr": "Informatique rétro",
+    "it": "Retrocomputing"
+  },
+  "Guides": {
+    "fr": "Guides",
+    "it": "Guide"
+  },
+  "Build drum patterns, arrange scenes and record a live set with a virtual groovebox.": {
+    "fr": "Créez des rythmes de batterie, enchaînez des scènes et enregistrez un set en direct sur une groovebox virtuelle.",
+    "it": "Crea sequenze di batteria, organizza le scene e registra un set dal vivo con una groovebox virtuale."
+  },
+  "Compare random bytes with repeating patterns. Inspect their histograms and spectra.": {
+    "fr": "Comparez des octets aléatoires à des motifs répétitifs. Examinez leurs histogrammes et leurs spectres.",
+    "it": "Confronta byte casuali e sequenze ripetitive. Esamina gli istogrammi e gli spettri."
+  },
+  "Tilt your phone to play, or use touch, a mouse or a keyboard. Connect hardware for MIDI control.": {
+    "fr": "Jouez en inclinant votre téléphone, sur l’écran tactile, à la souris ou au clavier. Branchez un appareil pour le pilotage MIDI.",
+    "it": "Suona inclinando il telefono, toccando lo schermo o usando mouse o tastiera. Collega un dispositivo per il controllo MIDI."
+  },
+  "Sync two virtual decks, follow the tempo master and replay a DJ session offline.": {
+    "fr": "Synchronisez deux platines virtuelles, suivez la platine maître et rejouez une session DJ hors ligne.",
+    "it": "Sincronizza due deck virtuali, segui il tempo del deck master e riascolta un DJ set offline."
+  },
+  "Explore library bubbles, keys and tempos in a demo collection or your own rekordbox XML.": {
+    "fr": "Explorez la vue en bulles, les tonalités et les tempos avec la collection de démo ou votre fichier XML rekordbox.",
+    "it": "Esplora il grafico a bolle, le tonalità e i BPM di una raccolta di esempio o del tuo file XML di rekordbox."
+  },
+  "Hear a click against a track, adjust the grid and compare reconstructed beat markers.": {
+    "fr": "Écoutez le métronome sur un morceau, ajustez la grille rythmique et comparez les repères de temps reconstitués.",
+    "it": "Ascolta il metronomo insieme al brano, regola la griglia e confronta i marcatori dei battiti ricostruiti."
+  },
+  "Play the virtual instrument or connect a V4 over USB to check both MIDI controls.": {
+    "fr": "Jouez de l’instrument virtuel ou branchez un V4 en USB pour vérifier les deux commandes MIDI.",
+    "it": "Suona lo strumento virtuale o collega un V4 via USB per verificare entrambi i controlli MIDI."
+  },
+  "Tune a radio module on screen and see how frequency and data rate become command bits.": {
+    "fr": "Réglez un module radio à l’écran et voyez comment la fréquence et le débit se traduisent en bits de commande.",
+    "it": "Regola un modulo radio sullo schermo e scopri come la frequenza e la velocità dei dati si traducono in bit di comando."
+  },
+  "Explore the circuit behind the antennas and see how hand position changes pitch and volume.": {
+    "fr": "Explorez le circuit relié aux antennes et observez comment la position des mains modifie la hauteur et le volume du son.",
+    "it": "Esplora il circuito delle antenne e scopri come la posizione delle mani modifica l’altezza e il volume del suono."
+  },
+  "Tune a simulated signal and explore how five radio receivers share one Linux dashboard.": {
+    "fr": "Calez-vous sur un signal simulé et découvrez comment suivre cinq récepteurs radio sur un même tableau de bord Linux.",
+    "it": "Sintonizzati su un segnale simulato e scopri come gestire cinque ricevitori radio da un unico pannello su Linux."
+  },
+  "Follow a random word from a CPU instruction to code, then experiment with browser randomness.": {
+    "fr": "Suivez un mot aléatoire de l’instruction du processeur jusqu’au code, puis testez le générateur aléatoire du navigateur.",
+    "it": "Segui una parola casuale dall’istruzione della CPU al codice, poi sperimenta con i numeri casuali nel browser."
+  },
+  "Prepare cues, rehearse a transition and export a playlist to a compatible USB player.": {
+    "fr": "Placez des points de repère, répétez une transition et exportez une playlist vers un lecteur USB compatible.",
+    "it": "Imposta i punti di cue, prova una transizione ed esporta una playlist su un lettore USB compatibile."
+  },
+  "Learn how to match releases, review track metadata and organise a music collection.": {
+    "fr": "Apprenez à retrouver les éditions de vos morceaux, à vérifier leurs métadonnées et à organiser votre collection musicale.",
+    "it": "Impara ad abbinare i brani alle pubblicazioni, a controllare i metadati e a organizzare la tua raccolta musicale."
+  },
+  "Try an animated file transfer and explore the four components behind HSYNC.": {
+    "fr": "Lancez une simulation animée de transfert de fichiers et découvrez les quatre composants de HSYNC.",
+    "it": "Prova la simulazione animata di un trasferimento di file e scopri i quattro componenti di HSYNC."
+  },
+  "Trace a DNS lookup from a local client to an HTTPS resolver and back.": {
+    "fr": "Suivez une requête DNS du client local au résolveur HTTPS, puis le trajet de la réponse.",
+    "it": "Segui il percorso di una richiesta DNS dal client locale al resolver HTTPS e ritorno."
+  },
+  "Follow the path from a stock Linksys bootloader to Linux running in 32 MiB of RAM.": {
+    "fr": "Suivez les étapes du démarrage, du chargeur d’origine de Linksys à Linux dans 32 Mio de mémoire vive.",
+    "it": "Segui le fasi di avvio dal bootloader originale di Linksys a Linux in esecuzione con 32 MiB di RAM."
+  },
+  "Follow the FileMaker workflow for Swiss QR-bills, from invoice fields to PDF output.": {
+    "fr": "Découvrez comment créer une QR-facture suisse dans FileMaker, de la saisie des données à l’export PDF.",
+    "it": "Segui la creazione di una fattura QR svizzera in FileMaker, dai campi della fattura all’esportazione in PDF."
+  },
+  "Repository activity": {
+    "fr": "Activité des dépôts",
+    "it": "Attività dei repository"
+  },
+  "Releases ↓": {
+    "fr": "Versions ↓",
+    "it": "Versioni ↓"
+  },
+  "Technology ↓": {
+    "fr": "Technologies ↓",
+    "it": "Tecnologie ↓"
+  },
+  "Totals include upstream history from forks. Build status refers to repository workflows. Expand the rows for sources and reporting dates.": {
+    "fr": "Pour les forks, les totaux incluent l’historique du dépôt d’origine. L’état des builds reflète les résultats des workflows de chaque dépôt. Dépliez les lignes pour voir les sources et les dates des relevés.",
+    "it": "Per i fork, i totali includono la cronologia del repository originale. Lo stato delle build si riferisce ai flussi di lavoro dei repository. Espandi le righe per vedere le fonti e le date di rilevamento."
+  },
+  "About me": {
+    "fr": "À propos de moi",
+    "it": "Chi sono"
+  },
+  "I’m Massimiliano Fantuzzi, a Geneva-based engineer with 20 years of experience in Linux, networking and database operations.": {
+    "fr": "Je m’appelle Massimiliano Fantuzzi. Ingénieur basé à Genève, j’ai 20 ans d’expérience dans l’administration de systèmes Linux, de réseaux et de bases de données.",
+    "it": "Sono Massimiliano Fantuzzi, ingegnere a Ginevra. Da 20 anni mi occupo di Linux, reti e gestione di database."
+  },
+  "I started out moving computers to Linux in Bologna. Since then, I’ve kept databases running in Brno, worked on satellite links for aircraft and supported a computing cluster at CERN. I spent five years helping banking applications run securely at Credit Suisse and UBS.": {
+    "fr": "J’ai débuté à Bologne en migrant des ordinateurs vers Linux. Depuis, j’ai assuré le fonctionnement de bases de données à Brno, travaillé sur les liaisons par satellite à bord des avions et contribué à la maintenance d’un cluster de calcul au CERN. Pendant cinq ans, j’ai veillé au bon fonctionnement et à la sécurité d’applications bancaires chez Credit Suisse et UBS.",
+    "it": "Ho iniziato a Bologna, dove mi occupavo del passaggio dei computer a Linux. Da allora ho gestito database a Brno, lavorato sui collegamenti satellitari per gli aerei e curato un cluster di calcolo al CERN. Per cinque anni ho contribuito a far funzionare in sicurezza le applicazioni bancarie di Credit Suisse e UBS."
+  },
+  "When a service slows down, I start by tracing a single request. On a satellite network, that meant mapping delays by region. In banking, it meant following a request through a reverse proxy to find where it stalled.": {
+    "fr": "Quand un service ralentit, je commence par suivre le parcours d’une seule requête. Sur un réseau satellite, j’ai ainsi cartographié les délais par région. Dans le secteur bancaire, j’ai suivi une requête à travers un proxy inverse pour repérer où elle se bloquait.",
+    "it": "Quando un servizio rallenta, comincio seguendo il percorso di una singola richiesta. Su una rete satellitare ho così mappato i ritardi per regione. In banca ho seguito una richiesta attraverso un proxy inverso per capire dove si bloccava."
+  },
+  "DNSProxy and RFC 8484": {
+    "fr": "DNSProxy et la RFC 8484",
+    "it": "DNSProxy e RFC 8484"
+  },
+  "Could existing applications keep using ordinary DNS while a local proxy carried their queries over HTTP? I explored that question in C with": {
+    "fr": "Les applications existantes pouvaient-elles continuer à utiliser le DNS classique pendant qu’un proxy local transmettait leurs requêtes via HTTP ? J’ai exploré cette piste en C avec",
+    "it": "Le applicazioni esistenti potevano continuare a usare il DNS tradizionale mentre un proxy locale inoltrava le richieste via HTTP? Per scoprirlo ho scritto un programma in C chiamato"
+  },
+  ". In March 2018, I demonstrated an early version at the": {
+    "fr": ". En mars 2018, j’en ai présenté une première version au",
+    "it": ". Nel marzo 2018 ne ho presentato una prima versione durante l’evento"
+  },
+  "IETF 101 Hackathon": {
+    "fr": "hackathon de l’IETF 101",
+    "it": "IETF 101 Hackathon"
+  },
+  "in London.": {
+    "fr": "à Londres.",
+    "it": "a Londra."
+  },
+  "That October, the IETF published": {
+    "fr": "En octobre de la même année, l’IETF a publié la",
+    "it": "Nell’ottobre dello stesso anno l’IETF ha pubblicato il documento"
+  },
+  ". It defines how to send a DNS query and receive the answer over HTTPS. The authors, Paul Hoffman and Patrick McManus, included me in the acknowledgments.": {
+    "fr": ". Elle décrit comment envoyer une requête DNS et recevoir la réponse via HTTPS. Les auteurs, Paul Hoffman et Patrick McManus, me citent dans les remerciements.",
+    "it": ". Lo standard specifica come inviare una richiesta DNS e ricevere la risposta via HTTPS. Gli autori, Paul Hoffman e Patrick McManus, mi hanno citato nei ringraziamenti."
+  },
+  "I also translated Daniel Stenberg’s": {
+    "fr": "J’ai aussi traduit en italien les guides",
+    "it": "Ho anche tradotto in italiano le guide"
+  },
+  "and": {
+    "fr": "et",
+    "it": "e"
+  },
+  "into Italian.": {
+    "fr": "de Daniel Stenberg.",
+    "it": "di Daniel Stenberg."
+  },
+  "Certifications, training and languages": {
+    "fr": "Certifications, formation et langues",
+    "it": "Certificazioni, formazione e lingue"
+  },
+  "I earned the Oracle Certified Professional (OCP) credential for Oracle Database in 2010 and the Linux Professional Institute Certification (LPIC) in 2011.": {
+    "fr": "J’ai obtenu la certification Oracle Certified Professional (OCP) pour Oracle Database en 2010 et la Linux Professional Institute Certification (LPIC) en 2011.",
+    "it": "Nel 2010 ho ottenuto la certificazione Oracle Certified Professional (OCP) per Oracle Database e nel 2011 la Linux Professional Institute Certification (LPIC)."
+  },
+  "I took Cisco CCNA coursework in 2012. My hands-on experience with CCNP topics includes routing, VPNs and network troubleshooting.": {
+    "fr": "En 2012, j’ai suivi des cours de préparation au CCNA de Cisco. J’ai une expérience pratique de plusieurs sujets du programme CCNP, dont le routage, les VPN et le dépannage réseau.",
+    "it": "Nel 2012 ho frequentato un corso Cisco CCNA. Ho esperienza pratica in alcuni ambiti del programma CCNP, tra cui il routing, le VPN e la risoluzione dei problemi di rete."
+  },
+  "Italian is my native language. I also speak English, French and basic Russian. My amateur radio call sign is": {
+    "fr": "L’italien est ma langue maternelle. Je parle aussi anglais et français et j’ai des notions de russe. Mon indicatif de radioamateur est",
+    "it": "La mia lingua madre è l’italiano. Parlo anche inglese e francese e ho una conoscenza di base del russo. Il mio nominativo di radioamatore è"
+  },
+  "Professional experience": {
+    "fr": "Expérience professionnelle",
+    "it": "Esperienza professionale"
+  },
+  "Security and network engineering": {
+    "fr": "Ingénierie réseau et sécurité",
+    "it": "Sicurezza e ingegneria di rete"
+  },
+  "As a contractor, I supported more than 50 web applications. I operated Linux reverse proxies and web application firewalls and automated monitoring and certificate management tasks.": {
+    "fr": "En tant que prestataire externe, j’assurais le support de plus de 50 applications web. Je gérais des proxys inverses sous Linux et des pare-feu applicatifs web. J’ai automatisé des tâches de supervision et de gestion des certificats.",
+    "it": "Come consulente esterno ho seguito oltre 50 applicazioni web. Ho gestito proxy inversi su Linux e firewall per applicazioni web e ho automatizzato attività di monitoraggio e gestione dei certificati."
+  },
+  "OCAS, Geneva": {
+    "fr": "OCAS, Genève",
+    "it": "OCAS, Ginevra"
+  },
+  "Infrastructure engineering": {
+    "fr": "Ingénierie des infrastructures",
+    "it": "Ingegneria delle infrastrutture"
+  },
+  "I supported 500 users and a mixed environment of 300 Windows and 200 Linux virtual machines. I managed spam and malware filtering, designed a firewall migration and helped move messaging services to Exchange.": {
+    "fr": "J’assurais le support de 500 utilisateurs et la maintenance de 300 machines virtuelles Windows et de 200 machines virtuelles Linux. Je gérais le filtrage des spams et des logiciels malveillants. J’ai planifié une migration de pare-feu et participé au passage de la messagerie à Exchange.",
+    "it": "Ho assistito 500 utenti in un ambiente misto con 300 macchine virtuali Windows e 200 Linux. Ho gestito i filtri antispam e antimalware, progettato la migrazione del firewall e contribuito al passaggio dei servizi di messaggistica a Exchange."
+  },
+  "I managed a 40 TB Elasticsearch logging cluster, monitored over 3,000 hosts and helped mitigate DDoS attacks. I used logs and network traces to reconstruct incidents.": {
+    "fr": "Je gérais un cluster Elasticsearch de 40 To dédié aux journaux et supervisais plus de 3 000 hôtes. Je contribuais à limiter les effets des attaques DDoS et je reconstituais le déroulement des incidents à partir des journaux et des traces réseau.",
+    "it": "Ho gestito un cluster Elasticsearch da 40 TB per i log, monitorato oltre 3.000 host e contribuito a mitigare gli attacchi DDoS. Ho usato i log e le tracce del traffico di rete per ricostruire gli incidenti."
+  },
+  "Scientific computing": {
+    "fr": "Calcul scientifique",
+    "it": "Calcolo scientifico"
+  },
+  "I maintained a 200-node Linux cluster and its network and storage infrastructure. I worked directly with the teams collecting experimental data.": {
+    "fr": "J’assurais la maintenance d’un cluster Linux de 200 nœuds ainsi que de son infrastructure réseau et de stockage. Je travaillais directement avec les équipes chargées de collecter les données expérimentales.",
+    "it": "Ho curato la manutenzione di un cluster Linux di 200 nodi e della relativa infrastruttura di rete e archiviazione. Ho lavorato direttamente con i gruppi che raccoglievano i dati sperimentali."
+  },
+  "Satellite communications": {
+    "fr": "Communications par satellite",
+    "it": "Comunicazioni satellitari"
+  },
+  "I used session data to map connection delays by region. Tuning the Linux TCP stack cut connection setup time by three seconds.": {
+    "fr": "J’ai utilisé les données de session pour cartographier les délais de connexion par région. En optimisant la pile TCP de Linux, j’ai réduit de trois secondes le temps d’établissement des connexions.",
+    "it": "Con i dati delle sessioni ho mappato i ritardi di connessione per regione. Ottimizzando lo stack TCP di Linux ho ridotto di tre secondi i tempi di apertura delle connessioni."
+  },
+  "From Linux migrations to Oracle": {
+    "fr": "Mes premières migrations Linux et Oracle",
+    "it": "Dalle migrazioni Linux ai database Oracle"
+  },
+  "Italy and the Czech Republic": {
+    "fr": "Italie et République tchèque",
+    "it": "Italia e Repubblica Ceca"
+  },
+  "I migrated about 400 computers to Debian at HERA, worked on databases at Telecom Italia and IBM, and helped move Oracle workloads to Teradata. Back in Milan, I worked on database migrations of 100 TB each.": {
+    "fr": "Chez HERA, j’ai migré environ 400 ordinateurs vers Debian. J’ai travaillé sur des bases de données chez Telecom Italia et IBM et participé à la migration de charges de travail d’Oracle vers Teradata. De retour à Milan, j’ai travaillé sur la migration de bases de données de 100 To chacune.",
+    "it": "In HERA ho migrato circa 400 computer a Debian. Ho lavorato sui database in Telecom Italia e IBM e contribuito a trasferire carichi di lavoro da Oracle a Teradata. Tornato a Milano, mi sono occupato della migrazione di database da 100 TB ciascuno."
+  },
+  "Get in touch": {
+    "fr": "Me contacter",
+    "it": "Contattami"
+  },
+  "Message me on LinkedIn about professional opportunities. For code and project discussions, find me on GitHub.": {
+    "fr": "Pour une proposition professionnelle, écrivez-moi sur LinkedIn. Pour discuter du code et des projets, retrouvez-moi sur GitHub.",
+    "it": "Per opportunità professionali, scrivimi su LinkedIn. Per discutere di codice e progetti, mi trovi su GitHub."
+  },
+  "Repositories": {
+    "fr": "Dépôts",
+    "it": "Repository"
+  },
+  "Massimiliano Fantuzzi · Software & Systems Engineer": {
+    "fr": "Massimiliano Fantuzzi · Ingénieur logiciel et systèmes",
+    "it": "Massimiliano Fantuzzi · Ingegnere del software e dei sistemi"
+  },
+  "Massimiliano Fantuzzi, Software & Systems Engineer. Building open-source software across networking, embedded systems, digital audio and signal processing.": {
+    "fr": "Massimiliano Fantuzzi, ingénieur logiciel et systèmes. Je crée des services réseau, j’adapte Linux à du matériel ancien et je transforme les capteurs d’un téléphone en instruments de musique.",
+    "it": "Massimiliano Fantuzzi, ingegnere del software e dei sistemi. Sviluppo servizi di rete, adatto le nuove versioni di Linux a vecchi dispositivi e trasformo i sensori dello smartphone in strumenti musicali."
+  },
+  "Profile": {
+    "fr": "Profil",
+    "it": "Profilo"
+  },
+  "Follow me on GitHub": {
+    "fr": "Me suivre sur GitHub",
+    "it": "Seguimi su GitHub"
+  },
+  "Download CV in English (PDF, two pages)": {
+    "fr": "Télécharger le CV en français (PDF, deux pages)",
+    "it": "Scarica il CV in italiano (PDF, due pagine)"
+  },
+  "Language": {
+    "fr": "Langue",
+    "it": "Lingua"
+  },
+  "Open DNSProxy": {
+    "fr": "Ouvrir DNSProxy",
+    "it": "Apri DNSProxy"
+  },
+  "Open NSLU2 Revival": {
+    "fr": "Ouvrir NSLU2 Revival",
+    "it": "Apri NSLU2 Revival"
+  },
+  "Open Entropy Service": {
+    "fr": "Ouvrir Entropy Service",
+    "it": "Apri Entropy Service"
+  },
+  "Filter projects": {
+    "fr": "Filtrer les projets",
+    "it": "Filtra i progetti"
+  },
+  "Project insights": {
+    "fr": "Statistiques des projets",
+    "it": "Statistiche dei progetti"
+  }
+}

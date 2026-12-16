@@ -4,7 +4,24 @@ from datetime import date, timedelta
 from html import escape
 import json
 from urllib.parse import quote
+from languages import EN
 from metrics import github_url
+
+
+def singular(lang, n):
+    return n == 1 or (lang.code == "fr" and n == 0)
+
+
+def counted(lang, n, one, many):
+    return lang(one if singular(lang, n) else many, n=lang.number(n))
+
+
+def fact(lang, n, one, many, key=None):
+    label = lang(one if singular(lang, n) else many)
+    # Project selection can change the grammatical number of a fact.
+    attrs = (f' id="{key}-count" data-one="{escape(lang(one))}" data-many="{escape(lang(many))}"'
+             if key else "")
+    return f'<span><strong{attrs}>{lang.number(n)}</strong> {label}</span>'
 
 
 def history(data, stop):
@@ -12,13 +29,13 @@ def history(data, stop):
             for i in reversed(range(365))]
 
 
-def sparkline(data, stop):
+def sparkline(data, stop, lang=EN):
     counts = history(data, stop)[-90:]
     weeks = [sum(counts[i:i+7]) for i in range(0, 90, 7)]
     peak = max(1, max(weeks))
     bars = "".join(f'<path d="M{i*6+2} 20v-{max(1, round(18*(n/peak)**.5))}" '
                    f'opacity="{1 if n else .35}"/>' for i,n in enumerate(weeks))
-    title = f'{sum(weeks):,} commits in the last 90 days'
+    title = escape(counted(lang, sum(weeks), "{n} commit in the last 90 days", "{n} commits in the last 90 days"))
     return (f'<svg class="spark" role="img" aria-label="{title}" width="78" height="22" '
             f'viewBox="0 0 78 22" stroke="currentColor" stroke-width="4"><title>{title}</title>{bars}</svg>')
 
@@ -42,19 +59,22 @@ def platforms(item):
     return [name for name, (patterns, _) in PLATFORMS.items() if any(p in files for p in patterns)]
 
 
-def resources(repo, data, stop):
+def resources(repo, data, stop, lang=EN):
     tag = data["stable"]
     if tag:
-        label = f'<a href="{tag_url(repo, tag)}">{escape(tag)}</a>'
+        label = f'<a href="{escape(tag_url(repo, tag))}">{escape(tag)}</a>'
     elif data.get("components"):
-        label = f'<a href="./{repo}/#docs">4 components</a>'
+        components = sum(key != repo for key in data["components"])
+        text = counted(lang, components, "{n} component", "{n} components")
+        label = f'<a href="./{escape(repo)}/#docs">{text}</a>'
     else:
-        label = f'<a href="{github_url(repo)}">Source ↗</a>'
+        label = f'<a href="{escape(github_url(repo))}">{lang("Source ↗")}</a>'
     badges = "".join(f'<svg width="14" height="14" viewBox="0 0 16 16" role="img" aria-label="{os}">'
                      f'<title>{os}</title><path d="{PLATFORMS[os][1]}" fill="currentColor" fill-rule="evenodd"/></svg>'
                      for os in platforms(data))
-    return (f'<div class="extras">{label}{badges}{sparkline(data,stop)}'
-            f'<span>{sum(history(data,stop)[-90:]):,} commits · 90d</span></div>')
+    text = counted(lang, sum(history(data, stop)[-90:]), "{n} commit · 90d", "{n} commits · 90d")
+    return (f'<div class="extras">{label}{badges}{sparkline(data, stop, lang)}'
+            f'<span>{text}</span></div>')
 
 
 def disclosure(anchor, title, hint, inside):
@@ -62,58 +82,78 @@ def disclosure(anchor, title, hint, inside):
             f'<small>{hint}</small></summary><div class="inner">{inside}</div></details>')
 
 
-def activity(projects, names, stop):
+def activity(projects, names, stop, lang=EN):
     rows = {key: [history(item, stop), item["recent"]] for key, item in projects.items()}
     combined = [sum(values) for values in zip(*(v[0] for v in rows.values()))]
     recent = sum(v[1] for v in rows.values())
     active = sum(bool(sum(v[0][-30:])) for v in rows.values())
     start = stop - timedelta(days=364)
-    selectors = ''.join(f'<option value="{key}">{escape(name)}</option>' for key, name in names.items())
+    selectors = ''.join(f'<option value="{escape(key)}">{escape(name)}</option>' for key, name in names.items())
     heat = ['<i aria-hidden="true"></i>'] * start.weekday()
     months = []
     for i, count in enumerate(combined):
         day = start + timedelta(days=i)
         if day.day == 1 and i < 350:
-            months.append(f'<span style="left:{100*(i+start.weekday())//7/53:.2f}%">{day:%b}</span>')
+            months.append(f'<span style="left:{100*(i+start.weekday())//7/53:.2f}%">{lang.date(day, "%b")}</span>')
         level = sum(count >= t for t in [1, 5, 20, 60])
-        heat.append(f'<span data-level="{level}" title="{day} · {count} commits"></span>')
+        text = counted(lang, count, "{n} commit", "{n} commits")
+        heat.append(f'<span data-level="{level}" title="{day} · {escape(text)}"></span>')
     data = json.dumps(rows, separators=(",", ":")).replace("<", "\\u003c")
-    html = f'''<div class="heat-head"><p>Default branch commits · {start:%d %b %Y} – {stop:%d %b %Y} UTC</p>
-    <label hidden id="scope-label">Project <select id="scope"><option value="all">All projects</option>{selectors}</select></label></div>
-    <div class="facts"><span><strong id="year-count">{sum(combined):,}</strong> commits in 365 days</span>
-    <span><strong id="month-count">{sum(combined[-30:]):,}</strong> commits in 30 days</span>
-    <span><strong id="recent-count">{recent:,}</strong> releases in 30 days</span>
-    <span><strong id="day-count">{sum(bool(n) for n in combined)}</strong> active days</span></div>
+    monthly = sum(combined[-30:])
+    interval = lang("Default branch commits · {start} – {stop} UTC",
+                    start=lang.date(start, "%d %b %Y"), stop=lang.date(stop, "%d %b %Y"))
+    if singular(lang, active):
+        reading = lang("{n} active project out of {total} in 30 days",
+                       n=lang.number(active), total=lang.number(len(projects)))
+    else:
+        reading = lang("{n} of {total} projects active in 30 days",
+                       n=lang.number(active), total=lang.number(len(projects)))
+    description = lang("Daily commits. Each column is one week, starting on Monday.")
+    html = f'''<div class="heat-head"><p>{interval}</p>
+    <label hidden id="scope-label">{lang("Project")} <select id="scope"><option value="all">{lang("All projects")}</option>{selectors}</select></label></div>
+    <div class="facts">{fact(lang, sum(combined), "commit in 365 days", "commits in 365 days", "year")}
+    {fact(lang, monthly, "commit in 30 days", "commits in 30 days", "month")}
+    {fact(lang, recent, "release in 30 days", "releases in 30 days", "recent")}
+    {fact(lang, sum(bool(n) for n in combined), "active day", "active days", "day")}</div>
     <div class="heat-scroll"><div class="months" aria-hidden="true">{''.join(months)}</div>
-    <div class="heat" id="heat" data-start="{start}" role="img" aria-label="Daily commits. Each column is one week, starting on Monday.">{''.join(heat)}</div></div>
-    <div class="heat-foot"><output id="reading">{active} of {len(projects)} projects active in 30 days</output>
-    <span>Less <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</span></div>
-    <label class="scrub" hidden>Inspect day <input id="day" type="range" min="0" max="364" value="364"></label>
+    <div class="heat" id="heat" data-start="{start}" role="img" aria-label="{escape(description)}">{''.join(heat)}</div></div>
+    <div class="heat-foot"><output id="reading">{reading}</output>
+    <span>{lang("Less")} <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> {lang("More")}</span></div>
+    <label class="scrub" hidden>{lang("Inspect day")} <input id="day" type="range" min="0" max="364" value="364"></label>
     <script type="application/json" id="annual">{data}</script>'''
-    return disclosure("activity", "Development activity", f"{sum(combined[-30:]):,} commits in 30 days", html)
+    hint = counted(lang, monthly, "{n} commit in 30 days", "{n} commits in 30 days")
+    return disclosure("activity", lang("Development activity"), hint, html)
 
 
-def releases(projects, names):
+def releases(projects, names, lang=EN):
     entries = sorted((r for p in projects.values() for r in p["latest"]),
                      key=lambda r: r["date"], reverse=True)[:5]
     rows = []
     for row in entries:
         repo, tag = row["repo"], row["tag"]
-        url = tag_url(repo, tag)
+        url = escape(tag_url(repo, tag))
         label = names.get(repo, repo)
         files = []
         for asset in row["assets"]:
             link = f'{github_url(repo)}/releases/download/{quote(tag, safe="")}/{quote(asset, safe="")}'
-            files.append(f'<a href="{link}">{escape(asset)}</a>')
-        links = (f'<details class="downloads"><summary>Downloads ({len(files)})</summary><div>{"".join(files)}</div></details>'
-                 if files else f'<a href="{url}">Source archives ↗</a>')
-        preview = ' <em>Pre-release</em>' if row["preview"] else ""
-        rows.append(f'<div class="release"><time datetime="{row["date"]}">{date.fromisoformat(row["date"][:10]):%d %b %Y}</time>'
-                    f'<div><strong>{escape(label)}</strong> {escape(tag)}{preview}</div><a href="{url}">Release notes ↗</a>{links}</div>')
-    return disclosure("releases", "Latest releases", "Five newest publications", ''.join(rows))
+            files.append(f'<a href="{escape(link)}">{escape(asset)}</a>')
+        downloads = lang("Downloads ({n})", n=lang.number(len(files)))
+        links = (f'<details class="downloads"><summary>{downloads}</summary><div>{"".join(files)}</div></details>'
+                 if files else f'<a href="{url}">{lang("Source archives ↗")}</a>')
+        preview = f' <em>{lang("Pre-release")}</em>' if row["preview"] else ""
+        published = lang.date(date.fromisoformat(row["date"][:10]), "%d %b %Y")
+        rows.append(f'<div class="release"><time datetime="{escape(row["date"])}">{published}</time>'
+                    f'<div><strong>{escape(label)}</strong> {escape(tag)}{preview}</div><a href="{url}">{lang("Release notes ↗")}</a>{links}</div>')
+    if len(rows) == 5:
+        hint = lang("Five newest publications")
+    elif rows:
+        hint = counted(lang, len(rows), "{n} publication", "{n} publications")
+    else:
+        hint = lang("No releases")
+    return disclosure("releases", lang("Latest releases"), hint, ''.join(rows))
 
 
-def technology(projects, names):
+def technology(projects, names, lang=EN):
     counts = Counter()
     repos = []
     for key, item in projects.items():
@@ -123,33 +163,37 @@ def technology(projects, names):
     total = sum(counts.values())
     other = total - sum(n for _, n in languages)
     if other:
-        languages.append(("Other", other))
+        languages.append((lang("Other"), other))
     colors = ["#d24322","#1e58a8","#17865b","#8157a0","#edba30","#d65491","#096575","#85857c"]
     legend, bar = [], []
     for (language, n), color in zip(languages, colors):
         name = escape(language)
-        percent = f"{100*n/total:.1f}%"
-        bar.append(f'<span title="{name} · {n:,} lines" style="flex:{n};background:{color}"></span>')
-        legend.append(f'<li><i style="background:{color}"></i>{name} <strong>{percent}</strong> · {n:,} lines</li>')
+        percent = lang.percent(100*n/total if total else 0)
+        lines = counted(lang, n, "{n} line", "{n} lines")
+        bar.append(f'<span title="{name} · {lines}" style="flex:{n};background:{color}"></span>')
+        legend.append(f'<li><i style="background:{color}"></i>{name} <strong>{percent}</strong> · {lines}</li>')
     package_rows = []
     for key, item in projects.items():
         systems = platforms(item)
         if systems:
-            package_rows.append(f'<li><a href="{tag_url(key,item["stable"])}">{escape(names[key])} ↗</a><span>{" · ".join(systems)}</span></li>')
-    html = f'''<div class="facts"><span><strong>{len(repos)}</strong> repositories</span>
-    <span><strong>{sum(r["fork"] for r in repos)}</strong> upstream forks</span>
-    <span><strong>{sum(r["stars"] for r in repos):,}</strong> stars</span>
-    <span><strong>{sum(r["forks"] for r in repos):,}</strong> forks by others</span></div>
-    <div class="tech"><div><h3>Source by language</h3><div class="language-bar">{''.join(bar)}</div>
-    <ul>{''.join(legend)}</ul></div><div><h3>Desktop releases</h3>
-    <p>Platforms identified in the latest stable release assets. Open a release for architecture and installation details.</p>
+            url = escape(tag_url(key, item["stable"]))
+            package_rows.append(f'<li><a href="{url}">{escape(names[key])} ↗</a><span>{" · ".join(systems)}</span></li>')
+    html = f'''<div class="facts">{fact(lang, len(repos), "repository", "repositories")}
+    {fact(lang, sum(r["fork"] for r in repos), "upstream fork", "upstream forks")}
+    {fact(lang, sum(r["stars"] for r in repos), "star", "stars")}
+    {fact(lang, sum(r["forks"] for r in repos), "fork by others", "forks by others")}</div>
+    <div class="tech"><div><h3>{lang("Source by language")}</h3><div class="language-bar">{''.join(bar)}</div>
+    <ul>{''.join(legend)}</ul></div><div><h3>{lang("Desktop releases")}</h3>
+    <p>{lang("Platforms identified in the latest stable release assets. Open a release for architecture and installation details.")}</p>
     <ul class="systems">{''.join(package_rows)}</ul></div></div>'''
-    return disclosure("technology","Technology stack", f"{len(counts)} languages · {len(repos)} repositories", html)
+    language_count = counted(lang, len(counts), "{n} language", "{n} languages")
+    repo_count = counted(lang, len(repos), "{n} repository", "{n} repositories")
+    return disclosure("technology", lang("Technology stack"), f"{language_count} · {repo_count}", html)
 
 
-def sections(snapshot, names):
+def sections(snapshot, names, lang=EN):
     projects = snapshot["projects"]
     stop = date.fromisoformat(snapshot["updated"][:10])
-    return ('<!-- insights -->\n<section id="insights" aria-label="Portfolio insights">\n'
-            + activity(projects, names, stop) + "\n" + releases(projects, names) + "\n"
-            + technology(projects, names) + "\n</section>\n<!-- /insights -->")
+    return (f'<!-- insights -->\n<section id="insights" aria-label="{escape(lang("Portfolio insights"))}">\n'
+            + activity(projects, names, stop, lang) + "\n" + releases(projects, names, lang) + "\n"
+            + technology(projects, names, lang) + "\n</section>\n<!-- /insights -->")
