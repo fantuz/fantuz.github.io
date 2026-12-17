@@ -137,8 +137,8 @@ def releases(projects, names, lang=EN):
         for asset in row["assets"]:
             link = f'{github_url(repo)}/releases/download/{quote(tag, safe="")}/{quote(asset, safe="")}'
             files.append(f'<a href="{escape(link)}">{escape(asset)}</a>')
-        downloads = lang("Downloads ({n})", n=lang.number(len(files)))
-        links = (f'<details class="downloads"><summary>{downloads}</summary><div>{"".join(files)}</div></details>'
+        file_count = lang("Files ({n})", n=lang.number(len(files)))
+        links = (f'<details class="downloads"><summary>{file_count}</summary><div>{"".join(files)}</div></details>'
                  if files else f'<a href="{url}">{lang("Source archives ↗")}</a>')
         preview = f' <em>{lang("Pre-release")}</em>' if row["preview"] else ""
         published = lang.date(date.fromisoformat(row["date"][:10]), "%d %b %Y")

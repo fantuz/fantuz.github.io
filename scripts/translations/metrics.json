@@ -119,6 +119,26 @@
     "fr": "Pages vues",
     "it": "Pagine viste"
   },
+  "Saved report": {
+    "fr": "Relevé archivé",
+    "it": "Dati salvati"
+  },
+  "Partly saved": {
+    "fr": "Relevé mixte",
+    "it": "Dati misti"
+  },
+  "Multiple dates": {
+    "fr": "Plusieurs dates",
+    "it": "Date diverse"
+  },
+  "Saved reports for {n} of {total} repositories. See collection times below.": {
+    "fr": "Les chiffres de {n} dépôts sur {total} proviennent de relevés antérieurs. Les dates et heures figurent dans le tableau.",
+    "it": "Per {n} repository su {total} sono disponibili dati di rilevamenti precedenti. La tabella riporta le date e gli orari."
+  },
+  "Each report covers a rolling 14-day window. Counts can fall as older days drop out.": {
+    "fr": "Chaque relevé couvre une période glissante de 14 jours. Les totaux peuvent baisser quand les jours les plus anciens sortent de cette période.",
+    "it": "Ogni rilevamento copre gli ultimi 14 giorni. I totali possono diminuire quando i giorni meno recenti escono dal conteggio."
+  },
   "Collected": {
     "fr": "Relevé du",
     "it": "Dati del"

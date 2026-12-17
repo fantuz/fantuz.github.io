@@ -148,6 +148,19 @@ class Counts(unittest.TestCase):
         with patch.object(metrics, "request", side_effect=pages):
             self.assertEqual(metrics.release_counts("repo"), (2, 11))
 
+    def test_release_files_are_not_download_counts(self):
+        release = dict(draft=False, tag_name="v1", prerelease=False,
+                       published_at="2026-01-01T00:00:00Z",
+                       assets=[dict(name="bundle.zip", download_count=12)])
+        records = []
+        with patch.object(metrics, "pages", return_value=[release]):
+            self.assertEqual(metrics.release_counts("repo", records), (1, 12))
+            release["assets"][0]["download_count"] += 5
+            self.assertEqual(metrics.release_counts("repo"), (1, 17))
+        for lang, title in zip(LANGUAGES, ("Files (1)", "Fichiers (1)", "File (1)")):
+            html = insights.releases({"repo": {"latest": records}}, {}, lang)
+            self.assertIn(f"<summary>{title}</summary>", html)
+
     def test_source_scope(self):
         for name in ["librarian/studio.html", "tests/app.cjs", "lib/functions/init.sh", "x.go"]:
             self.assertTrue(metrics.source_file("KORG-VOLCA-revival", name))
@@ -244,6 +257,58 @@ class Counts(unittest.TestCase):
         with patch.object(traffic, "request", return_value=({"private":True}, "")):
             with self.assertRaises(ValueError):
                 traffic.read("SDR-revival","org")
+
+    def test_traffic_backup_selects_newest_valid_aggregates(self):
+        projects = {"hsync": {"components": {"hsync": {}, "hsync-client": {}}}, "other": {}}
+        values = dict(count=5, unique=3, last="2024-01-01")
+        old = dict(captured="2024-01-02T11:45Z", views=values, clones=values)
+        new = dict(old, captured="2024-01-03T13:01Z", views=dict(values, count=0, unique=0, extra=7))
+        published = {"other": dict(new, unknown="discard"), "outside": old,
+                     "hsync": dict(new, clones=dict(values, unique=6)),
+                     "hsync-client": dict(new, captured="2999-01-01T00:00Z")}
+        local = {"other": old, "hsync": old}
+        result = traffic.public_reports(projects, local, published)
+        self.assertEqual(set(result), {"other", "hsync", "hsync-client"})
+        self.assertEqual(result["hsync"], old)
+        self.assertIsNone(result["hsync-client"])
+        self.assertEqual(result["other"]["views"], dict(values, count=0, unique=0))
+        self.assertEqual(set(result["other"]), {"captured", "views", "clones"})
+        self.assertEqual(traffic.public_reports(projects, result, local), result)
+        with patch.object(traffic, "urlopen", side_effect=TimeoutError), patch("builtins.print"):
+            self.assertEqual(traffic.last_deployment(), {})
+
+    def test_saved_traffic_is_dated_and_counts_can_decrease(self):
+        projects = {"entropy-service": {}, "SDR-revival": {}}
+        values = dict(count=7, unique=3, last=None)
+        old = dict(captured="2024-01-02T11:45Z", views=values, clones=values)
+        new = dict(old, captured="2024-01-04T11:00Z", clones=dict(values, count=4))
+        with patch.object(traffic, "read", return_value=new) as read, patch("builtins.print"):
+            reports = traffic.collect(projects, {name: old for name in projects}, {"fantuz": "personal"})
+            read.assert_called_once_with("entropy-service", "personal")
+        self.assertEqual(reports, {"entropy-service": new, "SDR-revival": old})
+        for lang in LANGUAGES:
+            html = render.traffic_panel(projects, reports, lang, measured="2024-01-04T10:59Z")
+            self.assertIn(lang("Partly saved"), html)
+            self.assertIn("<strong>11</strong>", html)
+            self.assertIn("11:45 UTC", html)
+            self.assertIn("11:00 UTC", html)
+            fallback = render.traffic_panel(projects, reports, lang, measured="2024-01-05T09:30Z")
+            self.assertIn(lang("Saved report"), fallback)
+            fresh = render.traffic_panel(projects, {k: new for k in projects}, lang, measured=new["captured"])
+            self.assertNotIn('class="saved-note"', fresh)
+
+    def test_public_traffic_snapshot_matches_site(self):
+        root = metrics.ROOT
+        reports = json.loads((root / "_traffic.json").read_text("utf-8"))
+        published = json.loads((root / "_site/traffic.json").read_text("utf-8"))
+        self.assertEqual(published, reports)
+        for lang in LANGUAGES:
+            html = (root / "_site" / lang.page).read_text("utf-8")
+            self.assertIn(" UTC</span></time>", html)
+            if any(reports.values()):
+                for _, source, key, _ in render.TRAFFIC:
+                    total = sum(report[source][key] for report in reports.values() if report)
+                    self.assertIn(f"<strong>{lang.number(total)}</strong>", html)
 
     def test_calendar_and_packages(self):
         data = {"activity":{"2024-02-29": 4, "2025-02-27": 7, "2025-02-28": 8},
