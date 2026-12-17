@@ -14,9 +14,20 @@ Expand [GitHub traffic](https://fantuz.github.io/#traffic) for each repository�
 
 Each row includes the date of collection and the last day returned by [GitHub’s traffic API](https://docs.github.com/en/rest/metrics/traffic). The dates can differ between repositories. Each of the five HSYNC repositories appears once. A missing report is excluded from the totals and marked unavailable. A measured zero remains zero.
 
-The checked-in `_traffic.json` holds only aggregate counts and dates. The normal [Actions token](https://docs.github.com/en/actions/concepts/security/github_token) is scoped to this repository. For automatic traffic refresh on the existing Pages schedule, the workflow accepts two optional repository secrets, `FANTUZ_TRAFFIC_TOKEN` and `FANTUZNET_TRAFFIC_TOKEN`. Use a fine-grained token per owner, limited to that owner’s featured repositories and **Administration → Read-only**. The GitHub account must have write access to the repositories being measured. These secrets are supplied only to the traffic step.
+Traffic counts cover a rolling 14-day window, so they can decrease. Release downloads count files downloaded across public releases. The two rows show separate collection dates and UTC times. The file count under **Latest releases** tells you how many files are available for that release.
 
-Without a credential for an owner, or if an individual report cannot be read, the build uses the dated checked-in snapshot for that repository. Each run starts from the checkout and publishes HTML only. To replace the fallback, run `python scripts/traffic.py` locally with `GH_TOKEN` from an authenticated GitHub CLI session, then render, test and commit the refreshed aggregate snapshot. Do not put credentials in the snapshot or HTML.
+### Configure scheduled traffic updates
+
+The default [Actions token](https://docs.github.com/en/actions/concepts/security/github_token) is scoped to the portfolio. For the other repositories, create one fine-grained token per owner with **Only select repositories** and **Administration → Read-only**. The account needs write access to the projects. See [GitHub’s traffic permissions](https://docs.github.com/en/rest/metrics/traffic). Store the tokens as [Actions repository secrets](https://github.com/fantuz/fantuz.github.io/settings/secrets/actions) in this portfolio. Only the traffic step receives them.
+
+| Resource owner | Repository secret | Selected repositories |
+| --- | --- | --- |
+| [fantuz](https://github.com/settings/personal-access-tokens/new?name=Portfolio+traffic+fantuz&target_name=fantuz&administration=read) | `FANTUZ_TRAFFIC_TOKEN` | KORG-VOLCA-revival, entropy-service, OpenTheremin-Bridge, prolink, rekordbox-migration-helper, rekordbox-beatgrid-reconstruction, rfm12b-calculator, OpenThereminV4, rdrand, recordbox, onetagger, hsync, hsync-desktop, hsync-client, hsync-server, hsync-common, DNSProxy, NSLU2-revival, QR-Rechnung |
+| [fantuznet](https://github.com/settings/personal-access-tokens/new?name=Portfolio+traffic+fantuznet&target_name=fantuznet&administration=read) | `FANTUZNET_TRAFFIC_TOKEN` | OpenTheremin_V4_with_MIDI, SDR-revival |
+
+The [Pages workflow](https://github.com/fantuz/fantuz.github.io/actions/workflows/pages.yml) runs four times a day. After adding or renewing secrets, use **Run workflow** on main to refresh immediately. Check the traffic step for 19/19 and 2/2 refreshed reports. Update the repository selections if the gallery changes.
+
+If an individual refresh fails or a token is missing, the workflow warns in the build log and keeps the newest valid aggregate report for each project from the [last deployment](https://fantuz.github.io/traffic.json) and the checked-in `_traffic.json`. The page identifies saved reports and keeps their original collection times. Both files contain only per-repository counts and dates. Never put tokens in either file.
 
 ## How the counters work
 

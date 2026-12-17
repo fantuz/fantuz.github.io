@@ -7,7 +7,7 @@ import shutil
 
 from metrics import CARD, ROOT, github_url
 from insights import resources, sections
-from traffic import repositories
+from traffic import public_reports, repositories
 from languages import EN
 
 ICONS = {
@@ -152,7 +152,7 @@ def totals(snapshot, rows, lang=EN):
 <details class="activity counters">
 <summary>
 {chr(10).join(blocks)}
-<span class="updated"><span><strong>{label(len(entries), "project", lang)}</strong><time datetime="{stamp}">{date}</time></span>{icon("expand")}</span>
+<span class="updated"><span><strong>{label(len(entries), "project", lang)}</strong>{collection_time(stamp, lang)}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
 <p class="tip">{lang("Latest commit ·")} {commit_link(latest, show_repo=True, lang=lang)}</p>
@@ -179,18 +179,33 @@ TRAFFIC = [
 ]
 
 
-def traffic_panel(projects, reports, lang=EN):
+def collection_time(stamp, lang):
+    day = lang.date(datetime.fromisoformat(stamp), "%d %b %Y")
+    return f'<time datetime="{stamp}">{day}<span>{stamp[11:16]} UTC</span></time>'
+
+
+def traffic_panel(projects, reports, lang=EN, *, measured=None):
     repos = repositories(projects)
     available = [reports[k] for k in repos if reports.get(k)]
     dates = sorted({item["captured"] for item in available})
     def date_label(stamp):
         return lang.date(datetime.fromisoformat(stamp), "%d %b %Y")
-    captured = date_label(dates[0]) if dates else lang("Unavailable")
-    if dates and dates[0][:10] != dates[-1][:10]:
-        captured += " – " + date_label(dates[-1])
+    captured = collection_time(dates[0], lang) if dates else lang("Unavailable")
+    if len(dates) > 1:
+        captured = lang("Multiple dates")
+    saved = sum(1 for report in available if measured and report["captured"] < measured)
+    status = lang("Collected")
+    notice = ""
+    if saved:
+        status = lang("Saved report" if saved == len(available) else "Partly saved")
+        notice = '<p class="saved-note">' + lang(
+            "Saved reports for {n} of {total} repositories. See collection times below.",
+            n=lang.number(saved), total=lang.number(len(repos))) + '</p>'
     amount = len(available) if lang.code == "fr" else len(repos)
     pattern = "{n} of {total} repository" if singular(amount, lang) else "{n} of {total} repositories"
     coverage = lang(pattern, n=lang.number(len(available)), total=lang.number(len(repos)))
+    if len(available) != len(repos):
+        status = coverage
     stats, headers = [], []
     for symbol, source, key, title in TRAFFIC:
         total = sum(report[source][key] for report in available)
@@ -210,15 +225,16 @@ def traffic_panel(projects, reports, lang=EN):
         days = [data[k]["last"] for k in ("clones", "views")]
         through = [date_label(day) if day else "—" for day in days]
         last = through[0] if days[0] == days[1] else " / ".join(through)
-        rows.append(f'<tr>{name}{cells}<td>{last}</td><td>{date_label(data["captured"])}</td></tr>')
+        rows.append(f'<tr>{name}{cells}<td>{last}</td><td>{collection_time(data["captured"], lang)}</td></tr>')
     return f'''<details id="traffic" class="traffic counters">
 <summary>
 <span class="traffic-label">{lang("GitHub traffic")}<small>{lang("14 days per repo")}</small></span>
 {chr(10).join(stats)}
-<span class="updated"><span><strong>{coverage if len(available) != len(repos) else lang("Collected")}</strong>{captured}</span>{icon("expand")}</span>
+<span class="updated"><span><strong>{status}</strong>{captured}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
-<p>{lang("These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.")}</p>
+{notice}<p>{lang("These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.")}</p>
+<p>{lang("Each report covers a rolling 14-day window. Counts can fall as older days drop out.")}</p>
 <p>{lang("* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.")}</p>
 <p>{lang("Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.", coverage=coverage)}</p>
 <div class="scroll" role="region" tabindex="0" aria-label="{lang("Repository traffic")}">
@@ -254,7 +270,7 @@ def render(html, snapshot, suites, reports, lang=EN):
                       lambda _: extra + '</article>', card)
     page = re.sub(r"<article\b.*?</article>", decorate, html, flags=re.S)
     summary = totals(snapshot, rows, lang=lang).replace("<!-- /totals -->",
-        traffic_panel(snapshot["projects"], reports, lang=lang) + "\n<!-- /totals -->")
+        traffic_panel(snapshot["projects"], reports, lang=lang, measured=snapshot["updated"]) + "\n<!-- /totals -->")
     page, count = re.subn(r"<!-- totals -->.*?<!-- /totals -->", lambda _: summary,
                           page, flags=re.S)
     if count != 1 or len(rows) != len(cards):
@@ -276,6 +292,8 @@ if __name__ == "__main__":
     source = (ROOT / "index.html").read_text("utf-8")
     site = ROOT / "_site"
     site.mkdir(exist_ok=True)
+    summary = public_reports(snapshot["projects"], reports)
+    (site / "traffic.json").write_text(json.dumps(summary, indent=2) + "\n", "utf-8", newline="\n")
     for lang in LANGUAGES:
         output = render(homepage(source, lang), snapshot, suites, reports, lang)
         (site / lang.page).write_text(output, "utf-8", newline="\n")

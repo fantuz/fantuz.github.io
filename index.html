@@ -218,7 +218,7 @@ footer{border:0;margin-top:0}
  #last-commit{display:inline;font-size:14px}
  .updated{grid-column:3/5;font-size:12px;gap:8px;text-align:right}
  .updated strong,.traffic-label small{display:inline;margin-right:5px}
- .traffic .updated strong{display:none}
+ .traffic .updated strong{display:block;margin-right:0}
  .updated svg{width:22px;height:22px;padding:4px}
 }
 @media(max-width:550px){
@@ -302,6 +302,10 @@ a.contact-link:hover{background:var(--accent);color:var(--ink);text-decoration:n
 .scope{font-size:15px;letter-spacing:-.01em;margin-bottom:21px}
 #insights{margin-top:0;border-top:0}
 #statistics .traffic{margin-bottom:0}
+.counters .updated time,.counters .updated time span{display:block;white-space:nowrap}
+.traffic td time span{margin-left:.5em}
+.traffic .saved-note{color:#834410;font-weight:600}
+@media(min-width:761px) and (max-width:925px){.activity #last-commit{font-size:20px}}
 #statistics{padding-bottom:42px}
 /* About and contact */
 #about{display:grid;grid-template-columns:4.5fr 5.5fr;gap:7%;padding:38px 0 42px}

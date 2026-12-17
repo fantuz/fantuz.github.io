@@ -4,7 +4,7 @@
   "Default branch commits · {start} – {stop} UTC": {"fr": "Commits de la branche par défaut · {start} – {stop} UTC", "it": "Commit sul ramo predefinito · {start} – {stop} UTC"},
   "Desktop releases": {"fr": "Versions pour ordinateur", "it": "Versioni desktop"},
   "Development activity": {"fr": "Activité de développement", "it": "Attività di sviluppo"},
-  "Downloads ({n})": {"fr": "Téléchargements ({n})", "it": "Download ({n})"},
+  "Files ({n})": {"fr": "Fichiers ({n})", "it": "File ({n})"},
   "Five newest publications": {"fr": "Les cinq publications les plus récentes", "it": "Le cinque pubblicazioni più recenti"},
   "Inspect day": {"fr": "Choisir un jour", "it": "Scegli un giorno"},
   "Latest releases": {"fr": "Dernières versions", "it": "Ultime versioni"},
