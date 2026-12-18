@@ -86,6 +86,37 @@ class Counts(unittest.TestCase):
         expected = {key: sum(key in row for row in topics) for row in topics for key in row}
         self.assertEqual({key: int(n) for key, n in badges}, {"All": len(topics), **expected})
 
+    def test_audio_wind_and_translations(self):
+        root = metrics.ROOT
+        projects = json.loads((root / "_metrics.json").read_text("utf-8"))["projects"]
+        repos = traffic.repositories(projects)
+        for lang, heading, read in zip(
+            LANGUAGES, ("Technical translations", "Traductions techniques", "Traduzioni tecniche"),
+            ("Read in Italian", "Lire en italien", "Leggi in italiano"),
+        ):
+            with self.subTest(locale=lang.code):
+                page = (root / "_site" / lang.page).read_text("utf-8")
+                cards = metrics.CARD.findall(page)
+                self.assertEqual(page.count('id="translations"'), 1)
+                books = page.split('id="translations"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(heading, books)
+                self.assertEqual(books.count(f">{read}</a>"), 2)
+                for version, path in ((2, "readme"), (3, "it")):
+                    self.assertIn(f'https://http{version}-explained.haxx.se/{path}"', books)
+                    self.assertIn(f"github.com/bagder/http{version}-explained/tree/master/it", books)
+                    self.assertNotIn(f"http{version}-explained", repos)
+                for name in ("adamaudio-controller", "arduino-boat"):
+                    self.assertEqual(cards.count(name), 1)
+                    self.assertEqual(repos.count(name), 1)
+                    self.assertIn(f'data-project="{name}"><a href="https://github.com/fantuz/{name}">', page)
+                    self.assertIn(f'<option value="{name}">', page)
+                for selection, count in re.findall(r'data-show="([^"]+)"[^>]*>.*?class="number">(\d+)', page):
+                    self.assertEqual(len(selection.split()), int(count))
+        sample = {"activity": {}, "stable": None}
+        self.assertIn("/tree/v0.2.0", insights.resources("arduino-boat", sample, date.today()))
+        sample["stable"] = "v1.0"
+        self.assertIn("/releases/tag/v1.0", insights.resources("arduino-boat", sample, date.today()))
+
     def test_star_links(self):
         html = (metrics.ROOT / "_site/index.html").read_text("utf-8")
         for card in re.findall(r"<article\b.*?</article>", html, re.S):

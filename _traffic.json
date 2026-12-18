@@ -1,275 +1,301 @@
 {
   "KORG-VOLCA-revival": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 10,
-      "unique": 4,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 965,
-      "unique": 286,
-      "last": "2026-12-16"
+      "count": 967,
+      "unique": 287,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 14,
+      "unique": 5,
+      "last": "2026-12-17"
     }
   },
   "entropy-service": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 434,
-      "unique": 36,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 4400,
-      "unique": 360,
-      "last": "2026-12-16"
+      "count": 4421,
+      "unique": 365,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 337,
+      "unique": 25,
+      "last": "2026-12-17"
     }
   },
   "OpenTheremin-Bridge": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 37,
-      "unique": 6,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
       "count": 1643,
       "unique": 285,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 37,
+      "unique": 6,
+      "last": "2026-12-17"
     }
   },
   "prolink": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 120,
-      "unique": 4,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 4920,
-      "unique": 682,
-      "last": "2026-12-16"
+      "count": 5040,
+      "unique": 713,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 122,
+      "unique": 4,
+      "last": "2026-12-17"
     }
   },
   "rekordbox-migration-helper": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 491,
-      "unique": 22,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 7800,
-      "unique": 809,
-      "last": "2026-12-16"
+      "count": 7845,
+      "unique": 788,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 439,
+      "unique": 15,
+      "last": "2026-12-17"
     }
   },
   "rekordbox-beatgrid-reconstruction": {
-    "captured": "2026-12-17T14:36Z",
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 897,
+      "unique": 170,
+      "last": "2026-12-17"
+    },
     "views": {
       "count": 0,
       "unique": 0,
-      "last": "2026-12-16"
-    },
-    "clones": {
-      "count": 646,
-      "unique": 143,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
     }
   },
   "OpenTheremin_V4_with_MIDI": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 51,
-      "unique": 6,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 500,
-      "unique": 117,
-      "last": "2026-12-16"
+      "count": 536,
+      "unique": 129,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 53,
+      "unique": 6,
+      "last": "2026-12-17"
     }
   },
   "rfm12b-calculator": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 1,
-      "unique": 1,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
       "count": 28,
       "unique": 18,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 1,
+      "unique": 1,
+      "last": "2026-12-17"
     }
   },
   "OpenThereminV4": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 24,
-      "unique": 3,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
       "count": 35,
       "unique": 20,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 24,
+      "unique": 3,
+      "last": "2026-12-17"
     }
   },
   "SDR-revival": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 27,
-      "unique": 12,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 6914,
-      "unique": 643,
-      "last": "2026-12-16"
+      "count": 7792,
+      "unique": 702,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 37,
+      "unique": 15,
+      "last": "2026-12-17"
     }
   },
   "rdrand": {
-    "captured": "2026-12-17T14:36Z",
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 34,
+      "unique": 18,
+      "last": "2026-12-17"
+    },
     "views": {
       "count": 0,
       "unique": 0,
-      "last": "2026-12-16"
-    },
-    "clones": {
-      "count": 36,
-      "unique": 20,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
     }
   },
   "recordbox": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 1906,
-      "unique": 33,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 6322,
-      "unique": 860,
-      "last": "2026-12-16"
+      "count": 6203,
+      "unique": 826,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 1727,
+      "unique": 28,
+      "last": "2026-12-17"
     }
   },
   "onetagger": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 252,
-      "unique": 28,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 1167,
-      "unique": 168,
-      "last": "2026-12-16"
+      "count": 1058,
+      "unique": 156,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 194,
+      "unique": 31,
+      "last": "2026-12-17"
     }
   },
   "hsync": {
-    "captured": "2026-12-17T14:36Z",
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 61,
+      "unique": 30,
+      "last": "2026-12-17"
+    },
     "views": {
       "count": 1,
       "unique": 1,
-      "last": "2026-12-16"
-    },
-    "clones": {
-      "count": 60,
-      "unique": 29,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
     }
   },
   "hsync-desktop": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 2,
-      "unique": 2,
-      "last": "2026-12-16"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
       "count": 8,
       "unique": 8,
-      "last": "2026-12-16"
-    }
-  },
-  "hsync-client": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 1,
-      "unique": 1,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
     },
-    "clones": {
-      "count": 7,
-      "unique": 7,
-      "last": "2026-12-16"
-    }
-  },
-  "hsync-server": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 1,
-      "unique": 1,
-      "last": "2026-12-16"
-    },
-    "clones": {
-      "count": 9,
-      "unique": 9,
-      "last": "2026-12-16"
-    }
-  },
-  "hsync-common": {
-    "captured": "2026-12-17T14:36Z",
     "views": {
       "count": 0,
       "unique": 0,
-      "last": "2026-12-16"
-    },
+      "last": "2026-12-17"
+    }
+  },
+  "hsync-client": {
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 17,
-      "unique": 9,
-      "last": "2026-12-16"
+      "count": 7,
+      "unique": 7,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-17"
+    }
+  },
+  "hsync-server": {
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 8,
+      "unique": 8,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-17"
+    }
+  },
+  "hsync-common": {
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 62,
+      "unique": 21,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-17"
     }
   },
   "DNSProxy": {
-    "captured": "2026-12-17T14:36Z",
-    "views": {
-      "count": 458,
-      "unique": 29,
-      "last": "2026-12-15"
-    },
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 2136,
-      "unique": 271,
-      "last": "2026-12-15"
+      "count": 1560,
+      "unique": 248,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 139,
+      "unique": 18,
+      "last": "2026-12-17"
     }
   },
   "NSLU2-revival": {
-    "captured": "2026-12-17T14:36Z",
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 2433,
+      "unique": 667,
+      "last": "2026-12-17"
+    },
     "views": {
       "count": 92,
       "unique": 14,
-      "last": "2026-12-16"
-    },
-    "clones": {
-      "count": 2430,
-      "unique": 664,
-      "last": "2026-12-16"
+      "last": "2026-12-17"
     }
   },
   "QR-Rechnung": {
-    "captured": "2026-12-17T14:36Z",
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 59,
+      "unique": 36,
+      "last": "2026-12-17"
+    },
     "views": {
       "count": 3,
       "unique": 2,
-      "last": "2026-12-16"
-    },
+      "last": "2026-12-17"
+    }
+  },
+  "adamaudio-controller": {
+    "captured": "2026-12-18T19:37Z",
     "clones": {
-      "count": 60,
-      "unique": 37,
-      "last": "2026-12-16"
+      "count": 591,
+      "unique": 144,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 12,
+      "unique": 1,
+      "last": "2026-12-17"
+    }
+  },
+  "arduino-boat": {
+    "captured": "2026-12-18T19:37Z",
+    "clones": {
+      "count": 51,
+      "unique": 32,
+      "last": "2026-12-17"
+    },
+    "views": {
+      "count": 0,
+      "unique": 0,
+      "last": "2026-12-17"
     }
   }
 }
