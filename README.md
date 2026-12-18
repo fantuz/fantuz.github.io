@@ -4,6 +4,8 @@
 
 Use the language selector to switch between [English](https://fantuz.github.io/), [French](https://fantuz.github.io/fr.html) and [Italian](https://fantuz.github.io/it.html). Both CV links on each page download the matching PDF. The English CV keeps its original URL. The [French CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-fr.pdf) and [Italian CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-it.pdf) also have permanent links.
 
+[ADAM Controller](https://github.com/fantuz/adamaudio-controller) and [WindBridge](https://github.com/fantuz/arduino-boat) link directly to their repositories. WindBridge links to its versioned source until it has a published release. The [technical translations](https://fantuz.github.io/#translations) link to the Italian editions of Daniel Stenberg’s HTTP/2 and HTTP/3 books. The books are separate from the software counters.
+
 Expand the totals under [Repository activity](https://fantuz.github.io/#statistics) for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
 
 **Last commit** shows the age of the newest default-branch tip among the featured repositories. Expand the top row for a direct link to that commit and a UTC date and time for each project. HSYNC uses the most recent of its five repositories.
@@ -22,10 +24,10 @@ The default [Actions token](https://docs.github.com/en/actions/concepts/security
 
 | Resource owner | Repository secret | Selected repositories |
 | --- | --- | --- |
-| [fantuz](https://github.com/settings/personal-access-tokens/new?name=Portfolio+traffic+fantuz&target_name=fantuz&administration=read) | `FANTUZ_TRAFFIC_TOKEN` | KORG-VOLCA-revival, entropy-service, OpenTheremin-Bridge, prolink, rekordbox-migration-helper, rekordbox-beatgrid-reconstruction, rfm12b-calculator, OpenThereminV4, rdrand, recordbox, onetagger, hsync, hsync-desktop, hsync-client, hsync-server, hsync-common, DNSProxy, NSLU2-revival, QR-Rechnung |
+| [fantuz](https://github.com/settings/personal-access-tokens/new?name=Portfolio+traffic+fantuz&target_name=fantuz&administration=read) | `FANTUZ_TRAFFIC_TOKEN` | KORG-VOLCA-revival, entropy-service, OpenTheremin-Bridge, adamaudio-controller, arduino-boat, prolink, rekordbox-migration-helper, rekordbox-beatgrid-reconstruction, rfm12b-calculator, OpenThereminV4, rdrand, recordbox, onetagger, hsync, hsync-desktop, hsync-client, hsync-server, hsync-common, DNSProxy, NSLU2-revival, QR-Rechnung |
 | [fantuznet](https://github.com/settings/personal-access-tokens/new?name=Portfolio+traffic+fantuznet&target_name=fantuznet&administration=read) | `FANTUZNET_TRAFFIC_TOKEN` | OpenTheremin_V4_with_MIDI, SDR-revival |
 
-The [Pages workflow](https://github.com/fantuz/fantuz.github.io/actions/workflows/pages.yml) runs four times a day. After adding or renewing secrets, use **Run workflow** on main to refresh immediately. Check the traffic step for 19/19 and 2/2 refreshed reports. Update the repository selections if the gallery changes.
+The [Pages workflow](https://github.com/fantuz/fantuz.github.io/actions/workflows/pages.yml) runs four times a day. After adding or renewing secrets, use **Run workflow** on main to refresh immediately. Check the traffic step for 21/21 and 2/2 refreshed reports. Update the repository selections if the gallery changes.
 
 If an individual refresh fails or a token is missing, the workflow warns in the build log and keeps the newest valid aggregate report for each project from the [last deployment](https://fantuz.github.io/traffic.json) and the checked-in `_traffic.json`. The page identifies saved reports and keeps their original collection times. Both files contain only per-repository counts and dates. Never put tokens in either file.
 

@@ -18,6 +18,7 @@
   "Source archives ↗": {"fr": "Archives du code source ↗", "it": "Archivi del codice sorgente ↗"},
   "Source by language": {"fr": "Code par langage", "it": "Codice per linguaggio"},
   "Source ↗": {"fr": "Code ↗", "it": "Codice ↗"},
+  "Source {tag}": {"fr": "Code source {tag}", "it": "Codice sorgente {tag}"},
   "Technology stack": {"fr": "Technologies utilisées", "it": "Tecnologie utilizzate"},
   "active day": {"fr": "jour d’activité", "it": "giorno di attività"},
   "active days": {"fr": "jours d’activité", "it": "giorni di attività"},

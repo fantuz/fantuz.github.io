@@ -63,6 +63,10 @@ def resources(repo, data, stop, lang=EN):
     tag = data["stable"]
     if tag:
         label = f'<a href="{escape(tag_url(repo, tag))}">{escape(tag)}</a>'
+    elif repo == "arduino-boat":
+        # The tested firmware is a source tag, separate from the newer designs on main.
+        source = lang("Source {tag}", tag="v0.2.0")
+        label = f'<a href="{github_url(repo)}/tree/v0.2.0">{source}</a>'
     elif data.get("components"):
         components = sum(key != repo for key in data["components"])
         text = counted(lang, components, "{n} component", "{n} components")

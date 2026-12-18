@@ -19,9 +19,9 @@
     "fr": "Projets choisis",
     "it": "Progetti in evidenza"
   },
-  "All 17 projects ↓": {
-    "fr": "Les 17 projets ↓",
-    "it": "Tutti i 17 progetti ↓"
+  "All 19 projects ↓": {
+    "fr": "Les 19 projets ↓",
+    "it": "Tutti i 19 progetti ↓"
   },
   "Networking": {
     "fr": "Réseaux",
@@ -207,10 +207,6 @@
     "fr": "J’ai traduit de l’anglais vers l’italien les deux guides de Daniel Stenberg sur ces protocoles.",
     "it": "Ho tradotto dall’inglese all’italiano le guide di Daniel Stenberg sui due protocolli."
   },
-  "Translation credits": {
-    "fr": "Voir mes traductions",
-    "it": "Le mie traduzioni"
-  },
   "0.206 ms": {
     "fr": "0,206 ms",
     "it": "0,206 ms"
@@ -315,9 +311,9 @@
     "fr": "Tous les projets",
     "it": "Tutti i progetti"
   },
-  "Browse all 17 apps and guides": {
-    "fr": "Découvrir les 17 applications et guides",
-    "it": "Scopri tutti i 17 progetti tra app e guide"
+  "Browse all 19 apps and guides": {
+    "fr": "Découvrir les 19 applications et guides",
+    "it": "Scopri tutti i 19 progetti tra app e guide"
   },
   "Project gallery": {
     "fr": "Galerie de projets",
@@ -327,9 +323,9 @@
     "fr": "Expertise ↑",
     "it": "Competenze ↑"
   },
-  "Show all 17 ×": {
-    "fr": "Voir les 17 projets ×",
-    "it": "Mostra tutti e 17 ×"
+  "Show all 19 ×": {
+    "fr": "Voir les 19 projets ×",
+    "it": "Mostra tutti e 19 ×"
   },
   "All": {
     "fr": "Tous",
@@ -626,5 +622,49 @@
   "Project insights": {
     "fr": "Statistiques des projets",
     "it": "Statistiche dei progetti"
+  },
+  "Technical translations": {
+    "fr": "Traductions techniques",
+    "it": "Traduzioni tecniche"
+  },
+  "HTTP/2 credits": {
+    "fr": "Crédits HTTP/2",
+    "it": "Crediti HTTP/2"
+  },
+  "HTTP/3 contribution": {
+    "fr": "Contribution HTTP/3",
+    "it": "Contributo HTTP/3"
+  },
+  "Written by Daniel Stenberg. Translated from English into Italian by Massimiliano Fantuzzi.": {
+    "fr": "Deux ouvrages de Daniel Stenberg traduits de l’anglais vers l’italien par Massimiliano Fantuzzi.",
+    "it": "Due libri di Daniel Stenberg tradotti dall’inglese all’italiano da Massimiliano Fantuzzi."
+  },
+  "How can a browser fetch several files at once over a single TCP connection? Explore binary frames, streams and header compression.": {
+    "fr": "Comment télécharger plusieurs fichiers à la fois sur une seule connexion TCP ? Découvrez les trames binaires, les flux et la compression des en-têtes.",
+    "it": "Come può un browser scaricare più file contemporaneamente su una sola connessione TCP? Scopri i frame binari, i flussi e la compressione delle intestazioni."
+  },
+  "What happens when a packet goes missing? Follow the early design of QUIC, independent streams and the TLS 1.3 handshake.": {
+    "fr": "Que se passe-t-il en cas de perte d’un paquet ? Découvrez les débuts de QUIC, les flux indépendants et la négociation TLS 1.3.",
+    "it": "Cosa succede quando si perde un pacchetto? Scopri le origini di QUIC, i flussi indipendenti e la negoziazione TLS 1.3."
+  },
+  "Read in Italian": {
+    "fr": "Lire en italien",
+    "it": "Leggi in italiano"
+  },
+  "Chapters on GitHub": {
+    "fr": "Chapitres sur GitHub",
+    "it": "Capitoli su GitHub"
+  },
+  "Read the translations": {
+    "fr": "Lire les traductions",
+    "it": "Leggi le traduzioni"
+  },
+  "Control ADAM Audio A Series monitors over Ethernet with this independent desktop app. Compare five listening positions across 24 frequency bands to see how speaker placement changes the sound.": {
+    "fr": "Pilotez les enceintes de studio ADAM Audio série A via Ethernet avec cette application indépendante. Comparez cinq positions d’écoute sur 24 bandes de fréquences pour évaluer l’effet du placement des enceintes.",
+    "it": "Controlla i monitor da studio ADAM Audio serie A via Ethernet con questa applicazione indipendente. Confronta cinque posizioni di ascolto su 24 bande di frequenza per capire come cambia il suono spostando i diffusori."
+  },
+  "Turn wind speed and direction into NMEA 0183 messages on an Arduino Mega. The simulator tests what happens when a sensor stops responding. Testing on a boat is still pending.": {
+    "fr": "Un Arduino Mega convertit la vitesse et la direction du vent en trames NMEA 0183. Le simulateur teste les pertes de signal des capteurs. Les essais à bord restent à faire.",
+    "it": "Un Arduino Mega converte velocità e direzione del vento in messaggi NMEA 0183. Il simulatore verifica cosa succede quando un sensore smette di rispondere. Le prove a bordo sono ancora da effettuare."
   }
 }
