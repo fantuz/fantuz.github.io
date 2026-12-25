@@ -66,17 +66,9 @@ class Counts(unittest.TestCase):
         site = metrics.ROOT / "_site"
         html = (site / "index.html").read_text("utf-8")
         self.assertIn('href="https://fantuznet.github.io/OpenTheremin_V4_with_MIDI/"', html)
-        self.assertIn('href="./SDR-revival/"', html)
-        self.assertEqual((site / "SDR-revival/index.html").read_bytes(),
-                         (metrics.ROOT / "SDR-revival/index.html").read_bytes())
-        guide = (site / "SDR-revival/index.html").read_text("utf-8")
-        header = guide.split("</header>", 1)[0]
-        self.assertIn('href="https://github.com/fantuznet/SDR-revival" aria-label="Star on GitHub"', header)
-        self.assertIn('href="https://github.com/fantuznet/SDR-revival/releases/latest">Stable releases', header)
-        for nav in (header, html.split("</header>", 1)[0]):
-            self.assertEqual(nav.count('href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub"'), 1)
-        self.assertIn('href="https://fantuznet.github.io/SDR-revival/"', guide)
-        self.assertIn('image/README.md#live-usb-image"', guide)
+        self.assertIn('data-project="SDR-revival"><a href="https://fantuznet.github.io/SDR-revival/"', html)
+        self.assertEqual(html.split("</header>", 1)[0].count(
+            'href="https://github.com/fantuz" rel="me" aria-label="Follow me on GitHub"'), 1)
         for key in metrics.FANTUZNET:
             self.assertIn(key, metrics.CARD.findall(html))
             self.assertIn(f'href="https://github.com/fantuznet/{key}"', html)
@@ -145,21 +137,22 @@ class Counts(unittest.TestCase):
         self.assertEqual((root / cv).read_bytes(), (site / cv).read_bytes())
         self.assertNotRegex(html.lower(), r"mailto:|tel:|file:///|noindex|data:application/pdf")
 
-    def test_sdr_guide_chapters(self):
-        guide = (metrics.ROOT / "_site/SDR-revival/index.html").read_text("utf-8")
-        self.assertIn('href="#demos"', guide)
-        self.assertIn('id="waterfall"', guide)
+    def test_sdr_address_redirects(self):
+        page = (metrics.ROOT / "_site/SDR-revival/index.html").read_text("utf-8")
         base = "https://fantuznet.github.io/SDR-revival/"
-        chapters = re.findall(r'<a data-demo="([^"]+)" href="([^"]+)"', guide)
-        self.assertEqual(chapters, [
-            ("signals", base + "signals.html"),
-            ("adsb", base + "adsb.html"),
-            ("tdoa", base + "tdoa.html"),
-            ("dashboard", base + "dashboard/"),
-            ("inventions", base + "inventions.html"),
-        ])
-        self.assertIn("frame.setAttribute('sandbox','allow-scripts allow-popups')", guide)
-        self.assertNotIn("allow-same-origin", guide)
+        # With JavaScript, without it, by hand, and for search engines.
+        self.assertIn(f"location.replace('{base}'", page)
+        self.assertIn(f'<noscript><meta http-equiv="refresh" content="0; url={base}index.html">', page)
+        self.assertIn(f'<a href="{base}index.html">', page)
+        self.assertIn(f'<link rel="canonical" href="{base}">', page)
+        # The chapters of the former guide keep their links.
+        self.assertEqual(dict(re.findall(r"'#demo-(\w+)': '([^']+)'", page)), {
+            "signals": "signals.html",
+            "adsb": "adsb.html",
+            "tdoa": "tdoa.html",
+            "dashboard": "dashboard/",
+            "inventions": "inventions.html",
+        })
 
     def test_default_branch_history(self):
         stamp = "2026-01-02T03:04:05Z"
