@@ -24,7 +24,7 @@ CLOC = "https://github.com/AlDanial/cloc/releases/download/v2.12/cloc-2.12.pl"
 DIGEST = "621592d34f835ef178115a1643f15ebc8e73ec1d47b5484c46376fc15b78f03e"
 CARD = re.compile(r'<article\b[^>]*>\s*<a href="(?:\./|https://fantuznet\.github\.io/|https://github\.com/fantuz/)([\w.-]+)/?">')
 # Gallery keys are unique across owners. A project's website can be hosted
-# separately from its source, as with the SDR Revival guide.
+# separately from its source, as with SDR Revival.
 FANTUZNET = {"OpenTheremin_V4_with_MIDI", "SDR-revival"}
 
 
