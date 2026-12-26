@@ -65,7 +65,7 @@ def resources(repo, data, stop, lang=EN):
         label = f'<a href="{escape(tag_url(repo, tag))}">{escape(tag)}</a>'
     elif repo == "arduino-boat":
         # The tested firmware is a source tag, separate from the newer designs on main.
-        source = lang("Source {tag}", tag="v0.2.0")
+        source = lang("Firmware {tag}", tag="v0.2.0")
         label = f'<a href="{github_url(repo)}/tree/v0.2.0">{source}</a>'
     elif data.get("components"):
         components = sum(key != repo for key in data["components"])

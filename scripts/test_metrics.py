@@ -78,6 +78,26 @@ class Counts(unittest.TestCase):
         expected = {key: sum(key in row for row in topics) for row in topics for key in row}
         self.assertEqual({key: int(n) for key, n in badges}, {"All": len(topics), **expected})
 
+    def test_project_destinations(self):
+        for lang in LANGUAGES:
+            page = (metrics.ROOT / "_site" / lang.page).read_text("utf-8")
+            cards = re.findall(r'<article[^>]*data-project="([^"]+)">(.+?)</article>', page, re.S)
+            names = [key for key, _ in cards]
+            self.assertEqual(names, metrics.CARD.findall(page))
+            self.assertEqual(len(set(names)), len(names))
+            self.assertIn("arduino-boat", names)
+            for key, card in cards:
+                with self.subTest(locale=lang.code, project=key):
+                    source = metrics.github_url(key)
+                    if key == "adamaudio-controller":
+                        destination = source  # No Pages deployment yet.
+                    elif key in metrics.FANTUZNET:
+                        destination = f"https://fantuznet.github.io/{key}/"
+                    else:
+                        destination = f"./{key}/"
+                    self.assertTrue(card.lstrip().startswith(f'<a href="{destination}">'))
+                    self.assertEqual(re.findall(r'<a class="star" href="([^"]+)"', card), [source])
+
     def test_audio_wind_and_translations(self):
         root = metrics.ROOT
         projects = json.loads((root / "_metrics.json").read_text("utf-8"))["projects"]
@@ -100,7 +120,6 @@ class Counts(unittest.TestCase):
                 for name in ("adamaudio-controller", "arduino-boat"):
                     self.assertEqual(cards.count(name), 1)
                     self.assertEqual(repos.count(name), 1)
-                    self.assertIn(f'data-project="{name}"><a href="https://github.com/fantuz/{name}">', page)
                     self.assertIn(f'<option value="{name}">', page)
                 for selection, count in re.findall(r'data-show="([^"]+)"[^>]*>.*?class="number">(\d+)', page):
                     self.assertEqual(len(selection.split()), int(count))
