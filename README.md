@@ -4,7 +4,7 @@
 
 Use the language selector to switch between [English](https://fantuz.github.io/), [French](https://fantuz.github.io/fr.html) and [Italian](https://fantuz.github.io/it.html). Both CV links on each page download the matching PDF. The English CV keeps its original URL. The [French CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-fr.pdf) and [Italian CV](https://fantuz.github.io/Massimiliano-Fantuzzi-CV-it.pdf) also have permanent links.
 
-[ADAM Controller](https://github.com/fantuz/adamaudio-controller) and [WindBridge](https://github.com/fantuz/arduino-boat) link directly to their repositories. WindBridge links to its versioned source until it has a published release. The [technical translations](https://fantuz.github.io/#translations) link to the Italian editions of Daniel Stenberg’s HTTP/2 and HTTP/3 books. The books are separate from the software counters.
+[WindBridge](https://fantuz.github.io/arduino-boat/) opens the LCD simulator. Its Star link opens the [repository](https://github.com/fantuz/arduino-boat), and the firmware link identifies the tested source tag until a stable release is available. [ADAM Controller](https://github.com/fantuz/adamaudio-controller) links directly to its repository because it has no published demo. The [technical translations](https://fantuz.github.io/#translations) link to the Italian editions of Daniel Stenberg’s HTTP/2 and HTTP/3 books. The books are separate from the software counters.
 
 Expand the totals under [Repository activity](https://fantuz.github.io/#statistics) for a breakdown by project. Each build and verified suite links to its GitHub Actions run.
 
