@@ -67,10 +67,6 @@
     "fr": "Dernier commit",
     "it": "Ultimo commit"
   },
-  "Latest commit ·": {
-    "fr": "Dernier commit ·",
-    "it": "Ultimo commit ·"
-  },
   "Project": {
     "fr": "Projet",
     "it": "Progetto"
@@ -334,5 +330,13 @@
   "Coverage · {coverage}. Each row uses GitHub’s 14-day report. The last reported day can vary by repository and by metric. Dates are UTC.": {
     "fr": "Données disponibles pour {coverage}. Chaque ligne reprend le rapport GitHub sur 14 jours. La dernière date disponible peut varier selon le dépôt et l’indicateur. Toutes les dates sont en UTC.",
     "it": "Dati disponibili per {coverage}. Ogni riga riporta i dati di GitHub su 14 giorni. L’ultimo giorno disponibile può variare in base al repository e alla metrica. Tutte le date sono in UTC."
+  },
+  "Repository activity": {
+    "fr": "Activité des dépôts",
+    "it": "Attività dei repository"
+  },
+  "Code and releases": {
+    "fr": "Code et versions",
+    "it": "Codice e versioni"
   }
 }

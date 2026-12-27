@@ -1,7 +1,7 @@
 """Static portfolio navigation, activity and package information."""
 from collections import Counter
 from datetime import date, timedelta
-from html import escape
+from html import escape, unescape
 import json
 from urllib.parse import quote
 from languages import EN
@@ -81,9 +81,19 @@ def resources(repo, data, stop, lang=EN):
             f'<span>{text}</span></div>')
 
 
+SYMBOLS = {
+    "activity": "M3 12h4l3-9 4 18 3-9h4",
+    "releases": "m12 2 9 5v10l-9 5-9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
+    "technology": "m12 3 10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5",
+}
+
+
 def disclosure(anchor, title, hint, inside):
-    return (f'<details class="insight" id="{anchor}"><summary><span>{title}</span>'
-            f'<small>{hint}</small></summary><div class="inner">{inside}</div></details>')
+    symbol = (f'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" '
+              f'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+              f'<path d="{SYMBOLS[anchor]}"/></svg>')
+    return (f'<details class="insight" id="{anchor}"><summary>{symbol}<span>{title}</span>'
+            f'<small>{escape(hint)}</small></summary><div class="inner">{inside}</div></details>')
 
 
 def activity(projects, names, stop, lang=EN):
@@ -136,7 +146,7 @@ def releases(projects, names, lang=EN):
     for row in entries:
         repo, tag = row["repo"], row["tag"]
         url = escape(tag_url(repo, tag))
-        label = names.get(repo, repo)
+        label = unescape(names.get(repo, repo))
         files = []
         for asset in row["assets"]:
             link = f'{github_url(repo)}/releases/download/{quote(tag, safe="")}/{quote(asset, safe="")}'
@@ -148,12 +158,14 @@ def releases(projects, names, lang=EN):
         published = lang.date(date.fromisoformat(row["date"][:10]), "%d %b %Y")
         rows.append(f'<div class="release"><time datetime="{escape(row["date"])}">{published}</time>'
                     f'<div><strong>{escape(label)}</strong> {escape(tag)}{preview}</div><a href="{url}">{lang("Release notes ↗")}</a>{links}</div>')
-    if len(rows) == 5:
-        hint = lang("Five newest publications")
-    elif rows:
-        hint = counted(lang, len(rows), "{n} publication", "{n} publications")
-    else:
-        hint = lang("No releases")
+    hint = lang("No releases")
+    if entries:
+        latest = entries[0]
+        name = unescape(names.get(latest["repo"], latest["repo"]))
+        released = lang.date(date.fromisoformat(latest["date"][:10]), "%d %b %Y")
+        hint = f'{name} {latest["tag"]} · {released}'
+        if latest["preview"]:
+            hint += " · " + lang("Pre-release")
     return disclosure("releases", lang("Latest releases"), hint, ''.join(rows))
 
 

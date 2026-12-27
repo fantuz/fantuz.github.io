@@ -75,10 +75,6 @@
     "fr": "Réalisations techniques",
     "it": "Risultati tecnici"
   },
-  "Activity ↓": {
-    "fr": "Activité ↓",
-    "it": "Attività ↓"
-  },
   "DNS over HTTPS": {
     "fr": "DNS sur HTTPS",
     "it": "DNS over HTTPS"
@@ -423,22 +419,6 @@
     "fr": "Découvrez comment créer une QR-facture suisse dans FileMaker, de la saisie des données à l’export PDF.",
     "it": "Segui la creazione di una fattura QR svizzera in FileMaker, dai campi della fattura all’esportazione in PDF."
   },
-  "Repository activity": {
-    "fr": "Activité des dépôts",
-    "it": "Attività dei repository"
-  },
-  "Releases ↓": {
-    "fr": "Versions ↓",
-    "it": "Versioni ↓"
-  },
-  "Technology ↓": {
-    "fr": "Technologies ↓",
-    "it": "Tecnologie ↓"
-  },
-  "Totals include upstream history from forks. Build status refers to repository workflows. Expand the rows for sources and reporting dates.": {
-    "fr": "Pour les forks, les totaux incluent l’historique du dépôt d’origine. L’état des builds reflète les résultats des workflows de chaque dépôt. Dépliez les lignes pour voir les sources et les dates des relevés.",
-    "it": "Per i fork, i totali includono la cronologia del repository originale. Lo stato delle build si riferisce ai flussi di lavoro dei repository. Espandi le righe per vedere le fonti e le date di rilevamento."
-  },
   "About me": {
     "fr": "À propos de moi",
     "it": "Chi sono"
@@ -618,10 +598,6 @@
   "Filter projects": {
     "fr": "Filtrer les projets",
     "it": "Filtra i progetti"
-  },
-  "Project insights": {
-    "fr": "Statistiques des projets",
-    "it": "Statistiche dei progetti"
   },
   "Technical translations": {
     "fr": "Traductions techniques",

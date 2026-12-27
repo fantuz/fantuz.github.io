@@ -204,6 +204,36 @@ class Counts(unittest.TestCase):
             html = insights.releases({"repo": {"latest": records}}, {}, lang)
             self.assertIn(f"<summary>{title}</summary>", html)
 
+    def test_activity_summaries_in_all_languages(self):
+        data = json.loads((metrics.ROOT / "_metrics.json").read_text("utf-8"))
+        stamp, slug, revision = max(render.tip(k, v) for k, v in data["projects"].items())
+        for lang in LANGUAGES:
+            page = (metrics.ROOT / "_site" / lang.page).read_text("utf-8")
+            section = page.split('id="statistics"', 1)[1].split("<!-- /insights -->", 1)[0]
+            self.assertIn(f'href="{metrics.github_url(slug)}/commit/{revision}"', section)
+            self.assertIn(f'<time id="last-commit" datetime="{stamp}">', section)
+            groups = re.findall(r'<details [^>]*class="[^"]*counters"><summary>(.*?)</summary>',
+                                section.replace("\n", ""))
+            self.assertEqual(len(groups), 2)
+            for summary, title in zip(groups, ("Code and releases", "GitHub traffic")):
+                self.assertIn(lang(title), summary)
+                self.assertEqual(summary.count('class="metric"'), 4)
+            self.assertIn(lang("14 days per repo"), groups[1])
+            for anchor in ("activity", "releases", "technology"):
+                self.assertIn(f'<details class="insight" id="{anchor}">', section)
+
+    def test_release_summary_uses_latest_publication(self):
+        old = dict(repo="repo", tag="v1", date="2026-01-01", preview=False, assets=[])
+        new = dict(old, tag="v2<rc>", date="2026-02-02", preview=True)
+        for lang in LANGUAGES:
+            page = insights.releases({"repo": {"latest": [old, new]}}, {"repo": "A &amp; B"}, lang)
+            summary = page.split("<small>", 1)[1].split("</small>", 1)[0]
+            self.assertIn("A &amp; B v2&lt;rc&gt;", summary)
+            self.assertIn(lang.date(date(2026, 2, 2), "%d %b %Y"), summary)
+            self.assertIn(lang("Pre-release"), summary)
+            self.assertNotIn("v1", summary)
+            self.assertIn(lang("No releases"), insights.releases({}, {}, lang))
+
     def test_source_scope(self):
         for name in ["librarian/studio.html", "tests/app.cjs", "lib/functions/init.sh", "x.go"]:
             self.assertTrue(metrics.source_file("KORG-VOLCA-revival", name))
