@@ -21,7 +21,6 @@ ICONS = {
     "lines": '<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>',
     "releases": '<path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/>',
     "downloads": '<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
-    "expand": '<path d="m6 9 6 6 6-6"/>',
     "test": '<path d="M7 3h10m-7 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8"/>',
 }
 LABELS = {"commits": "Commits", "lines": "Lines of code", "releases": "Releases",
@@ -55,12 +54,11 @@ def tip(repo, data):
     return record["committed"], slug, record["sha"]
 
 
-def commit_link(latest, *, show_repo=False, lang=EN):
+def commit_link(latest, *, lang=EN):
     stamp, slug, sha = latest
     label = lang.date(datetime.fromisoformat(stamp), "%d %b %Y · %H:%M UTC")
-    prefix = escape(slug) + " · " if show_repo else ""
     return (f'<a href="{escape(github_url(slug))}/commit/{sha}" title="{escape(slug)} · {sha[:8]}">'
-            f'{prefix}<time datetime="{stamp}">{label}</time></a>')
+            f'<time datetime="{stamp}">{label}</time></a>')
 
 
 def project(repo, data, name, suites, lang=EN):
@@ -141,21 +139,24 @@ def totals(snapshot, rows, lang=EN):
     blocks = []
     for key, caption in LABELS.items():
         number = sum(item[key] for item in entries)
-        blocks.append(f'<span class="metric">{icon(key)}<span><b>{lang.number(number)}</b>{lang(caption)}</span></span>')
+        blocks.append(f'<span class="metric"><span>{icon(key)}{lang(caption)}</span>'
+                      f'<b>{lang.number(number)}</b></span>')
     latest = max(tip(repo, item) for repo, item in snapshot["projects"].items())
     stamp = snapshot["updated"]
-    day = lang.date(datetime.fromisoformat(latest[0]), "%d %b")
-    blocks.append(f'<span class="metric" title="{escape(latest[1])} · {latest[0]}">{icon("clock")}'
-                  f'<span><time id="last-commit" datetime="{latest[0]}">{day}</time>{lang("Last commit")}</span></span>')
+    committed, slug, revision = latest
+    day = lang.date(datetime.fromisoformat(committed), "%d %b %Y")
     date = lang.date(datetime.fromisoformat(stamp), "%d %b %Y")
     return f'''<!-- totals -->
+<div class="bar"><h2 id="stats-title">{lang("Repository activity")}</h2>
+<a class="commit-age" href="{escape(github_url(slug))}/commit/{revision}" title="{escape(slug)} · {committed}">
+{icon("clock")}{lang("Last commit")} <time id="last-commit" datetime="{committed}">{day}</time><span aria-hidden="true">↗</span></a></div>
 <details class="activity counters">
 <summary>
+<span class="group-name">{lang("Code and releases")}<small>{label(len(entries), "project", lang)}</small></span>
 {chr(10).join(blocks)}
-<span class="updated"><span><strong>{label(len(entries), "project", lang)}</strong>{collection_time(stamp, lang)}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
-<p class="tip">{lang("Latest commit ·")} {commit_link(latest, show_repo=True, lang=lang)}</p>
+<p class="tip">{lang("Measured {date} at {time} UTC", date=date, time=stamp[11:16])} · <a href="https://github.com/fantuz/fantuz.github.io/blob/main/README.md">{lang("Counting method")}</a></p>
 <div class="scroll" role="region" aria-label="{lang("Statistics by project")}" tabindex="0">
 <table aria-label="{lang("Project totals and build results")}">
 <thead><tr><th scope="col">{lang("Project")}</th><th scope="col">{lang("Commits")}</th><th scope="col">{lang("Lines of code")}</th><th scope="col">{lang("Last commit")}</th><th scope="col">{lang("Releases")}</th><th scope="col">{lang("Downloads")}</th><th scope="col">{lang("Build")}</th><th scope="col">{lang("Test results")}</th></tr></thead>
@@ -165,7 +166,6 @@ def totals(snapshot, rows, lang=EN):
 <p>{lang("Totals cover all {n} projects, including inherited fork history. HSYNC combines its overview and four component repositories. Lines of code cover source and tests on the default branches. We exclude recognized comments, blank lines, known libraries and generated bundles.", n=lang.number(len(entries)))}</p>
 <p>{lang("Releases include public prereleases. Downloads count individual release assets. A project can have several downloads per user.")}</p>
 <p>{lang("CI covers builds triggered by pushes or started manually. “Last CI” indicates an earlier revision. A test count covers the linked suite on one runner. Other projects show completed test steps or CI jobs. A suite can pass while another part of the build fails.")}</p>
-<p>{lang("Measured {date} at {time} UTC", date=date, time=stamp[11:16])} · <a href="https://github.com/fantuz/fantuz.github.io/blob/main/README.md">{lang("Counting method")}</a></p>
 </div>
 </details>
 <!-- /totals -->'''
@@ -206,13 +206,14 @@ def traffic_panel(projects, reports, lang=EN, *, measured=None):
     coverage = lang(pattern, n=lang.number(len(available)), total=lang.number(len(repos)))
     if len(available) != len(repos):
         status = coverage
+    warning = f'<small class="saved-note">{status}</small>' if saved or len(available) != len(repos) else ""
     stats, headers = [], []
     for symbol, source, key, title in TRAFFIC:
         total = sum(report[source][key] for report in available)
         title = lang(title)
         value = lang.number(total) if available else "—"
-        stats.append(f'<span class="metric">{icon(symbol)}<span><strong>{value}</strong>'
-                     f'{title}{"*" if key == "unique" else ""}</span></span>')
+        stats.append(f'<span class="metric"><span>{icon(symbol)}{title}{"*" if key == "unique" else ""}</span>'
+                     f'<strong>{value}</strong></span>')
         headers.append(f'<th scope="col">{title}</th>')
     rows = []
     for repo in sorted(repos, key=lambda k: -(reports[k]["views"]["count"] if reports.get(k) else -1)):
@@ -228,11 +229,11 @@ def traffic_panel(projects, reports, lang=EN, *, measured=None):
         rows.append(f'<tr>{name}{cells}<td>{last}</td><td>{collection_time(data["captured"], lang)}</td></tr>')
     return f'''<details id="traffic" class="traffic counters">
 <summary>
-<span class="traffic-label">{lang("GitHub traffic")}<small>{lang("14 days per repo")}</small></span>
+<span class="group-name">{lang("GitHub traffic")}<small>{lang("14 days per repo")}</small>{warning}</span>
 {chr(10).join(stats)}
-<span class="updated"><span><strong>{status}</strong>{captured}</span>{icon("expand")}</span>
 </summary>
 <div class="breakdown">
+<p class="tip">{status} · {captured}</p>
 {notice}<p>{lang("These figures cover GitHub repository page views and full clones. They exclude visits to this portfolio.")}</p>
 <p>{lang("Each report covers a rolling 14-day window. Counts can fall as older days drop out.")}</p>
 <p>{lang("* Each repository counts its own unique visitors and cloners. Someone visiting three repositories counts three times in the total.")}</p>

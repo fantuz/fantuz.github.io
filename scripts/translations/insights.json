@@ -5,7 +5,6 @@
   "Desktop releases": {"fr": "Versions pour ordinateur", "it": "Versioni desktop"},
   "Development activity": {"fr": "Activité de développement", "it": "Attività di sviluppo"},
   "Files ({n})": {"fr": "Fichiers ({n})", "it": "File ({n})"},
-  "Five newest publications": {"fr": "Les cinq publications les plus récentes", "it": "Le cinque pubblicazioni più recenti"},
   "Inspect day": {"fr": "Choisir un jour", "it": "Scegli un giorno"},
   "Latest releases": {"fr": "Dernières versions", "it": "Ultime versioni"},
   "Less": {"fr": "Moins", "it": "Meno"},
@@ -48,8 +47,6 @@
   "{n} language": {"fr": "{n} langage", "it": "{n} linguaggio"},
   "{n} languages": {"fr": "{n} langages", "it": "{n} linguaggi"},
   "{n} of {total} projects active in 30 days": {"fr": "{n} projets sur {total} actifs en 30 jours", "it": "{n} progetti su {total} attivi negli ultimi 30 giorni"},
-  "{n} publication": {"fr": "{n} publication", "it": "{n} pubblicazione"},
-  "{n} publications": {"fr": "{n} publications", "it": "{n} pubblicazioni"},
   "{n} repositories": {"fr": "{n} dépôts", "it": "{n} repository"},
   "{n} repository": {"fr": "{n} dépôt", "it": "{n} repository"}
 }
