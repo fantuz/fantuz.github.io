@@ -1,10 +1,13 @@
 import json
 import re
 import unittest
+import struct
+from xml.etree import ElementTree
 from unittest.mock import patch
 
 import metrics
 import render
+import seo
 import insights
 import traffic
 from languages import LANGUAGES
@@ -45,6 +48,34 @@ class Counts(unittest.TestCase):
                 self.assertIn(title, page)
                 self.assertIn(activity, page)
                 self.assertIn(missing, render.traffic_panel({"repo": {}}, {}, lang=lang))
+
+    def test_portfolio_seo(self):
+        site = metrics.ROOT / "_site"
+        social = (site / "social-card.png").read_bytes()
+        self.assertEqual(social[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", social[16:24]), (1200, 630))
+        self.assertIn("Sitemap: " + seo.ROOT_URL + "sitemap.xml",
+                      (site / "robots.txt").read_text("utf-8"))
+        sitemap = ElementTree.parse(site / "sitemap.xml")
+        locs = [node.text for node in sitemap.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        self.assertEqual(len(locs), len(set(locs)))
+        self.assertTrue(all(url.startswith(seo.ROOT_URL) for url in locs))
+        for lang in LANGUAGES:
+            with self.subTest(locale=lang.code):
+                page = (site / lang.page).read_text("utf-8")
+                head = page.split("</head>", 1)[0]
+                canonical = seo.ROOT_URL + ("" if lang.code == "en" else lang.page)
+                self.assertIn(canonical, locs)
+                self.assertEqual(head.count('<meta property="og:title"'), 1)
+                self.assertEqual(head.count('<meta name="twitter:card"'), 1)
+                self.assertIn(f'<meta property="og:url" content="{canonical}">', head)
+                self.assertIn(f'<meta property="og:image" content="{seo.CARD_URL}">', head)
+                metadata = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head)[1])
+                self.assertEqual(metadata["url"], canonical)
+                self.assertEqual(metadata["inLanguage"], lang.code)
+                self.assertEqual(metadata["mainEntity"]["@type"], "Person")
+                for code in ("en", "fr", "it", "x-default"):
+                    self.assertEqual(head.count(f'hreflang="{code}"'), 1)
 
     def test_repository_owners(self):
         self.assertEqual(metrics.github_path("OpenThereminV4/commits"), "fantuz/OpenThereminV4/commits")

@@ -55,7 +55,7 @@ The links beside Repository activity open three sections below the gallery.
 
 ## Publication
 
-[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, the public CV PDF, the favicon and the `SDR-revival/index.html` redirect from `_site`. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
+[Browser Studio](.github/workflows/pages.yml) runs on pushes to main, at 03:23, 09:23, 15:23 and 21:23 UTC, and on manual dispatch. The build publishes the homepage, the public CV PDF, the favicon and the `SDR-revival/index.html` redirect from `_site`. The rendered English, French and Italian pages include localized search descriptions, canonical and alternate-language links, Open Graph and Twitter preview tags, and ProfilePage structured data. The same 1200 × 630 title card is used in all three languages. `robots.txt` points crawlers to `sitemap.xml`, which lists the portfolio translations and selected public projects on this hostname; project sites on other hosts need their own sitemap. No visitor tracking is added. No credentials or API calls are needed in a visitor's browser. No scheduled commits are made to any repository. If data collection or validation fails, the previous Pages deployment stays available.
 
 The checked-in HTML and `_metrics.json` provide an offline snapshot. The workflow refreshes metadata each time and reuses source line counts only when the revision matches. The latest generated HTML can differ from the snapshot.
 

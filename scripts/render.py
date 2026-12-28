@@ -285,6 +285,7 @@ def render(html, snapshot, suites, reports, lang=EN):
 
 if __name__ == "__main__":
     from homepage import homepage
+    from seo import add_metadata
     from languages import LANGUAGES
 
     snapshot = json.loads((ROOT / "_metrics.json").read_text("utf-8"))
@@ -296,9 +297,10 @@ if __name__ == "__main__":
     summary = public_reports(snapshot["projects"], reports)
     (site / "traffic.json").write_text(json.dumps(summary, indent=2) + "\n", "utf-8", newline="\n")
     for lang in LANGUAGES:
-        output = render(homepage(source, lang), snapshot, suites, reports, lang)
+        output = add_metadata(render(homepage(source, lang), snapshot, suites, reports, lang), lang)
         (site / lang.page).write_text(output, "utf-8", newline="\n")
         shutil.copyfile(ROOT / lang.cv, site / lang.cv)
-    shutil.copyfile(ROOT / "favicon.ico", site / "favicon.ico")
+    for filename in ("favicon.ico", "social-card.png", "robots.txt", "sitemap.xml"):
+        shutil.copyfile(ROOT / filename, site / filename)
     (site / "SDR-revival").mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "SDR-revival/index.html", site / "SDR-revival/index.html")
