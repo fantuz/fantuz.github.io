@@ -1,0 +1,27 @@
+name: Portfolio SEO and render checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'scripts/**'
+      - '_metrics.json'
+      - '_traffic.json'
+      - 'social-card.png'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '.github/workflows/seo.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Render from checked-in snapshots and test localized pages
+        run: |
+          python3 scripts/render.py
+          python3 scripts/test_metrics.py
