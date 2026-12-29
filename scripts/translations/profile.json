@@ -435,6 +435,14 @@
     "fr": "Pour analyser les problèmes de performance, je combine le traçage des requêtes, l’analyse réseau et les métriques d’exploitation. Dans l’aviation, j’ai cartographié les délais de connexion satellite par région ; dans le secteur bancaire, j’ai suivi les requêtes via les proxys inverses pour identifier les goulets d’étranglement.",
     "it": "Per analizzare i problemi di prestazioni combino tracciamento delle richieste, analisi di rete e metriche operative. Nell'aviazione ho mappato i ritardi delle connessioni satellitari per regione; in banca ho tracciato le richieste attraverso i reverse proxy per individuare i colli di bottiglia."
   },
+  "My open-source work also covers embedded ARM Linux, TFTP boot and recovery experiments, Arduino firmware, USB serial, HID and MIDI integration, and software-defined radio with external clock references.": {
+    "fr": "Mes projets libres couvrent également Linux embarqué sur ARM, les expérimentations de démarrage et de récupération via TFTP, les micrologiciels Arduino, les interfaces USB série, HID et MIDI, ainsi que la radio logicielle avec références d’horloge externes.",
+    "it": "I miei progetti open source comprendono anche Linux embedded su ARM, esperimenti di avvio e recupero tramite TFTP, firmware Arduino, integrazione USB seriale, HID e MIDI, oltre alla radio definita via software con riferimenti di clock esterni."
+  },
+  "I set the engineering goals, guide the development, review the results and direct hardware testing. AI tools assist with technical research, debugging, implementation, automated regression tests and packaging. Simulated tests and physical validation remain separate.": {
+    "fr": "Je définis les objectifs techniques, pilote le développement, examine les résultats et oriente les essais matériels. Les outils d’IA facilitent la recherche technique, le débogage, l’implémentation, les tests automatisés de non-régression et la création des paquets. Les tests simulés restent distincts des validations sur le matériel réel.",
+    "it": "Definisco gli obiettivi tecnici, guido lo sviluppo, verifico i risultati e indirizzo i test sull'hardware. Gli strumenti di IA assistono la ricerca tecnica, il debugging, l'implementazione, i test automatici di regressione e la creazione dei pacchetti. I test simulati restano distinti dalla validazione su hardware reale."
+  },
   "DNSProxy and RFC 8484": {
     "fr": "DNSProxy et la RFC 8484",
     "it": "DNSProxy e RFC 8484"
@@ -490,6 +498,10 @@
   "I have been approved for OpenAI Daybreak Blue, a program for vetted defenders.": {
     "fr": "J’ai été admis à OpenAI Daybreak Blue, un programme destiné aux spécialistes sélectionnés de la cybersécurité défensive.",
     "it": "Sono stato ammesso a OpenAI Daybreak Blue, un programma per specialisti selezionati della cybersicurezza difensiva."
+  },
+  "I am a member of the Apple Developer Program. Recent macOS work includes migrating the DNSProxy and Entropy Service interfaces to native Swift-based apps, and implementing Developer ID signing and Apple notarization for those projects and OneTagger.": {
+    "fr": "Je suis membre de l’Apple Developer Program. Mes travaux récents sur macOS comprennent la migration des interfaces de DNSProxy et Entropy Service vers des applications natives en Swift, ainsi que la mise en œuvre de la signature Developer ID et de la notarisation Apple pour ces projets et OneTagger.",
+    "it": "Sono membro dell'Apple Developer Program. I miei lavori recenti su macOS comprendono la migrazione delle interfacce di DNSProxy ed Entropy Service ad applicazioni native basate su Swift, oltre all'implementazione della firma Developer ID e della notarizzazione Apple per questi progetti e OneTagger."
   },
   "Italian is my native language. I also speak English, French and basic Russian. My amateur radio call sign is": {
     "fr": "L’italien est ma langue maternelle. Je parle aussi anglais et français et j’ai des notions de russe. Mon indicatif de radioamateur est",
