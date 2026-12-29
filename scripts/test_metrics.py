@@ -51,6 +51,10 @@ class Counts(unittest.TestCase):
 
     def test_portfolio_seo(self):
         site = metrics.ROOT / "_site"
+        verification = "googlec1debb472ff377e9.html"
+        expected = b"google-site-verification: googlec1debb472ff377e9.html"
+        self.assertEqual((metrics.ROOT / verification).read_bytes(), expected)
+        self.assertEqual((site / verification).read_bytes(), expected)
         social = (site / "social-card.png").read_bytes()
         self.assertEqual(social[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", social[16:24]), (1200, 630))

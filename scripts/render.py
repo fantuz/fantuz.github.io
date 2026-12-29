@@ -300,7 +300,8 @@ if __name__ == "__main__":
         output = add_metadata(render(homepage(source, lang), snapshot, suites, reports, lang), lang)
         (site / lang.page).write_text(output, "utf-8", newline="\n")
         shutil.copyfile(ROOT / lang.cv, site / lang.cv)
-    for filename in ("favicon.ico", "social-card.png", "robots.txt", "sitemap.xml"):
+    for filename in ("favicon.ico", "social-card.png", "robots.txt", "sitemap.xml",
+                     "googlec1debb472ff377e9.html"):
         shutil.copyfile(ROOT / filename, site / filename)
     (site / "SDR-revival").mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "SDR-revival/index.html", site / "SDR-revival/index.html")
